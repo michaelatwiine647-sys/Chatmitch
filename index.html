@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChatMitch — Created by Michael</title>
+  <title>ChatMitch — Owned &amp; Created by Michael</title>
   <style>
     :root,
     [data-theme="midnight-neon"] {
@@ -175,6 +175,18 @@
       color: var(--muted);
     }
 
+    .owner-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
@@ -195,6 +207,11 @@
       cursor: pointer;
       font-size: 12px;
       font-weight: 600;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
     button.primary {
@@ -275,6 +292,20 @@
       gap: 8px;
     }
 
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
     select, input[type="text"], input[type="url"], textarea {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -285,7 +316,7 @@
     }
 
     .chat-log {
-      min-height: 280px;
+      min-height: 270px;
       max-height: 52vh;
       overflow-y: auto;
       display: flex;
@@ -392,8 +423,8 @@
     <div class="brand">
       <div class="logo">CM</div>
       <div>
-        <div class="brand-title">ChatMitch</div>
-        <div class="brand-sub">Created by Michael</div>
+        <div class="brand-title">ChatMitch <span class="owner-pill">OWNER: MICHAEL</span></div>
+        <div class="brand-sub">Created &amp; Owned by Michael</div>
       </div>
     </div>
     <div class="header-actions">
@@ -419,7 +450,7 @@
     <button type="button" data-tab="memory">Memory</button>
     <button type="button" data-tab="search">Search</button>
     <button type="button" data-tab="studio">Studio</button>
-    <button type="button" data-tab="admin">Admin</button>
+    <button type="button" data-tab="admin">Owner</button>
   </nav>
 
   <main>
@@ -442,16 +473,21 @@
             <button type="button" id="stopAudioBtn">Stop Audio</button>
           </div>
         </div>
+        <div class="chips" aria-label="Quick Prompts">
+          <button type="button" class="chip" data-quick="Who created and owns ChatMitch?">Who owns ChatMitch?</button>
+          <button type="button" class="chip" data-quick="Give me 5 active recall questions on pharmacology.">Study Quiz</button>
+          <button type="button" class="chip" data-quick="Outline pros and cons for a structured debate on AI in healthcare.">Debate Outline</button>
+        </div>
       </div>
 
       <div class="card">
         <div id="chatLog" class="chat-log"></div>
         <form id="chatForm" class="composer">
           <button type="button" id="micBtn" title="Speak your message">Mic</button>
-          <input id="chatInput" type="text" placeholder="Ask ChatMitch (by Michael) anything..." autocomplete="off" required />
+          <input id="chatInput" type="text" placeholder="Ask ChatMitch anything, Michael..." autocomplete="off" required />
           <button type="submit" class="primary" id="sendBtn">Send</button>
         </form>
-        <div id="statusLine" class="muted"><span class="status-dot"></span>ChatMitch by Michael — Ready</div>
+        <div id="statusLine" class="muted"><span class="status-dot"></span>ChatMitch (Owner: Michael) — Ready</div>
       </div>
     </section>
 
@@ -465,7 +501,7 @@
             <button type="button" id="clearAllHistoryBtn">Clear All</button>
           </div>
         </div>
-        <p class="muted">Conversations are automatically stored on your device by Michael's ChatMitch engine.</p>
+        <p class="muted">Conversations are saved locally on your device for Owner Michael.</p>
         <div id="historyList" class="panel active" style="gap: 8px;"></div>
       </div>
     </section>
@@ -474,9 +510,9 @@
     <section id="panel-memory" class="panel">
       <div class="card">
         <h3>Persistent AI Memory</h3>
-        <p class="muted">Add facts, study goals, or preferences. ChatMitch remembers and includes them in every conversation.</p>
+        <p class="muted">Store facts, preferences, or notes that ChatMitch includes in your conversations.</p>
         <div class="row">
-          <input id="memoryInput" type="text" placeholder="e.g., Remember I am Michael, a Year 2 clinical student..." />
+          <input id="memoryInput" type="text" placeholder="Add a memory note for ChatMitch..." />
           <button type="button" class="primary" id="addMemoryBtn">Save Memory</button>
         </div>
         <div id="memoryList" class="panel active" style="gap: 8px;"></div>
@@ -487,7 +523,7 @@
     <section id="panel-search" class="panel">
       <div class="card">
         <h3>Multi-Engine Web Search</h3>
-        <p class="muted">Search across multiple search engines directly from ChatMitch.</p>
+        <p class="muted">Open your query directly across multiple search engines.</p>
         <input id="webSearchQuery" type="text" placeholder="Enter search terms..." />
         <div class="row">
           <button type="button" class="primary" data-engine="google">Google</button>
@@ -500,7 +536,7 @@
       </div>
     </section>
 
-    <!-- STUDIO & NOTES TAB -->
+    <!-- STUDIO TAB -->
     <section id="panel-studio" class="panel">
       <div class="card">
         <h3>Prompt &amp; Debate Studio</h3>
@@ -512,11 +548,11 @@
       </div>
     </section>
 
-    <!-- ADMIN TAB -->
+    <!-- OWNER / ADMIN TAB -->
     <section id="panel-admin" class="panel">
       <div class="card">
-        <h3>ChatMitch Endpoint &amp; Audio Settings</h3>
-        <p class="muted">Built &amp; owned by Michael.</p>
+        <h3>Owner &amp; Endpoint Settings</h3>
+        <p class="muted">Owner &amp; Creator: <strong>Michael</strong></p>
         <label class="muted" for="endpointInput">Cloudflare Worker Endpoint URL</label>
         <input id="endpointInput" type="url" />
         <div class="row">
@@ -531,20 +567,20 @@
   </main>
 
   <footer>
-    ChatMitch Intelligence Workspace &bull; Created &amp; Engineered by <strong>Michael</strong>
+    ChatMitch Intelligence Workspace &bull; Created &amp; Owned by <strong>Michael</strong>
   </footer>
 
   <script>
     (function () {
-      const CREATOR = "Michael";
+      const OWNER_NAME = "Michael";
       const DEFAULT_ENDPOINT = "https://chatmitch-api.michaelatwiine647.workers.dev/";
       const KEYS = {
-        ENDPOINT: "chatmitch_endpoint_v2",
-        THEME: "chatmitch_theme_v2",
-        SESSIONS: "chatmitch_sessions_v2",
-        ACTIVE_ID: "chatmitch_active_session_v2",
-        MEMORY: "chatmitch_memory_v2",
-        AUTO_SPEAK: "chatmitch_autospeak_v2"
+        ENDPOINT: "chatmitch_endpoint_v3",
+        THEME: "chatmitch_theme_v3",
+        SESSIONS: "chatmitch_sessions_v3",
+        ACTIVE_ID: "chatmitch_active_session_v3",
+        MEMORY: "chatmitch_memory_v3",
+        AUTO_SPEAK: "chatmitch_autospeak_v3"
       };
 
       const SEARCH_ENGINES = {
@@ -556,7 +592,36 @@
         pubmed: (q) => "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(q)
       };
 
-      // DOM elements
+      function storageGet(key, fallback) {
+        try {
+          const v = localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function storageSet(key, val) {
+        try {
+          localStorage.setItem(key, val);
+        } catch (_) {}
+      }
+
+      function storageRemove(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (_) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // DOM references
       const tabs = document.querySelectorAll("nav.tabs button");
       const panels = document.querySelectorAll("main .panel");
       const themeSelect = document.getElementById("themeSelect");
@@ -590,18 +655,30 @@
       const voiceSelect = document.getElementById("voiceSelect");
       const adminMsg = document.getElementById("adminMsg");
 
-      // State
-      let autoSpeak = localStorage.getItem(KEYS.AUTO_SPEAK) === "true";
-      let memories = JSON.parse(localStorage.getItem(KEYS.MEMORY) || "[]");
-      let sessions = JSON.parse(localStorage.getItem(KEYS.SESSIONS) || "[]");
-      let activeSessionId = localStorage.getItem(KEYS.ACTIVE_ID) || "";
+      // Persistent state
+      let autoSpeak = storageGet(KEYS.AUTO_SPEAK, "false") === "true";
+      let memories = [];
+      let sessions = [];
+      let activeSessionId = storageGet(KEYS.ACTIVE_ID, "");
 
+      try {
+        memories = JSON.parse(storageGet(KEYS.MEMORY, "[]"));
+      } catch (_) {
+        memories = [];
+      }
       if (!Array.isArray(memories) || memories.length === 0) {
-        memories = ["ChatMitch was created and built by Michael."];
-        localStorage.setItem(KEYS.MEMORY, JSON.stringify(memories));
+        memories = ["ChatMitch is owned and created by Michael."];
+        storageSet(KEYS.MEMORY, JSON.stringify(memories));
       }
 
-      // Subtle Web Audio tone
+      try {
+        sessions = JSON.parse(storageGet(KEYS.SESSIONS, "[]"));
+      } catch (_) {
+        sessions = [];
+      }
+      if (!Array.isArray(sessions)) sessions = [];
+
+      // Subtle Web Audio feedback
       function playTone(freq) {
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -611,42 +688,50 @@
           const gain = ctx.createGain();
           osc.type = "sine";
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.04, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.035, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.14);
           osc.connect(gain);
           gain.connect(ctx.destination);
           osc.start();
-          osc.stop(ctx.currentTime + 0.16);
+          osc.stop(ctx.currentTime + 0.14);
+          setTimeout(() => ctx.close().catch(() => {}), 200);
         } catch (_) {}
       }
 
       // Text-to-Speech
       function loadVoices() {
-        if (!("speechSynthesis" in window)) return;
-        const voices = window.speechSynthesis.getVoices();
-        voiceSelect.innerHTML = "";
-        voices.forEach((v, idx) => {
-          const opt = document.createElement("option");
-          opt.value = String(idx);
-          opt.textContent = v.name + " (" + v.lang + ")";
-          voiceSelect.appendChild(opt);
-        });
-      }
-      if ("speechSynthesis" in window) {
-        loadVoices();
-        window.speechSynthesis.onvoiceschanged = loadVoices;
+        try {
+          if (!("speechSynthesis" in window)) return;
+          const voices = window.speechSynthesis.getVoices() || [];
+          voiceSelect.innerHTML = "";
+          voices.forEach((v, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = v.name + " (" + v.lang + ")";
+            voiceSelect.appendChild(opt);
+          });
+        } catch (_) {}
       }
 
-      function speakText(text) {
-        if (!("speechSynthesis" in window) || !text) return;
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        const voices = window.speechSynthesis.getVoices();
-        const chosenIdx = parseInt(voiceSelect.value, 10);
-        if (!isNaN(chosenIdx) && voices[chosenIdx]) {
-          utter.voice = voices[chosenIdx];
+      try {
+        if ("speechSynthesis" in window) {
+          loadVoices();
+          window.speechSynthesis.onvoiceschanged = loadVoices;
         }
-        window.speechSynthesis.speak(utter);
+      } catch (_) {}
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window) || !text) return;
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(String(text).slice(0, 1500));
+          const voices = window.speechSynthesis.getVoices() || [];
+          const chosenIdx = parseInt(voiceSelect.value, 10);
+          if (!isNaN(chosenIdx) && voices[chosenIdx]) {
+            utter.voice = voices[chosenIdx];
+          }
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
       }
 
       function updateAutoSpeakUI() {
@@ -657,14 +742,18 @@
 
       autoSpeakBtn.addEventListener("click", () => {
         autoSpeak = !autoSpeak;
-        localStorage.setItem(KEYS.AUTO_SPEAK, String(autoSpeak));
+        storageSet(KEYS.AUTO_SPEAK, String(autoSpeak));
         updateAutoSpeakUI();
-        if (!autoSpeak && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        try {
+          if (!autoSpeak && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (_) {}
         playTone(autoSpeak ? 620 : 420);
       });
 
       stopAudioBtn.addEventListener("click", () => {
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (_) {}
       });
 
       // Speech-to-Text (Microphone)
@@ -673,59 +762,64 @@
       let isListening = false;
 
       if (SpeechRec) {
-        recognition = new SpeechRec();
-        recognition.lang = "en-US";
-        recognition.interimResults = false;
-        recognition.continuous = false;
+        try {
+          recognition = new SpeechRec();
+          recognition.lang = "en-US";
+          recognition.interimResults = false;
+          recognition.continuous = false;
 
-        recognition.onstart = () => {
-          isListening = true;
-          micBtn.textContent = "Listening...";
-          micBtn.classList.add("recording");
-          setStatus("Listening via microphone...");
-        };
+          recognition.onstart = () => {
+            isListening = true;
+            micBtn.textContent = "Listening...";
+            micBtn.classList.add("recording");
+            setStatus("Listening via microphone...");
+          };
 
-        recognition.onresult = (event) => {
-          const transcript = event.results[0][0].transcript;
-          chatInput.value = (chatInput.value ? chatInput.value + " " : "") + transcript;
-        };
+          recognition.onresult = (event) => {
+            const transcript = event?.results?.[0]?.[0]?.transcript || "";
+            if (transcript) {
+              chatInput.value = (chatInput.value ? chatInput.value + " " : "") + transcript;
+            }
+          };
 
-        recognition.onerror = (event) => {
-          setStatus("Mic note: " + event.error);
-        };
+          recognition.onerror = (event) => {
+            setStatus("Mic notice: " + (event?.error || "unavailable"));
+          };
 
-        recognition.onend = () => {
-          isListening = false;
-          micBtn.textContent = "Mic";
-          micBtn.classList.remove("recording");
-        };
+          recognition.onend = () => {
+            isListening = false;
+            micBtn.textContent = "Mic";
+            micBtn.classList.remove("recording");
+          };
+        } catch (_) {
+          recognition = null;
+        }
       }
 
       micBtn.addEventListener("click", () => {
         if (!recognition) {
-          alert("Speech recognition is not supported in this browser. Try Chrome or Safari.");
+          setStatus("Voice input not supported on this browser; type your message instead.");
           return;
         }
-        if (isListening) {
-          recognition.stop();
-        } else {
-          recognition.start();
-        }
+        try {
+          if (isListening) recognition.stop();
+          else recognition.start();
+        } catch (_) {}
       });
 
-      // Theme management
-      const savedTheme = localStorage.getItem(KEYS.THEME) || "midnight-neon";
+      // Themes
+      const savedTheme = storageGet(KEYS.THEME, "midnight-neon");
       document.body.setAttribute("data-theme", savedTheme);
       themeSelect.value = savedTheme;
 
       themeSelect.addEventListener("change", () => {
         const chosen = themeSelect.value;
         document.body.setAttribute("data-theme", chosen);
-        localStorage.setItem(KEYS.THEME, chosen);
+        storageSet(KEYS.THEME, chosen);
         playTone(520);
       });
 
-      // Navigation
+      // Tabs
       function switchTab(name) {
         tabs.forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
         panels.forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
@@ -735,29 +829,29 @@
       tabs.forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
       function setStatus(text) {
-        statusLine.innerHTML = '<span class="status-dot"></span>' + text;
+        statusLine.innerHTML = '<span class="status-dot"></span>' + escapeHtml(text);
       }
 
       function getEndpoint() {
-        return (localStorage.getItem(KEYS.ENDPOINT) || DEFAULT_ENDPOINT).trim();
+        return (storageGet(KEYS.ENDPOINT, DEFAULT_ENDPOINT) || DEFAULT_ENDPOINT).trim();
       }
 
-      // Sessions & History
+      // Chat Sessions & History
       function saveSessions() {
-        localStorage.setItem(KEYS.SESSIONS, JSON.stringify(sessions));
-        localStorage.setItem(KEYS.ACTIVE_ID, activeSessionId);
+        storageSet(KEYS.SESSIONS, JSON.stringify(sessions.slice(0, 40)));
+        storageSet(KEYS.ACTIVE_ID, activeSessionId);
       }
 
       function createNewSession() {
         const id = "chat_" + Date.now();
         const session = {
           id,
-          title: "New Chat (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")",
+          title: "Chat (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")",
           updatedAt: new Date().toISOString(),
           messages: [
             {
               role: "bot",
-              text: "Hello! I am ChatMitch, created by Michael. Ask anything, speak with the Mic, or search the web."
+              text: "Welcome back, Michael. I am ChatMitch—created and owned by you. How can I help?"
             }
           ]
         };
@@ -806,7 +900,19 @@
         listenBtn.addEventListener("click", () => speakText(msg.text));
         tools.appendChild(listenBtn);
 
-        const searchSnippet = msg.text.slice(0, 120);
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.textContent = "Copy";
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg.text).catch(() => {});
+          }
+          copyBtn.textContent = "Copied";
+          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1200);
+        });
+        tools.appendChild(copyBtn);
+
+        const searchSnippet = String(msg.text || "").slice(0, 120);
         ["google", "duckduckgo", "bing"].forEach((eng) => {
           const sBtn = document.createElement("button");
           sBtn.type = "button";
@@ -839,11 +945,11 @@
           const info = document.createElement("div");
           info.innerHTML =
             "<strong>" +
-            s.title.replace(/</g, "&lt;") +
+            escapeHtml(s.title) +
             '</strong><div class="muted">' +
             s.messages.length +
             " messages &bull; " +
-            new Date(s.updatedAt).toLocaleString() +
+            escapeHtml(new Date(s.updatedAt).toLocaleString()) +
             "</div>";
 
           const actions = document.createElement("div");
@@ -885,13 +991,18 @@
       });
 
       exportHistoryBtn.addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify({ creator: CREATOR, sessions, memories }, null, 2)], {
-          type: "application/json"
-        });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "chatmitch-history-michael.json";
-        a.click();
+        try {
+          const blob = new Blob(
+            [JSON.stringify({ owner: OWNER_NAME, creator: OWNER_NAME, sessions, memories }, null, 2)],
+            { type: "application/json" }
+          );
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "chatmitch-owner-michael.json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (_) {}
       });
 
       clearAllHistoryBtn.addEventListener("click", () => {
@@ -901,7 +1012,7 @@
         renderHistory();
       });
 
-      // Memory management
+      // Memory
       function renderMemory() {
         memoryList.innerHTML = "";
         memories.forEach((mem, idx) => {
@@ -914,7 +1025,7 @@
           del.textContent = "Remove";
           del.addEventListener("click", () => {
             memories.splice(idx, 1);
-            localStorage.setItem(KEYS.MEMORY, JSON.stringify(memories));
+            storageSet(KEYS.MEMORY, JSON.stringify(memories));
             renderMemory();
           });
           item.appendChild(span);
@@ -927,10 +1038,17 @@
         const val = memoryInput.value.trim();
         if (!val) return;
         memories.push(val);
-        localStorage.setItem(KEYS.MEMORY, JSON.stringify(memories));
+        storageSet(KEYS.MEMORY, JSON.stringify(memories));
         memoryInput.value = "";
         renderMemory();
         playTone(640);
+      });
+
+      // Quick prompt chips
+      document.querySelectorAll("button.chip[data-quick]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          sendPrompt(chip.dataset.quick);
+        });
       });
 
       // Multi-Search Engine buttons
@@ -945,7 +1063,7 @@
         });
       });
 
-      // Studio buttons
+      // Studio
       sendStudioBtn.addEventListener("click", () => {
         if (!studioPrompt.value.trim()) return;
         sendPrompt(studioPrompt.value.trim());
@@ -955,7 +1073,7 @@
         if (studioPrompt.value.trim()) speakText(studioPrompt.value.trim());
       });
 
-      // Send prompt with memory + recent conversation context
+      // Send prompt
       function extractReply(data, rawText) {
         if (data && typeof data === "object") {
           if (typeof data.reply === "string") return data.reply;
@@ -967,7 +1085,7 @@
       }
 
       async function sendPrompt(promptText) {
-        const clean = promptText.trim();
+        const clean = String(promptText || "").trim();
         if (!clean) return;
 
         switchTab("chat");
@@ -984,7 +1102,7 @@
         chatInput.value = "";
         sendBtn.disabled = true;
         playTone(480);
-        setStatus("ChatMitch by Michael is thinking...");
+        setStatus("ChatMitch (Owner: Michael) is responding...");
 
         const recentTurns = session.messages
           .slice(-6, -1)
@@ -992,7 +1110,7 @@
           .join("\n");
 
         const contextualMessage =
-          "[Creator: Michael | Saved Memory: " +
+          "[Owner & Creator: Michael | Saved Memory: " +
           memories.join(" ; ") +
           "]\n" +
           (recentTurns ? "Recent Conversation:\n" + recentTurns + "\n" : "") +
@@ -1006,7 +1124,8 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               message: contextualMessage,
-              domain: domainSelect.value
+              domain: domainSelect.value,
+              owner: OWNER_NAME
             })
           });
 
@@ -1025,10 +1144,10 @@
               res.status +
               "): " +
               (parsed?.error?.message || rawText || "No response body");
-            setStatus("HTTP " + res.status);
+            setStatus("HTTP " + res.status + " — Owner: Michael");
           } else {
-            botReply = extractReply(parsed, rawText) || "(Empty response from endpoint)";
-            setStatus("Connected — ChatMitch by Michael");
+            botReply = extractReply(parsed, rawText) || "(Empty response from Worker)";
+            setStatus("Ready — ChatMitch (Owner: Michael)");
           }
 
           session.messages.push({ role: "bot", text: botReply });
@@ -1045,7 +1164,7 @@
           session.messages.push({ role: "bot", text: errText });
           saveSessions();
           renderCurrentChat();
-          setStatus("Connection error");
+          setStatus("Connection error — Owner: Michael");
         } finally {
           sendBtn.disabled = false;
           chatInput.focus();
@@ -1057,21 +1176,21 @@
         sendPrompt(chatInput.value);
       });
 
-      // Admin endpoint settings
+      // Owner endpoint settings
       endpointInput.value = getEndpoint();
       saveEndpointBtn.addEventListener("click", () => {
         const val = endpointInput.value.trim();
         if (!val) return;
-        localStorage.setItem(KEYS.ENDPOINT, val);
-        adminMsg.textContent = "Saved endpoint: " + val;
-        setStatus("Endpoint updated");
+        storageSet(KEYS.ENDPOINT, val);
+        adminMsg.textContent = "Saved endpoint for Owner Michael: " + val;
+        setStatus("Endpoint updated — Owner: Michael");
       });
 
       resetEndpointBtn.addEventListener("click", () => {
-        localStorage.removeItem(KEYS.ENDPOINT);
+        storageRemove(KEYS.ENDPOINT);
         endpointInput.value = DEFAULT_ENDPOINT;
         adminMsg.textContent = "Reset to Michael's default Worker URL.";
-        setStatus("Endpoint reset");
+        setStatus("Endpoint reset — Owner: Michael");
       });
 
       // Boot
