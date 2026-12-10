@@ -1088,7 +1088,9 @@ self.addEventListener('fetch', (event) => {
           responseModalities: ["IMAGE"],
           imageConfig: { aspectRatio }
         }
-      };
+      };if (!response.ok) {
+        throw new Error(`AI request failed (${response.status})`);
+    }
 
       const response = await fetchWithBackoff(url, {
         method: "POST",
