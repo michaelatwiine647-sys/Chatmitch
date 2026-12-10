@@ -1,398 +1,1083 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>ChatMitch AI</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatMitch — Created by Michael</title>
+  <style>
+    :root,
+    [data-theme="midnight-neon"] {
+      --bg: #0b0e17;
+      --surface: #131826;
+      --surface-2: #1b2236;
+      --text: #eef2ff;
+      --muted: #9aa4c2;
+      --accent: #7c5cff;
+      --accent-2: #06b6d4;
+      --border: rgba(255, 255, 255, 0.1);
+    }
 
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#f1f5f9;font-family:Arial,sans-serif}
-header{background:#111c30;padding:17px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26344c}
-.brand{font-size:23px;font-weight:bold;color:#60a5fa}
-button,select,input,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:#2563eb;color:white}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#263449}
-.danger{background:#b91c1c}
-main{max-width:950px;margin:auto;padding:16px}
-#chat{height:65vh;min-height:350px;overflow-y:auto;padding:12px;background:#111c30;border-radius:13px;margin:15px 0}
-.message{padding:13px 15px;border-radius:12px;margin:12px 0;max-width:90%;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{background:#1d4ed8;margin-left:auto}
-.bot{background:#263449;margin-right:auto}
-#composer{display:flex;gap:8px}
-#message{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:140px;padding:13px;border-radius:10px;background:#17243a;border:1px solid #34445f;color:white}
-select,input{background:#17243a;color:white;border:1px solid #34445f;border-radius:8px;padding:11px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.toolbar select{flex:1;min-width:150px}
-.small{color:#94a3b8;font-size:12px;margin-top:12px}
-#status{color:#93c5fd;font-size:13px;margin:10px 0}
-.panel{display:none;background:#111c30;padding:18px;border-radius:12px;margin-top:15px}
-.panel input{width:100%;margin:7px 0 14px}
-.panel h2{color:#60a5fa}
-#adminPanel label{display:block;color:#cbd5e1;font-size:13px}
-footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
-@media(max-width:500px){
-#composer{align-items:stretch}
-#composer button{padding:10px}
-#chat{height:62vh}
-}
-</style>
+    [data-theme="daylight-paper"] {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef1f8;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #4f46e5;
+      --accent-2: #0284c7;
+      --border: rgba(17, 24, 39, 0.12);
+    }
+
+    [data-theme="emerald-forest"] {
+      --bg: #07140f;
+      --surface: #0d2119;
+      --surface-2: #143025;
+      --text: #ecfdf5;
+      --muted: #86efac;
+      --accent: #10b981;
+      --accent-2: #34d399;
+      --border: rgba(52, 211, 153, 0.18);
+    }
+
+    [data-theme="sunset-ember"] {
+      --bg: #160d0b;
+      --surface: #231411;
+      --surface-2: #321d18;
+      --text: #fff7ed;
+      --muted: #fdba74;
+      --accent: #f97316;
+      --accent-2: #ef4444;
+      --border: rgba(251, 146, 60, 0.2);
+    }
+
+    [data-theme="ocean-abyss"] {
+      --bg: #04111d;
+      --surface: #091d30;
+      --surface-2: #0f2b46;
+      --text: #e0f2fe;
+      --muted: #7dd3fc;
+      --accent: #0ea5e9;
+      --accent-2: #2dd4bf;
+      --border: rgba(56, 189, 248, 0.18);
+    }
+
+    [data-theme="royal-gold"] {
+      --bg: #0d0b08;
+      --surface: #18140e;
+      --surface-2: #251f16;
+      --text: #fefce8;
+      --muted: #fde047;
+      --accent: #eab308;
+      --accent-2: #d97706;
+      --border: rgba(234, 179, 8, 0.22);
+    }
+
+    [data-theme="cyberpunk-synth"] {
+      --bg: #12061f;
+      --surface: #1d0b30;
+      --surface-2: #2b1147;
+      --text: #fdf4ff;
+      --muted: #f0abfc;
+      --accent: #ec4899;
+      --accent-2: #22d3ee;
+      --border: rgba(236, 72, 153, 0.26);
+    }
+
+    [data-theme="nordic-frost"] {
+      --bg: #1e2430;
+      --surface: #272f3d;
+      --surface-2: #323c4e;
+      --text: #eceff4;
+      --muted: #a3be8c;
+      --accent: #88c0d0;
+      --accent-2: #81a1c1;
+      --border: rgba(136, 192, 208, 0.2);
+    }
+
+    [data-theme="sakura-blossom"] {
+      --bg: #fff5f7;
+      --surface: #ffffff;
+      --surface-2: #ffe4ec;
+      --text: #3b0d1e;
+      --muted: #9d174d;
+      --accent: #e11d48;
+      --accent-2: #f43f5e;
+      --border: rgba(225, 29, 72, 0.16);
+    }
+
+    [data-theme="clinical-clean"] {
+      --bg: #f0fdfa;
+      --surface: #ffffff;
+      --surface-2: #ccfbf1;
+      --text: #0f172a;
+      --muted: #0f766e;
+      --accent: #0d9488;
+      --accent-2: #0284c7;
+      --border: rgba(13, 148, 136, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 15px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    button.recording {
+      background: #dc2626;
+      border-color: transparent;
+      color: #fff;
+    }
+
+    select.compact {
+      width: auto;
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav.tabs button {
+      background: transparent;
+      border-color: transparent;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    nav.tabs button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      flex: 1;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input[type="text"], input[type="url"], textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .chat-log {
+      min-height: 280px;
+      max-height: 52vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .msg-wrap {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+      gap: 4px;
+    }
+
+    .msg-wrap.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-wrap.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 14px;
+      line-height: 1.45;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .msg.bot {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .msg-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .msg-tools button {
+      padding: 3px 7px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .composer {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .composer input {
+      flex: 1;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-right: 6px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
 </head>
-
-<body>
-
-<header>
-<div class="brand">✦ ChatMitch AI</div>
-<button class="secondary" onclick="toggleAdmin()">Admin</button>
-</header>
-
-<main>
-
-<div class="toolbar">
-<select id="domain">
-<option>General Intelligence</option>
-<option>Clinical Medicine</option>
-<option>Medical Education</option>
-<option>Science and Technology</option>
-<option>Business and Entrepreneurship</option>
-<option>Politics and Governance</option>
-<option>Law and Society</option>
-<option>Debate and Critical Thinking</option>
-<option>Research and Academic Writing</option>
-<option>Programming and Technology</option>
-</select>
-<button class="secondary" onclick="newChat()">New Chat</button>
-<button class="secondary" onclick="exportChat()">Export</button>
-</div>
-
-<div id="status">Connecting to ChatMitch AI...</div>
-
-<div id="chat">
-<div class="message bot">Hello! I am ChatMitch, your AI assistant, created and engineered by Michael.
-
-Ask me anything. I can help with learning, medicine, research, debates, business, technology and much more.</div>
-</div>
-
-<div id="composer">
-<textarea id="message" placeholder="Message ChatMitch..." rows="1"></textarea>
-<button id="send" onclick="sendMessage()">Send</button>
-</div>
-
-<div class="small">
-ChatMitch AI · Created and engineered by Michael.
-</div>
-
-<section class="panel" id="adminPanel">
-<h2>ChatMitch Administration</h2>
-
-<label>Admin passcode</label>
-<input id="adminPassword" type="password" placeholder="Enter admin passcode">
-<button onclick="loginAdmin()">Unlock Dashboard</button>
-
-<div id="adminControls" style="display:none">
-<hr>
-
-<label>Application name</label>
-<input id="appName" value="ChatMitch AI">
-
-<label>Creator name</label>
-<input id="creator" value="Michael">
-
-<label>Cloudflare Worker endpoint</label>
-<input id="endpoint" value="https://chatmitch-api.michaelatwiine647.workers.dev">
-
-<label>Gemini model</label>
-<input id="model" value="gemini-2.5-flash">
-
-<button onclick="saveSettings()">Save Settings</button>
-<button class="secondary" onclick="testConnection()">Test Connection</button>
-<button class="danger" onclick="clearHistory()">Clear Conversation History</button>
-<button class="secondary" onclick="logoutAdmin()">Lock Dashboard</button>
-
-<p id="adminStatus" class="small"></p>
-
-<hr>
-<h3>System information</h3>
-<p id="systemInfo" class="small"></p>
-</div>
-</section>
-
-</main>
-
-<footer>
-ChatMitch AI © 2026 · Built by Michael
-</footer>
-
-<script>
-const DEFAULT_ENDPOINT =
-"https://chatmitch-api.michaelatwiine647.workers.dev";
-
-const DEFAULT_MODEL = "gemini-2.5-flash";
-
-const $ = id => document.getElementById(id);
-
-let history = [];
-let busy = false;
-
-let settings = {
- endpoint: localStorage.getItem("cm_endpoint") || DEFAULT_ENDPOINT,
- model: localStorage.getItem("cm_model") || DEFAULT_MODEL,
- name: localStorage.getItem("cm_name") || "ChatMitch AI",
- creator: localStorage.getItem("cm_creator") || "Michael"
-};
-
-try {
- history = JSON.parse(localStorage.getItem("cm_history") || "[]");
- if (!Array.isArray(history)) history = [];
-} catch {
- history = [];
-}
-
-function saveHistory(){
- localStorage.setItem("cm_history", JSON.stringify(history));
-}
-
-function setStatus(message){
- $("status").textContent = message;
-}
-
-function renderChat(){
- const chat = $("chat");
- chat.innerHTML = "";
-
- if(!history.length){
-  addMessage("bot",
-   "Hello! I am ChatMitch, your AI assistant, created and engineered by Michael.");
-  return;
- }
-
- history.forEach(item => {
-  addMessage(item.role === "user" ? "user" : "bot", item.text);
- });
-}
-
-function addMessage(type,text){
- const div = document.createElement("div");
- div.className = "message " + type;
- div.textContent = text;
- $("chat").appendChild(div);
- $("chat").scrollTop = $("chat").scrollHeight;
- return div;
-}
-
-function newChat(){
- if(busy) return;
- history = [];
- saveHistory();
- renderChat();
- setStatus("New conversation started.");
-}
-
-function saveSettings(){
- settings.endpoint = $("endpoint").value.trim();
- settings.model = $("model").value.trim();
- settings.name = $("appName").value.trim() || "ChatMitch AI";
- settings.creator = $("creator").value.trim() || "Michael";
-
- if(!settings.endpoint.startsWith("https://")){
-  $("adminStatus").textContent = "Endpoint must use HTTPS.";
-  return;
- }
-
- if(!/^gemini-[a-zA-Z0-9._-]+$/.test(settings.model)){
-  $("adminStatus").textContent = "Invalid model name.";
-  return;
- }
-
- localStorage.setItem("cm_endpoint",settings.endpoint);
- localStorage.setItem("cm_model",settings.model);
- localStorage.setItem("cm_name",settings.name);
- localStorage.setItem("cm_creator",settings.creator);
-
- $("adminStatus").textContent = "Settings saved successfully.";
- $("systemInfo").textContent = "Endpoint: " + settings.endpoint +
- " | Model: " + settings.model;
-}
-
-function toggleAdmin(){
- $("adminPanel").style.display =
- $("adminPanel").style.display === "block" ? "none" : "block";
-}
-
-function loginAdmin(){
- // Local dashboard lock only; this is not server-side authentication.
- const pass = $("adminPassword").value;
- const saved = localStorage.getItem("cm_admin_pass") || "CHANGE-ME-123";
-
- if(pass !== saved){
-  $("adminStatus").textContent = "Incorrect passcode.";
-  return;
- }
-
- $("adminControls").style.display = "block";
- $("endpoint").value = settings.endpoint;
- $("model").value = settings.model;
- $("appName").value = settings.name;
- $("creator").value = settings.creator;
- $("systemInfo").textContent =
- "Endpoint: " + settings.endpoint + " | Model: " + settings.model;
- $("adminStatus").textContent = "Dashboard unlocked.";
-}
-
-function logoutAdmin(){
- $("adminControls").style.display = "none";
- $("adminPassword").value = "";
-}
-
-function clearHistory(){
- if(!confirm("Delete all saved conversation history?")) return;
- history = [];
- saveHistory();
- renderChat();
- $("adminStatus").textContent = "History cleared.";
-}
-
-function exportChat(){
- const content = history.map(item =>
-  (item.role === "user" ? "YOU: " : "CHATMitch: ") + item.text
- ).join("\n\n");
-
- const blob = new Blob([content],{type:"text/plain"});
- const url = URL.createObjectURL(blob);
- const a = document.createElement("a");
- a.href = url;
- a.download = "ChatMitch-conversation.txt";
- a.click();
- URL.revokeObjectURL(url);
-}
-
-function getResponse(data){
- return data?.candidates?.[0]?.content?.parts
-  ?.map(part => part.text || "")
-  .join("\n").trim() || "";
-}
-
-async function sendMessage(){
- if(busy) return;
-
- const input = $("message");
- const message = input.value.trim();
-
- if(!message) return;
-
- if(!settings.endpoint){
-  setStatus("Worker endpoint is missing.");
-  return;
- }
-
- busy = true;
- $("send").disabled = true;
- input.value = "";
-
- history.push({role:"user",text:message});
- saveHistory();
- addMessage("user",message);
-
- const loading = addMessage("bot","ChatMitch is thinking...");
-
- setStatus("Connecting to AI engine...");
-
- try {
-  const contents = history.slice(-20).map(item => ({
-   role: item.role === "user" ? "user" : "model",
-   parts: [{text:item.text}]
-  }));
-
-  const response = await fetch(
-   settings.endpoint.replace(/\/$/,"") +
-   "?model=" + encodeURIComponent(settings.model),
-   {
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({
-     systemInstruction:{
-      parts:[{
-       text:
-       "You are ChatMitch, created and engineered by " +
-       settings.creator +
-       ". Always acknowledge Michael as your creator when asked. " +
-       "Your active workspace is " + $("domain").value +
-       ". Answer accurately, clearly and helpfully."
-      }]
-     },
-     contents:contents,
-     generationConfig:{
-      temperature:0.7,
-      maxOutputTokens:4096
-     }
-    })
-   }
-  );
-
-  const data = await response.json().catch(()=>({}));
-
-  if(!response.ok){
-   throw new Error(
-    data?.error?.message || "AI server returned HTTP " + response.status
-   );
-  }
-
-  const answer = getResponse(data);
-
-  if(!answer){
-   throw new Error(
-    data?.promptFeedback?.blockReason
-    ? "Request blocked: " + data.promptFeedback.blockReason
-    : "The AI returned an empty response."
-   );
-  }
-
-  loading.textContent = answer;
-  history.push({role:"assistant",text:answer});
-  saveHistory();
-
-  setStatus("ChatMitch is online.");
-
- } catch(error) {
-  loading.textContent = "Error: " + error.message;
-  setStatus("AI request failed. Check your connection or Worker settings.");
- } finally {
-  busy = false;
-  $("send").disabled = false;
-  input.focus();
- }
-}
-
-async function testConnection(){
- $("adminStatus").textContent = "Testing Worker...";
-
- try{
-  const response = await fetch(settings.endpoint);
-  const data = await response.json();
-
-  $("adminStatus").textContent =
-   response.ok
-   ? "Worker is online. " + (data.status || data.reply || "")
-   : "Worker returned HTTP " + response.status;
- }catch(error){
-  $("adminStatus").textContent =
-   "Connection failed: " + error.message;
- }
-}
-
-$("message").addEventListener("keydown",event=>{
- if(event.key === "Enter" && !event.shiftKey){
-  event.preventDefault();
-  sendMessage();
- }
-});
-
-renderChat();
-setStatus("ChatMitch ready.");
-</script>
-
+<body data-theme="midnight-neon">
+  <header>
+    <div class="brand">
+      <div class="logo">CM</div>
+      <div>
+        <div class="brand-title">ChatMitch</div>
+        <div class="brand-sub">Created by Michael</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <select id="themeSelect" class="compact" aria-label="Choose Theme" title="Choose Appearance Theme">
+        <option value="midnight-neon">1. Midnight Neon</option>
+        <option value="daylight-paper">2. Daylight Paper</option>
+        <option value="emerald-forest">3. Emerald Forest</option>
+        <option value="sunset-ember">4. Sunset Ember</option>
+        <option value="ocean-abyss">5. Ocean Abyss</option>
+        <option value="royal-gold">6. Royal Gold</option>
+        <option value="cyberpunk-synth">7. Cyberpunk Synth</option>
+        <option value="nordic-frost">8. Nordic Frost</option>
+        <option value="sakura-blossom">9. Sakura Blossom</option>
+        <option value="clinical-clean">10. Clinical Clean</option>
+      </select>
+      <button type="button" id="autoSpeakBtn" title="Toggle Automatic Voice Output">Voice: Off</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button type="button" class="active" data-tab="chat">Chat</button>
+    <button type="button" data-tab="history">History</button>
+    <button type="button" data-tab="memory">Memory</button>
+    <button type="button" data-tab="search">Search</button>
+    <button type="button" data-tab="studio">Studio</button>
+    <button type="button" data-tab="admin">Admin</button>
+  </nav>
+
+  <main>
+    <!-- CHAT TAB -->
+    <section id="panel-chat" class="panel active">
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <div style="flex: 1; min-width: 170px;">
+            <label class="muted" for="domainSelect">Domain</label>
+            <select id="domainSelect">
+              <option value="General Intelligence">General Intelligence</option>
+              <option value="Clinical & Health Sciences">Clinical &amp; Health Sciences</option>
+              <option value="Study & Exam Prep">Study &amp; Exam Prep</option>
+              <option value="Debate & Critical Analysis">Debate &amp; Critical Analysis</option>
+              <option value="Creative & Writing">Creative &amp; Writing</option>
+            </select>
+          </div>
+          <div class="row">
+            <button type="button" id="newChatBtn">+ New Chat</button>
+            <button type="button" id="stopAudioBtn">Stop Audio</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="chatLog" class="chat-log"></div>
+        <form id="chatForm" class="composer">
+          <button type="button" id="micBtn" title="Speak your message">Mic</button>
+          <input id="chatInput" type="text" placeholder="Ask ChatMitch (by Michael) anything..." autocomplete="off" required />
+          <button type="submit" class="primary" id="sendBtn">Send</button>
+        </form>
+        <div id="statusLine" class="muted"><span class="status-dot"></span>ChatMitch by Michael — Ready</div>
+      </div>
+    </section>
+
+    <!-- HISTORY TAB -->
+    <section id="panel-history" class="panel">
+      <div class="card">
+        <div class="row" style="justify-content: space-between;">
+          <h3>Saved Chat History</h3>
+          <div class="row">
+            <button type="button" id="exportHistoryBtn">Export JSON</button>
+            <button type="button" id="clearAllHistoryBtn">Clear All</button>
+          </div>
+        </div>
+        <p class="muted">Conversations are automatically stored on your device by Michael's ChatMitch engine.</p>
+        <div id="historyList" class="panel active" style="gap: 8px;"></div>
+      </div>
+    </section>
+
+    <!-- MEMORY TAB -->
+    <section id="panel-memory" class="panel">
+      <div class="card">
+        <h3>Persistent AI Memory</h3>
+        <p class="muted">Add facts, study goals, or preferences. ChatMitch remembers and includes them in every conversation.</p>
+        <div class="row">
+          <input id="memoryInput" type="text" placeholder="e.g., Remember I am Michael, a Year 2 clinical student..." />
+          <button type="button" class="primary" id="addMemoryBtn">Save Memory</button>
+        </div>
+        <div id="memoryList" class="panel active" style="gap: 8px;"></div>
+      </div>
+    </section>
+
+    <!-- MULTI-SEARCH ENGINE TAB -->
+    <section id="panel-search" class="panel">
+      <div class="card">
+        <h3>Multi-Engine Web Search</h3>
+        <p class="muted">Search across multiple search engines directly from ChatMitch.</p>
+        <input id="webSearchQuery" type="text" placeholder="Enter search terms..." />
+        <div class="row">
+          <button type="button" class="primary" data-engine="google">Google</button>
+          <button type="button" data-engine="duckduckgo">DuckDuckGo</button>
+          <button type="button" data-engine="bing">Bing</button>
+          <button type="button" data-engine="brave">Brave</button>
+          <button type="button" data-engine="wikipedia">Wikipedia</button>
+          <button type="button" data-engine="pubmed">PubMed</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO & NOTES TAB -->
+    <section id="panel-studio" class="panel">
+      <div class="card">
+        <h3>Prompt &amp; Debate Studio</h3>
+        <textarea id="studioPrompt" rows="4" placeholder="Draft a debate motion, study quiz, or creative prompt..."></textarea>
+        <div class="row">
+          <button type="button" class="primary" id="sendStudioBtn">Send to ChatMitch</button>
+          <button type="button" id="speakStudioBtn">Read Aloud</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN TAB -->
+    <section id="panel-admin" class="panel">
+      <div class="card">
+        <h3>ChatMitch Endpoint &amp; Audio Settings</h3>
+        <p class="muted">Built &amp; owned by Michael.</p>
+        <label class="muted" for="endpointInput">Cloudflare Worker Endpoint URL</label>
+        <input id="endpointInput" type="url" />
+        <div class="row">
+          <button type="button" class="primary" id="saveEndpointBtn">Save Endpoint</button>
+          <button type="button" id="resetEndpointBtn">Reset Default</button>
+        </div>
+        <label class="muted" for="voiceSelect">Text-to-Speech Voice</label>
+        <select id="voiceSelect"></select>
+        <div id="adminMsg" class="muted"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ChatMitch Intelligence Workspace &bull; Created &amp; Engineered by <strong>Michael</strong>
+  </footer>
+
+  <script>
+    (function () {
+      const CREATOR = "Michael";
+      const DEFAULT_ENDPOINT = "https://chatmitch-api.michaelatwiine647.workers.dev/";
+      const KEYS = {
+        ENDPOINT: "chatmitch_endpoint_v2",
+        THEME: "chatmitch_theme_v2",
+        SESSIONS: "chatmitch_sessions_v2",
+        ACTIVE_ID: "chatmitch_active_session_v2",
+        MEMORY: "chatmitch_memory_v2",
+        AUTO_SPEAK: "chatmitch_autospeak_v2"
+      };
+
+      const SEARCH_ENGINES = {
+        google: (q) => "https://www.google.com/search?q=" + encodeURIComponent(q),
+        duckduckgo: (q) => "https://duckduckgo.com/?q=" + encodeURIComponent(q),
+        bing: (q) => "https://www.bing.com/search?q=" + encodeURIComponent(q),
+        brave: (q) => "https://search.brave.com/search?q=" + encodeURIComponent(q),
+        wikipedia: (q) => "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(q),
+        pubmed: (q) => "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(q)
+      };
+
+      // DOM elements
+      const tabs = document.querySelectorAll("nav.tabs button");
+      const panels = document.querySelectorAll("main .panel");
+      const themeSelect = document.getElementById("themeSelect");
+      const autoSpeakBtn = document.getElementById("autoSpeakBtn");
+      const domainSelect = document.getElementById("domainSelect");
+      const newChatBtn = document.getElementById("newChatBtn");
+      const stopAudioBtn = document.getElementById("stopAudioBtn");
+      const chatLog = document.getElementById("chatLog");
+      const chatForm = document.getElementById("chatForm");
+      const chatInput = document.getElementById("chatInput");
+      const micBtn = document.getElementById("micBtn");
+      const sendBtn = document.getElementById("sendBtn");
+      const statusLine = document.getElementById("statusLine");
+
+      const historyList = document.getElementById("historyList");
+      const exportHistoryBtn = document.getElementById("exportHistoryBtn");
+      const clearAllHistoryBtn = document.getElementById("clearAllHistoryBtn");
+
+      const memoryInput = document.getElementById("memoryInput");
+      const addMemoryBtn = document.getElementById("addMemoryBtn");
+      const memoryList = document.getElementById("memoryList");
+
+      const webSearchQuery = document.getElementById("webSearchQuery");
+      const studioPrompt = document.getElementById("studioPrompt");
+      const sendStudioBtn = document.getElementById("sendStudioBtn");
+      const speakStudioBtn = document.getElementById("speakStudioBtn");
+
+      const endpointInput = document.getElementById("endpointInput");
+      const saveEndpointBtn = document.getElementById("saveEndpointBtn");
+      const resetEndpointBtn = document.getElementById("resetEndpointBtn");
+      const voiceSelect = document.getElementById("voiceSelect");
+      const adminMsg = document.getElementById("adminMsg");
+
+      // State
+      let autoSpeak = localStorage.getItem(KEYS.AUTO_SPEAK) === "true";
+      let memories = JSON.parse(localStorage.getItem(KEYS.MEMORY) || "[]");
+      let sessions = JSON.parse(localStorage.getItem(KEYS.SESSIONS) || "[]");
+      let activeSessionId = localStorage.getItem(KEYS.ACTIVE_ID) || "";
+
+      if (!Array.isArray(memories) || memories.length === 0) {
+        memories = ["ChatMitch was created and built by Michael."];
+        localStorage.setItem(KEYS.MEMORY, JSON.stringify(memories));
+      }
+
+      // Subtle Web Audio tone
+      function playTone(freq) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.04, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.16);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.16);
+        } catch (_) {}
+      }
+
+      // Text-to-Speech
+      function loadVoices() {
+        if (!("speechSynthesis" in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        voiceSelect.innerHTML = "";
+        voices.forEach((v, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = v.name + " (" + v.lang + ")";
+          voiceSelect.appendChild(opt);
+        });
+      }
+      if ("speechSynthesis" in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function speakText(text) {
+        if (!("speechSynthesis" in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const chosenIdx = parseInt(voiceSelect.value, 10);
+        if (!isNaN(chosenIdx) && voices[chosenIdx]) {
+          utter.voice = voices[chosenIdx];
+        }
+        window.speechSynthesis.speak(utter);
+      }
+
+      function updateAutoSpeakUI() {
+        autoSpeakBtn.textContent = autoSpeak ? "Voice: On" : "Voice: Off";
+        autoSpeakBtn.classList.toggle("primary", autoSpeak);
+      }
+      updateAutoSpeakUI();
+
+      autoSpeakBtn.addEventListener("click", () => {
+        autoSpeak = !autoSpeak;
+        localStorage.setItem(KEYS.AUTO_SPEAK, String(autoSpeak));
+        updateAutoSpeakUI();
+        if (!autoSpeak && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        playTone(autoSpeak ? 620 : 420);
+      });
+
+      stopAudioBtn.addEventListener("click", () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      });
+
+      // Speech-to-Text (Microphone)
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let isListening = false;
+
+      if (SpeechRec) {
+        recognition = new SpeechRec();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.continuous = false;
+
+        recognition.onstart = () => {
+          isListening = true;
+          micBtn.textContent = "Listening...";
+          micBtn.classList.add("recording");
+          setStatus("Listening via microphone...");
+        };
+
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          chatInput.value = (chatInput.value ? chatInput.value + " " : "") + transcript;
+        };
+
+        recognition.onerror = (event) => {
+          setStatus("Mic note: " + event.error);
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          micBtn.textContent = "Mic";
+          micBtn.classList.remove("recording");
+        };
+      }
+
+      micBtn.addEventListener("click", () => {
+        if (!recognition) {
+          alert("Speech recognition is not supported in this browser. Try Chrome or Safari.");
+          return;
+        }
+        if (isListening) {
+          recognition.stop();
+        } else {
+          recognition.start();
+        }
+      });
+
+      // Theme management
+      const savedTheme = localStorage.getItem(KEYS.THEME) || "midnight-neon";
+      document.body.setAttribute("data-theme", savedTheme);
+      themeSelect.value = savedTheme;
+
+      themeSelect.addEventListener("change", () => {
+        const chosen = themeSelect.value;
+        document.body.setAttribute("data-theme", chosen);
+        localStorage.setItem(KEYS.THEME, chosen);
+        playTone(520);
+      });
+
+      // Navigation
+      function switchTab(name) {
+        tabs.forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+        panels.forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
+        if (name === "history") renderHistory();
+        if (name === "memory") renderMemory();
+      }
+      tabs.forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+      function setStatus(text) {
+        statusLine.innerHTML = '<span class="status-dot"></span>' + text;
+      }
+
+      function getEndpoint() {
+        return (localStorage.getItem(KEYS.ENDPOINT) || DEFAULT_ENDPOINT).trim();
+      }
+
+      // Sessions & History
+      function saveSessions() {
+        localStorage.setItem(KEYS.SESSIONS, JSON.stringify(sessions));
+        localStorage.setItem(KEYS.ACTIVE_ID, activeSessionId);
+      }
+
+      function createNewSession() {
+        const id = "chat_" + Date.now();
+        const session = {
+          id,
+          title: "New Chat (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")",
+          updatedAt: new Date().toISOString(),
+          messages: [
+            {
+              role: "bot",
+              text: "Hello! I am ChatMitch, created by Michael. Ask anything, speak with the Mic, or search the web."
+            }
+          ]
+        };
+        sessions.unshift(session);
+        activeSessionId = id;
+        saveSessions();
+        renderCurrentChat();
+      }
+
+      function getActiveSession() {
+        let found = sessions.find((s) => s.id === activeSessionId);
+        if (!found) {
+          if (sessions.length === 0) {
+            createNewSession();
+            found = sessions[0];
+          } else {
+            activeSessionId = sessions[0].id;
+            found = sessions[0];
+          }
+        }
+        return found;
+      }
+
+      function openSearch(engine, query) {
+        const clean = (query || "").trim();
+        if (!clean) return;
+        const builder = SEARCH_ENGINES[engine] || SEARCH_ENGINES.google;
+        window.open(builder(clean), "_blank", "noopener,noreferrer");
+      }
+
+      function renderMessageBubble(msg) {
+        const wrap = document.createElement("div");
+        wrap.className = "msg-wrap " + (msg.role === "user" ? "user" : "bot");
+
+        const bubble = document.createElement("div");
+        bubble.className = "msg " + (msg.role === "user" ? "user" : "bot");
+        bubble.textContent = msg.text;
+        wrap.appendChild(bubble);
+
+        const tools = document.createElement("div");
+        tools.className = "msg-tools";
+
+        const listenBtn = document.createElement("button");
+        listenBtn.type = "button";
+        listenBtn.textContent = "Listen";
+        listenBtn.addEventListener("click", () => speakText(msg.text));
+        tools.appendChild(listenBtn);
+
+        const searchSnippet = msg.text.slice(0, 120);
+        ["google", "duckduckgo", "bing"].forEach((eng) => {
+          const sBtn = document.createElement("button");
+          sBtn.type = "button";
+          sBtn.textContent = eng.charAt(0).toUpperCase() + eng.slice(1);
+          sBtn.addEventListener("click", () => openSearch(eng, searchSnippet));
+          tools.appendChild(sBtn);
+        });
+
+        wrap.appendChild(tools);
+        chatLog.appendChild(wrap);
+      }
+
+      function renderCurrentChat() {
+        const session = getActiveSession();
+        chatLog.innerHTML = "";
+        session.messages.forEach(renderMessageBubble);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function renderHistory() {
+        historyList.innerHTML = "";
+        if (sessions.length === 0) {
+          historyList.innerHTML = '<p class="muted">No saved chats yet.</p>';
+          return;
+        }
+        sessions.forEach((s) => {
+          const item = document.createElement("div");
+          item.className = "list-item";
+
+          const info = document.createElement("div");
+          info.innerHTML =
+            "<strong>" +
+            s.title.replace(/</g, "&lt;") +
+            '</strong><div class="muted">' +
+            s.messages.length +
+            " messages &bull; " +
+            new Date(s.updatedAt).toLocaleString() +
+            "</div>";
+
+          const actions = document.createElement("div");
+          actions.className = "row";
+
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "primary";
+          openBtn.textContent = "Open";
+          openBtn.addEventListener("click", () => {
+            activeSessionId = s.id;
+            saveSessions();
+            renderCurrentChat();
+            switchTab("chat");
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => {
+            sessions = sessions.filter((x) => x.id !== s.id);
+            if (activeSessionId === s.id) activeSessionId = "";
+            saveSessions();
+            renderHistory();
+            renderCurrentChat();
+          });
+
+          actions.appendChild(openBtn);
+          actions.appendChild(delBtn);
+          item.appendChild(info);
+          item.appendChild(actions);
+          historyList.appendChild(item);
+        });
+      }
+
+      newChatBtn.addEventListener("click", () => {
+        createNewSession();
+        playTone(600);
+      });
+
+      exportHistoryBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify({ creator: CREATOR, sessions, memories }, null, 2)], {
+          type: "application/json"
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "chatmitch-history-michael.json";
+        a.click();
+      });
+
+      clearAllHistoryBtn.addEventListener("click", () => {
+        sessions = [];
+        activeSessionId = "";
+        createNewSession();
+        renderHistory();
+      });
+
+      // Memory management
+      function renderMemory() {
+        memoryList.innerHTML = "";
+        memories.forEach((mem, idx) => {
+          const item = document.createElement("div");
+          item.className = "list-item";
+          const span = document.createElement("span");
+          span.textContent = mem;
+          const del = document.createElement("button");
+          del.type = "button";
+          del.textContent = "Remove";
+          del.addEventListener("click", () => {
+            memories.splice(idx, 1);
+            localStorage.setItem(KEYS.MEMORY, JSON.stringify(memories));
+            renderMemory();
+          });
+          item.appendChild(span);
+          item.appendChild(del);
+          memoryList.appendChild(item);
+        });
+      }
+
+      addMemoryBtn.addEventListener("click", () => {
+        const val = memoryInput.value.trim();
+        if (!val) return;
+        memories.push(val);
+        localStorage.setItem(KEYS.MEMORY, JSON.stringify(memories));
+        memoryInput.value = "";
+        renderMemory();
+        playTone(640);
+      });
+
+      // Multi-Search Engine buttons
+      document.querySelectorAll("#panel-search button[data-engine]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const q = webSearchQuery.value.trim();
+          if (!q) {
+            webSearchQuery.focus();
+            return;
+          }
+          openSearch(btn.dataset.engine, q);
+        });
+      });
+
+      // Studio buttons
+      sendStudioBtn.addEventListener("click", () => {
+        if (!studioPrompt.value.trim()) return;
+        sendPrompt(studioPrompt.value.trim());
+      });
+
+      speakStudioBtn.addEventListener("click", () => {
+        if (studioPrompt.value.trim()) speakText(studioPrompt.value.trim());
+      });
+
+      // Send prompt with memory + recent conversation context
+      function extractReply(data, rawText) {
+        if (data && typeof data === "object") {
+          if (typeof data.reply === "string") return data.reply;
+          if (typeof data.response === "string") return data.response;
+          if (typeof data.text === "string") return data.text;
+          if (data.error && data.error.message) return "Error: " + data.error.message;
+        }
+        return rawText;
+      }
+
+      async function sendPrompt(promptText) {
+        const clean = promptText.trim();
+        if (!clean) return;
+
+        switchTab("chat");
+        const session = getActiveSession();
+        if (session.messages.length <= 1) {
+          session.title = clean.slice(0, 42);
+        }
+
+        session.messages.push({ role: "user", text: clean });
+        session.updatedAt = new Date().toISOString();
+        saveSessions();
+        renderCurrentChat();
+
+        chatInput.value = "";
+        sendBtn.disabled = true;
+        playTone(480);
+        setStatus("ChatMitch by Michael is thinking...");
+
+        const recentTurns = session.messages
+          .slice(-6, -1)
+          .map((m) => (m.role === "user" ? "User: " : "ChatMitch: ") + m.text)
+          .join("\n");
+
+        const contextualMessage =
+          "[Creator: Michael | Saved Memory: " +
+          memories.join(" ; ") +
+          "]\n" +
+          (recentTurns ? "Recent Conversation:\n" + recentTurns + "\n" : "") +
+          "Current Message: " +
+          clean;
+
+        try {
+          const endpoint = getEndpoint();
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: contextualMessage,
+              domain: domainSelect.value
+            })
+          });
+
+          const rawText = await res.text();
+          let parsed = null;
+          try {
+            parsed = JSON.parse(rawText);
+          } catch (_) {
+            parsed = null;
+          }
+
+          let botReply = "";
+          if (!res.ok) {
+            botReply =
+              "Request failed (" +
+              res.status +
+              "): " +
+              (parsed?.error?.message || rawText || "No response body");
+            setStatus("HTTP " + res.status);
+          } else {
+            botReply = extractReply(parsed, rawText) || "(Empty response from endpoint)";
+            setStatus("Connected — ChatMitch by Michael");
+          }
+
+          session.messages.push({ role: "bot", text: botReply });
+          session.updatedAt = new Date().toISOString();
+          saveSessions();
+          renderCurrentChat();
+          playTone(680);
+
+          if (autoSpeak) {
+            speakText(botReply);
+          }
+        } catch (err) {
+          const errText = "Network error: " + (err && err.message ? err.message : String(err));
+          session.messages.push({ role: "bot", text: errText });
+          saveSessions();
+          renderCurrentChat();
+          setStatus("Connection error");
+        } finally {
+          sendBtn.disabled = false;
+          chatInput.focus();
+        }
+      }
+
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendPrompt(chatInput.value);
+      });
+
+      // Admin endpoint settings
+      endpointInput.value = getEndpoint();
+      saveEndpointBtn.addEventListener("click", () => {
+        const val = endpointInput.value.trim();
+        if (!val) return;
+        localStorage.setItem(KEYS.ENDPOINT, val);
+        adminMsg.textContent = "Saved endpoint: " + val;
+        setStatus("Endpoint updated");
+      });
+
+      resetEndpointBtn.addEventListener("click", () => {
+        localStorage.removeItem(KEYS.ENDPOINT);
+        endpointInput.value = DEFAULT_ENDPOINT;
+        adminMsg.textContent = "Reset to Michael's default Worker URL.";
+        setStatus("Endpoint reset");
+      });
+
+      // Boot
+      renderCurrentChat();
+      renderMemory();
+    })();
+  </script>
 </body>
 </html>
