@@ -2057,18 +2057,15 @@ self.addEventListener('fetch', (event) => {
       persistPublicConfig();
       showToast(`Added ${email} (${roleSelect.value}).`);
     });
-    <script>
-  window.CHATMITCH_ENDPOINT = "https://chatmitch-api.michaelatwiine647.workers.dev";
-  const _origFetch = window.fetch.bind(window);
-  window.fetch = function(url, options) {
-    if (typeof url === "string" && (url.includes("generativelanguage.googleapis.com") || url.includes("/api/chat") || url.includes("workers.dev"))) {
-      return _origFetch(window.CHATMITCH_ENDPOINT, options);
-    }
-    return _origFetch(url, options);
-  };
-</script>
-
-
+      <script>
+    window.CHATMITCH_ENDPOINT = "https://chatmitch-api.michaelatwiine647.workers.dev";
+    const _origFetch = window.fetch.bind(window);
+    window.fetch = function(url, options) {
+      if (typeof url === "string" && (url.includes("generativelanguage.googleapis.com") || url.includes("/api/chat") || url.includes("workers.dev"))) {
+        return _origFetch(window.CHATMITCH_ENDPOINT, options);
+      }
+      return _origFetch(url, options);
+    };
     // Boot Application
     initPwaSupport();
     renderAll();
@@ -2076,3 +2073,5 @@ self.addEventListener('fetch', (event) => {
   </script>
 </body>
 </html>
+
+    
