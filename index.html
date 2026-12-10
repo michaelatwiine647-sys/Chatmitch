@@ -2066,12 +2066,15 @@ self.addEventListener('fetch', (event) => {
       }
       return _origFetch(url, options);
     };
+  </script>
+  <script>
     // Boot Application
-    initPwaSupport();
-    renderAll();
-    initFirebase();
+    if (typeof initPwaSupport === "function") initPwaSupport();
+    if (typeof renderAll === "function") renderAll();
+    if (typeof initFirebase === "function") initFirebase();
   </script>
 </body>
 </html>
+
 
     
