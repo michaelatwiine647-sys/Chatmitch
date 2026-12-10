@@ -1,0 +1,2068 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="ChatMitch by Michael Atwiine — Intelligence Without Boundaries. General-purpose AI assistant, Debate Arena, Image Studio, Workspaces, and Admin Console." />
+  <title>ChatMitch by Michael Atwiine — Intelligence Without Boundaries.</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- PDF.js for client-side PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .mic-recording::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 0.75rem;
+      border: 2px solid #f43f5e;
+      animation: pulseRing 1.3s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- Main App Shell -->
+  <div id="app" class="flex flex-col min-h-screen w-full max-w-5xl mx-auto bg-white dark:bg-slate-900 shadow-2xl border-x border-slate-200 dark:border-slate-800/80">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-400 flex items-center justify-center font-extrabold text-white shrink-0 shadow-md tracking-tight">
+          CM
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="brandTitle" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">ChatMitch</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+              by Michael Atwiine
+            </span>
+          </div>
+          <p id="brandTagline" class="text-xs text-slate-500 dark:text-slate-400 truncate">Intelligence Without Boundaries.</p>
+        </div>
+      </div>
+
+      <!-- Header Right Controls: Install App, Theme, User Account -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Prominent Install App Button (triggers beforeinstallprompt or opens Android Install Modal) -->
+        <button
+          id="headerInstallBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 active:scale-95 text-white shadow-md flex items-center gap-1.5 transition"
+          title="Install ChatMitch on Android Home Screen"
+        >
+          <span>📲</span>
+          <span>Install App</span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="p-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition"
+          title="Toggle Dark / Light Theme"
+          aria-label="Toggle Theme"
+        >
+          🌓
+        </button>
+
+        <!-- Account / Cloud Sync Button -->
+        <button
+          id="openAuthModalBtn"
+          type="button"
+          class="px-2.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1.5"
+          title="Account & Cloud Sync"
+        >
+          <span id="authStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="authHeaderLabel" class="max-w-[76px] truncate">Account</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Owner Announcement Banner -->
+    <div id="announcementBanner" class="bg-indigo-50 dark:bg-indigo-950/70 border-b border-indigo-200 dark:border-indigo-500/30 px-4 py-2 text-xs text-indigo-900 dark:text-indigo-200 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="shrink-0">📢</span>
+        <span id="announcementText" class="truncate font-medium">Welcome to ChatMitch by Michael Atwiine — Intelligence Without Boundaries.</span>
+      </div>
+      <button id="dismissAnnouncementBtn" type="button" class="text-indigo-600 dark:text-indigo-300 hover:opacity-75 p-1 rounded shrink-0" aria-label="Dismiss announcement">✕</button>
+    </div>
+
+    <!-- Primary Mode Navigation -->
+    <nav aria-label="Main Navigation" class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1">
+      <button data-tab="chat" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition bg-indigo-600 text-white shadow">
+        <span>💬</span>
+        <span>Chat</span>
+      </button>
+      <button data-tab="debate" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+        <span>⚖️</span>
+        <span>Debate</span>
+      </button>
+      <button data-tab="studio" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+        <span>🎨</span>
+        <span>Studio</span>
+      </button>
+      <button data-tab="workspaces" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+        <span>🗂️</span>
+        <span>Notes</span>
+      </button>
+      <button data-tab="admin" class="nav-tab flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+        <span>🛡️</span>
+        <span>Admin</span>
+      </button>
+    </nav>
+
+    <!-- Main Views Container -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+
+      <!-- ========================================================= -->
+      <!-- 1. AI CHAT ASSISTANT VIEW                                 -->
+      <!-- ========================================================= -->
+      <section id="view-chat" class="flex-1 flex flex-col p-3 sm:p-4 gap-3 overflow-y-auto">
+        <!-- Domain, Research, Documents, Memory Toolbar -->
+        <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <label for="domainSelect" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Domain:</label>
+              <select id="domainSelect" class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 text-xs rounded-xl px-2.5 py-1.5 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="General Intelligence">🌐 General Intelligence</option>
+                <option value="Science">🔬 Science</option>
+                <option value="Medicine">🩺 Medicine</option>
+                <option value="Technology">💻 Technology</option>
+                <option value="History">🏛️ History</option>
+                <option value="Mathematics">📐 Mathematics</option>
+                <option value="Business">📊 Business</option>
+                <option value="Law">⚖️ Law</option>
+                <option value="Education">🎓 Education</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="toggleWebSearchBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 transition">
+                🔎 Live Research: <span id="webSearchStatus" class="text-emerald-600 dark:text-emerald-400">ON</span>
+              </button>
+              <button id="toggleMemoryDrawerBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 transition">
+                🧠 Memory (<span id="memoryCountBadge">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Document/PDF Upload, Camera/Image Understanding, Export & Clear -->
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 dark:border-slate-700/60">
+            <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/25 border border-indigo-500/30 transition flex items-center gap-1.5">
+              <span>📄</span>
+              <span>Upload PDF / Doc</span>
+              <input id="docFileInput" type="file" accept=".pdf,.txt,.md,.csv,.json,.log,.html" class="hidden" />
+            </label>
+
+            <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-semibold bg-purple-500/15 text-purple-700 dark:text-purple-300 hover:bg-purple-500/25 border border-purple-500/30 transition flex items-center gap-1.5">
+              <span>📷</span>
+              <span>Photo / Image Q&A</span>
+              <input id="imageFileInput" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <button id="summarizeDocBtn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/30 border border-emerald-500/40 transition">
+              ✨ Summarize Doc
+            </button>
+
+            <div class="ml-auto flex items-center gap-1.5">
+              <button id="exportChatMdBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-indigo-500 transition" title="Export conversation as Markdown">
+                ⬇️ Export
+              </button>
+              <button id="clearChatBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Attachment Bar -->
+          <div id="attachmentPreview" class="hidden bg-white dark:bg-slate-900 border border-indigo-500/40 rounded-xl p-2.5 text-xs flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <img id="attachmentThumb" alt="Attached preview" class="hidden w-10 h-10 rounded-lg object-cover border border-slate-700 shrink-0" />
+              <div id="attachmentInfo" class="text-slate-700 dark:text-slate-200 font-medium truncate"></div>
+            </div>
+            <button id="removeAttachmentBtn" type="button" class="text-rose-500 hover:text-rose-400 font-bold shrink-0 px-2 py-1">Remove</button>
+          </div>
+        </div>
+
+        <!-- Personal Memory & Privacy Controls Drawer -->
+        <div id="memoryPanel" class="hidden bg-slate-50 dark:bg-slate-800/90 border border-indigo-500/40 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900 dark:text-white">🧠 Personal Memory & Privacy Controls</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Synced to your account when signed in. Pause anytime or delete individual items.</p>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold bg-white dark:bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700">
+              <input id="memoryEnabledCheckbox" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
+              <span>Use Memory in AI</span>
+            </label>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="newMemoryInput" type="text" placeholder="Add memory (e.g., 'I am studying constitutional law in Uganda')..." class="flex-1 bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="addMemoryBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">Save</button>
+            <button id="clearAllMemoryBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-300 border border-rose-500/30">Wipe All</button>
+          </div>
+
+          <ul id="memoryList" class="space-y-1.5 max-h-36 overflow-y-auto text-xs"></ul>
+        </div>
+
+        <!-- Chat Messages Stream -->
+        <div id="chatMessages" class="flex-1 space-y-3 overflow-y-auto pr-1 min-h-[250px]"></div>
+
+        <!-- Chat Composer -->
+        <form id="chatForm" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl p-2 flex items-end gap-2 safe-bottom">
+          <button
+            id="voiceInputBtn"
+            type="button"
+            class="relative p-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 transition shrink-0"
+            title="Voice Input (Speak to ChatMitch)"
+            aria-label="Voice Input"
+          >
+            🎤
+          </button>
+
+          <textarea
+            id="chatInput"
+            rows="1"
+            placeholder="Ask ChatMitch anything — science, law, math, live news, or uploaded docs..."
+            class="flex-1 bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 resize-none max-h-32 py-2 px-1 focus:outline-none"
+          ></textarea>
+
+          <button
+            id="speakLastReplyBtn"
+            type="button"
+            class="p-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-emerald-600 dark:text-emerald-300 border border-slate-300 dark:border-slate-700 transition shrink-0"
+            title="Read Last Reply Aloud"
+            aria-label="Read Last Reply Aloud"
+          >
+            🔊
+          </button>
+
+          <button
+            id="chatSubmitBtn"
+            type="submit"
+            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-sm font-bold transition shrink-0 shadow"
+          >
+            Send
+          </button>
+        </form>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 2. DEDICATED DEBATE ARENA VIEW                            -->
+      <!-- ========================================================= -->
+      <section id="view-debate" class="hidden flex-1 flex flex-col p-3 sm:p-4 gap-3 overflow-y-auto">
+        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>⚖️</span>
+                <span>Debate Arena</span>
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Live multi-round AI opponent, judge scoring, rebuttal coaching, and transcript export.</p>
+            </div>
+            <span id="debateRoundBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+              Round 1: Opening
+            </span>
+          </div>
+
+          <div>
+            <label for="debateTopicInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Debate Motion / Resolution</label>
+            <input
+              id="debateTopicInput"
+              type="text"
+              value="Resolved: Open-source AI accelerates human progress more safely than closed frontier models."
+              class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="userStanceSelect" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Your Stance</label>
+              <select id="userStanceSelect" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Pro (Affirmative)">Pro (Affirmative)</option>
+                <option value="Con (Opposition)">Con (Opposition)</option>
+                <option value="Neutral / Analytical">Neutral / Analytical</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="aiRoleSelect" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">ChatMitch's Role</label>
+              <select id="aiRoleSelect" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Opponent">⚔️ Opponent (Argue Counter-Case)</option>
+                <option value="Judge">🏛️ Judge (Score Logic & Clash)</option>
+                <option value="Coach">📋 Coach (Fallacy & Rebuttal Coaching)</option>
+                <option value="Debate Partner">🤝 Debate Partner (Co-Build Arguments)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="startDebateBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+              Start / Reset Debate
+            </button>
+            <button id="requestScoreBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 transition">
+              📊 AI Judge Scorecard
+            </button>
+            <button id="saveDebateTranscriptBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-900 hover:opacity-80 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 transition">
+              💾 Save Transcript to Notes
+            </button>
+          </div>
+        </div>
+
+        <!-- Debate Transcript -->
+        <div id="debateLog" class="flex-1 space-y-3 overflow-y-auto min-h-[200px]"></div>
+
+        <!-- Debate Composer -->
+        <form id="debateForm" class="bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-2xl p-2 flex items-end gap-2 safe-bottom">
+          <textarea
+            id="debateArgumentInput"
+            rows="2"
+            placeholder="Deliver your opening statement, evidence, or rebuttal..."
+            class="flex-1 bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 resize-none py-1.5 px-2 focus:outline-none"
+          ></textarea>
+          <button id="debateSubmitBtn" type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-extrabold transition shrink-0 shadow">
+            Deliver
+          </button>
+        </form>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 3. AI IMAGE STUDIO VIEW                                   -->
+      <!-- ========================================================= -->
+      <section id="view-studio" class="hidden flex-1 flex flex-col p-3 sm:p-4 gap-4 overflow-y-auto">
+        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>🎨</span>
+              <span>ChatMitch AI Image Studio</span>
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Generate original illustrations, diagrams, posters, and concept art directly on your phone.</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <label for="imageGenPromptInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Describe the image you want to create</label>
+            <textarea
+              id="imageGenPromptInput"
+              rows="3"
+              placeholder="e.g., A futuristic East African innovation center surrounded by lush green hills at golden sunrise, clean architectural photography..."
+              class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            ></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <label for="imageAspectSelect" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Aspect:</label>
+                <select id="imageAspectSelect" class="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 dark:text-white">
+                  <option value="1:1">1:1 Square</option>
+                  <option value="16:9">16:9 Widescreen</option>
+                  <option value="9:16">9:16 Mobile Portrait</option>
+                  <option value="4:3">4:3 Presentation</option>
+                </select>
+              </div>
+
+              <button id="generateImageBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow transition">
+                ✨ Generate Image
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generated Image Output Card -->
+        <div id="studioOutputCard" class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[260px] gap-3">
+          <div id="studioLoading" class="hidden flex flex-col items-center gap-2 text-xs text-indigo-500 dark:text-indigo-300 font-semibold">
+            <div class="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+            <span>Generating artwork with Gemini Image AI...</span>
+          </div>
+          <p id="studioEmptyText" class="text-xs text-slate-500 dark:text-slate-400 text-center">Your generated images will appear here with 1-tap download.</p>
+          <img id="studioResultImg" alt="Generated AI artwork" class="hidden max-h-96 w-auto rounded-xl shadow-lg border border-slate-300 dark:border-slate-700" />
+          <a id="downloadGeneratedImgBtn" download="chatmitch-art.png" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+            ⬇️ Download PNG
+          </a>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 4. WORKSPACES, NOTES & DOCUMENT EXPORT VIEW               -->
+      <!-- ========================================================= -->
+      <section id="view-workspaces" class="hidden flex-1 flex flex-col p-3 sm:p-4 gap-3 overflow-y-auto">
+        <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🗂️ Workspaces, Notes & Document Creator</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Organize research, debate transcripts, and export clean documents.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="workspaceSelect" class="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+              <button id="addWorkspaceBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">
+                + Workspace
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <input id="noteTitleInput" type="text" placeholder="Document or note title..." class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <textarea id="noteBodyInput" rows="4" placeholder="Write notes, draft reports, or paste research summaries..." class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button id="aiDraftNoteBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-600/15 hover:bg-purple-600/25 text-purple-700 dark:text-purple-300 border border-purple-500/40 transition">
+                ✨ AI Expand Draft
+              </button>
+              <button id="saveNoteBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+                Save Note
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="notesList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- 5. OWNER / ADMIN DASHBOARD VIEW                           -->
+      <!-- ========================================================= -->
+      <section id="view-admin" class="hidden flex-1 flex flex-col p-3 sm:p-4 gap-4 overflow-y-auto">
+        <!-- Admin Passcode / Role Gate -->
+        <div id="adminLockGate" class="bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 max-w-md w-full mx-auto my-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/30 flex items-center justify-center text-xl">🔐</div>
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Owner / Admin Console</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Restricted to Michael Atwiine & authorized admins</p>
+            </div>
+          </div>
+
+          <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-800 dark:text-amber-200 space-y-1">
+            <p class="font-bold">Admin Access Note:</p>
+            <p>Initial owner passcode is <code class="bg-slate-900 text-amber-300 px-1.5 py-0.5 rounded">mitch2026</code>. Update this passcode inside the dashboard after unlocking.</p>
+          </div>
+
+          <form id="adminLoginForm" class="space-y-3">
+            <input
+              id="adminPasscodeInput"
+              type="password"
+              placeholder="Enter owner/admin passcode..."
+              class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <p id="adminLoginError" class="hidden text-xs text-rose-500 font-semibold">Incorrect passcode. Please try again.</p>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">
+              Unlock Admin Dashboard
+            </button>
+          </form>
+        </div>
+
+        <!-- Unlocked Owner/Admin Control Center -->
+        <div id="adminPanelContent" class="hidden space-y-4 pb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🛡️ ChatMitch Owner Control Center</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Live branding, feature flags, usage telemetry, and user access management.</p>
+            </div>
+            <button id="lockAdminBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 hover:opacity-80 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
+              Lock Console
+            </button>
+          </div>
+
+          <!-- Usage Stats -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">AI Chats</p>
+              <p id="metricMessages" class="text-xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-0.5">0</p>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Debate Rounds</p>
+              <p id="metricDebates" class="text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0</p>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Saved Notes</p>
+              <p id="metricNotes" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0</p>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Managed Users</p>
+              <p id="metricUsers" class="text-xl font-extrabold text-purple-600 dark:text-purple-400 mt-0.5">2</p>
+            </div>
+          </div>
+
+          <!-- Branding & Updates -->
+          <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">🎨 Branding, Announcements & Security</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">App Name</label>
+                <input id="adminBrandName" type="text" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Tagline</label>
+                <input id="adminBrandTagline" type="text" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Global Announcement Banner</label>
+              <input id="adminAnnouncement" type="text" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Update Admin Passcode (Leave blank to keep current)</label>
+              <input id="adminNewPasscode" type="password" placeholder="Enter new passcode..." class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white" />
+            </div>
+            <button id="saveAdminSettingsBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
+              Publish & Sync Settings
+            </button>
+          </div>
+
+          <!-- Feature Flags -->
+          <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">🚩 Live Feature Flags</h3>
+            <div id="featureFlagsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+          </div>
+
+          <!-- Users & Roles -->
+          <div class="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">👥 User Access & Role Management</h3>
+            <div class="flex flex-wrap gap-2">
+              <input id="newUserEmailInput" type="email" placeholder="user@example.com" class="flex-1 min-w-[160px] bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white" />
+              <select id="newUserRoleSelect" class="bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs text-slate-900 dark:text-white">
+                <option value="Member">Member</option>
+                <option value="Debater">Debater</option>
+                <option value="Moderator">Moderator</option>
+                <option value="Admin">Admin</option>
+              </select>
+              <button id="addUserBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">Add User</button>
+            </div>
+            <ul id="adminUsersList" class="divide-y divide-slate-200 dark:divide-slate-700/70 text-xs"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toastMessage" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white border border-indigo-500/60 px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl text-center max-w-[90vw]"></div>
+
+    <!-- ========================================================= -->
+    <!-- ANDROID PWA INSTALL MODAL                                 -->
+    <!-- ========================================================= -->
+    <div id="installModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl my-auto">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+            <span>📲</span>
+            <span>Install ChatMitch on Android</span>
+          </h2>
+          <button id="closeInstallModalBtn" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1">✕</button>
+        </div>
+
+        <!-- Direct Native Install Trigger (shown when beforeinstallprompt is ready) -->
+        <div id="nativePromptReadyBox" class="hidden bg-emerald-500/15 border border-emerald-500/40 rounded-xl p-3.5 space-y-2">
+          <p class="text-xs font-bold text-emerald-700 dark:text-emerald-300">✅ Ready for 1-Tap Home Screen Installation!</p>
+          <button id="triggerNativeInstallBtn" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow">
+            Install ChatMitch Now
+          </button>
+        </div>
+
+        <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p class="font-bold text-slate-900 dark:text-white">How to add ChatMitch as an app icon on Android:</p>
+          <ol class="list-decimal list-inside space-y-1.5">
+            <li>Open your hosted <span class="font-bold text-indigo-600 dark:text-indigo-400">HTTPS</span> URL of ChatMitch in <strong>Google Chrome</strong> on Android.</li>
+            <li>Tap the <strong>three-dot menu (⋮)</strong> in the top-right corner of Chrome.</li>
+            <li>Select <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong> and tap <strong>Install</strong>.</li>
+          </ol>
+
+          <div class="bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 rounded-xl p-3 space-y-2">
+            <p class="font-bold text-slate-900 dark:text-white">1-Tap PWA Deployment Files (for GitHub Pages / Cloudflare / Vercel):</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Place <code class="text-indigo-500">manifest.json</code> and <code class="text-indigo-500">sw.js</code> beside <code class="text-indigo-500">index.html</code> so Chrome displays the native Android install prompt automatically:</p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button id="downloadManifestBtn" type="button" class="py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition">
+                ⬇️ manifest.json
+              </button>
+              <button id="downloadSwBtn" type="button" class="py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-[11px] font-bold transition">
+                ⬇️ sw.js
+              </button>
+              <button id="copyManifestBtn" type="button" class="py-1.5 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold">
+                📋 Copy manifest.json
+              </button>
+              <button id="copySwBtn" type="button" class="py-1.5 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-[11px] font-semibold">
+                📋 Copy sw.js
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button id="gotItInstallBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:opacity-90 text-slate-900 dark:text-white text-xs font-bold transition">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ACCOUNT & CLOUD SYNC MODAL (FIREBASE AUTH)                -->
+    <!-- ========================================================= -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">☁️ Account & Cloud Sync</h2>
+          <button id="closeAuthModalBtn" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1">✕</button>
+        </div>
+
+        <div id="currentAccountBox" class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-xs space-y-1">
+          <p class="text-slate-500 dark:text-slate-400">Signed in as:</p>
+          <p id="currentUserDisplay" class="font-bold text-slate-900 dark:text-white break-all">Connecting...</p>
+          <p id="cloudSyncBadge" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">Cloud persistence active</p>
+        </div>
+
+        <form id="emailAuthForm" class="space-y-2.5">
+          <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">Sign in or create an account with Email & Password:</p>
+          <input id="authEmailInput" type="email" required placeholder="you@example.com" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white" />
+          <input id="authPasswordInput" type="password" required minlength="6" placeholder="Password (min 6 characters)" class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white" />
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="emailSignInBtn" type="submit" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">
+              Sign In
+            </button>
+            <button id="emailSignUpBtn" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+              Create Account
+            </button>
+          </div>
+        </form>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button id="guestContinueBtn" type="button" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Continue as Guest
+          </button>
+          <button id="signOutBtn" type="button" class="text-xs font-semibold text-rose-500 hover:underline">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION SCRIPT (FIREBASE + GEMINI API + PWA)          -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Configure PDF.js worker
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    // ---------------------------------------------------------
+    // 1. DEFAULT STATE & PERSISTENCE SETUP
+    // ---------------------------------------------------------
+    const appId = typeof __app_id !== "undefined" ? __app_id : "chatmitch-michael-atwiine";
+    const apiKey = ""; // Runtime-provided Gemini API key
+
+    const defaultState = {
+      branding: {
+        name: "ChatMitch",
+        tagline: "Intelligence Without Boundaries.",
+        announcement: "ChatMitch by Michael Atwiine is live — Ask across Science, Medicine, Law, Math, Debate, or Image Studio."
+      },
+      adminPasscode: "mitch2026",
+      features: {
+        debateArena: true,
+        imageStudio: true,
+        voice: true,
+        memory: true,
+        documentTools: true,
+        webSearch: true
+      },
+      memoryEnabled: true,
+      memories: [
+        "Created by Michael Atwiine with tagline 'Intelligence Without Boundaries.'",
+        "Provide clear, structured, accurate, and comprehensive explanations."
+      ],
+      messages: [
+        {
+          role: "assistant",
+          text: "Welcome! I am **ChatMitch** by Michael Atwiine — *Intelligence Without Boundaries.* Ask me anything across **Science, Medicine, Technology, History, Mathematics, Business, Law, and Education**, upload a PDF/image, or step into the **Debate Arena**.",
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        }
+      ],
+      debate: {
+        topic: "Resolved: Open-source AI accelerates human progress more safely than closed frontier models.",
+        stance: "Pro (Affirmative)",
+        role: "Opponent",
+        round: 1,
+        log: [
+          {
+            speaker: "System",
+            text: "Debate Arena ready. Set your motion, choose your stance and ChatMitch's role, and deliver your opening argument."
+          }
+        ]
+      },
+      workspaces: {
+        "General Research": [
+          {
+            id: "note_welcome",
+            title: "ChatMitch Workspace Guide",
+            body: "Use workspaces to organize study notes, legal briefs, business plans, and saved Debate Arena transcripts."
+          }
+        ]
+      },
+      activeWorkspace: "General Research",
+      users: [
+        { email: "michael.atwiine@chatmitch.app", role: "Owner / Admin", active: true },
+        { email: "community.member@chatmitch.app", role: "Member", active: true }
+      ],
+      stats: {
+        messagesSent: 1,
+        debateTurns: 0
+      }
+    };
+
+    let state = structuredClone(defaultState);
+    let currentUser = null;
+    let db = null;
+    let auth = null;
+    let unsubscribePublicConfig = null;
+    let unsubscribeUserDoc = null;
+    let adminUnlocked = false;
+    let deferredInstallPrompt = null;
+    let attachmentData = null; // { kind: 'doc'|'image', name, mimeType, textContent, base64Data, previewUrl }
+
+    // ---------------------------------------------------------
+    // 2. PWA MANIFEST & SERVICE WORKER ASSETS (FOR ANDROID)
+    // ---------------------------------------------------------
+    const MANIFEST_JSON_CONTENT = JSON.stringify(
+      {
+        name: "ChatMitch by Michael Atwiine",
+        short_name: "ChatMitch",
+        description: "Intelligence Without Boundaries.",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#0f172a",
+        theme_color: "#4f46e5",
+        icons: [
+          {
+            src: "https://placehold.co/192x192/4f46e5/ffffff.png?text=CM",
+            sizes: "192x192",
+            type: "image/png",
+            purpose: "any maskable"
+          },
+          {
+            src: "https://placehold.co/512x512/4f46e5/ffffff.png?text=CM",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "any maskable"
+          }
+        ]
+      },
+      null,
+      2
+    );
+
+    const SW_JS_CONTENT = `const CACHE_NAME = 'chatmitch-v3';
+const ASSETS = ['./', './index.html', './manifest.json'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});`;
+
+    function initPwaSupport() {
+      try {
+        // Attach dynamic blob manifest for immediate preview inspection
+        const blob = new Blob([MANIFEST_JSON_CONTENT], { type: "application/manifest+json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = url;
+        document.head.appendChild(link);
+      } catch (e) {
+        console.warn("Manifest attachment skipped:", e);
+      }
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {
+          // Expected until sw.js is hosted alongside index.html over HTTPS
+        });
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        const nativeBox = document.getElementById("nativePromptReadyBox");
+        if (nativeBox) nativeBox.classList.remove("hidden");
+        const headerBtn = document.getElementById("headerInstallBtn");
+        if (headerBtn) headerBtn.classList.add("ring-2", "ring-emerald-400");
+      });
+    }
+
+    async function triggerAndroidInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("Installing ChatMitch to your Android home screen...");
+        }
+        deferredInstallPrompt = null;
+        document.getElementById("nativePromptReadyBox").classList.add("hidden");
+      } else {
+        document.getElementById("installModal").classList.remove("hidden");
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 3. FIREBASE AUTHENTICATION & FIRESTORE CLOUD SYNC
+    // ---------------------------------------------------------
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined") {
+          document.getElementById("currentUserDisplay").textContent = "Offline / Session Mode";
+          document.getElementById("cloudSyncBadge").textContent = "Configure Firebase runtime for multi-device sync";
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before attaching Firestore listeners
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          updateAccountUI();
+          if (user) {
+            attachFirestoreListeners(user);
+          }
+        });
+      } catch (err) {
+        console.warn("Firebase initialization fallback:", err);
+        document.getElementById("currentUserDisplay").textContent = "Session Mode Active";
+      }
+    }
+
+    function updateAccountUI() {
+      const label = document.getElementById("authHeaderLabel");
+      const dot = document.getElementById("authStatusDot");
+      const display = document.getElementById("currentUserDisplay");
+      if (currentUser) {
+        const isAnon = currentUser.isAnonymous;
+        label.textContent = isAnon ? "Guest" : (currentUser.email || "Account");
+        dot.className = `w-2 h-2 rounded-full ${isAnon ? "bg-amber-400" : "bg-emerald-400"}`;
+        display.textContent = isAnon
+          ? `Guest Session (ID: ${currentUser.uid})`
+          : `${currentUser.email} (ID: ${currentUser.uid})`;
+      } else {
+        label.textContent = "Sign In";
+        dot.className = "w-2 h-2 rounded-full bg-rose-400";
+        display.textContent = "Not signed in";
+      }
+    }
+
+    function attachFirestoreListeners(user) {
+      if (!db || !user) return;
+      if (unsubscribePublicConfig) unsubscribePublicConfig();
+      if (unsubscribeUserDoc) unsubscribeUserDoc();
+
+      // RULE 1: Strict public path for shared branding/flags/stats
+      const publicConfigRef = doc(db, "artifacts", appId, "public", "data", "config", "main");
+      unsubscribePublicConfig = onSnapshot(
+        publicConfigRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.branding) state.branding = { ...state.branding, ...data.branding };
+            if (data.features) state.features = { ...state.features, ...data.features };
+            if (data.adminPasscode) state.adminPasscode = data.adminPasscode;
+            if (Array.isArray(data.users)) state.users = data.users;
+            if (data.stats) state.stats = { ...state.stats, ...data.stats };
+            renderAll();
+          }
+        },
+        (error) => console.warn("Public config listener error:", error)
+      );
+
+      // RULE 1: Strict private user path for personal chats, notes, debates, memories
+      const userDocRef = doc(db, "artifacts", appId, "users", user.uid, "profile", "state");
+      unsubscribeUserDoc = onSnapshot(
+        userDocRef,
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (Array.isArray(data.messages) && data.messages.length) state.messages = data.messages;
+            if (Array.isArray(data.memories)) state.memories = data.memories;
+            if (typeof data.memoryEnabled === "boolean") state.memoryEnabled = data.memoryEnabled;
+            if (data.workspaces) state.workspaces = data.workspaces;
+            if (data.activeWorkspace) state.activeWorkspace = data.activeWorkspace;
+            if (data.debate) state.debate = { ...state.debate, ...data.debate };
+            renderAll();
+          }
+        },
+        (error) => console.warn("User state listener error:", error)
+      );
+    }
+
+    async function persistUserState() {
+      if (!db || !currentUser) return;
+      try {
+        const userDocRef = doc(db, "artifacts", appId, "users", currentUser.uid, "profile", "state");
+        await setDoc(
+          userDocRef,
+          {
+            messages: state.messages.slice(-50),
+            memories: state.memories,
+            memoryEnabled: state.memoryEnabled,
+            workspaces: state.workspaces,
+            activeWorkspace: state.activeWorkspace,
+            debate: state.debate,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn("Could not save user state to cloud:", err);
+      }
+    }
+
+    async function persistPublicConfig() {
+      if (!db || !currentUser) return;
+      try {
+        const publicConfigRef = doc(db, "artifacts", appId, "public", "data", "config", "main");
+        await setDoc(
+          publicConfigRef,
+          {
+            branding: state.branding,
+            features: state.features,
+            adminPasscode: state.adminPasscode,
+            users: state.users,
+            stats: state.stats,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+      } catch (err) {
+        console.warn("Could not save public config to cloud:", err);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. GEMINI API INTEGRATION (TEXT, SEARCH, VISION, IMAGE)
+    // ---------------------------------------------------------
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const response = await fetch(url, options);
+        if (response.ok) return response;
+        if (attempt === maxRetries || (response.status !== 429 && response.status < 500)) {
+          return response;
+        }
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        delay *= 2;
+      }
+    }
+
+    async function callGeminiText({ prompt, systemInstruction, useSearch = false, imagePart = null }) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const userParts = [{ text: prompt }];
+      if (imagePart && imagePart.base64Data) {
+        userParts.push({
+          inlineData: {
+            mimeType: imagePart.mimeType || "image/png",
+            data: imagePart.base64Data
+          }
+        });
+      }
+
+      const payload = {
+        contents: [{ role: "user", parts: userParts }],
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
+        }
+      };
+
+      if (useSearch) {
+        payload.tools = [{ google_search: {} }];
+      }
+
+      const response = await fetchWithBackoff(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`AI request failed (${response.status})`);
+      }
+
+      const result = await response.json();
+      const candidate = result.candidates?.[0];
+      const text = candidate?.content?.parts?.map((p) => p.text || "").join("") || "";
+
+      let sources = [];
+      const attributions = candidate?.groundingMetadata?.groundingAttributions;
+      if (Array.isArray(attributions)) {
+        sources = attributions
+          .map((a) => ({ uri: a.web?.uri, title: a.web?.title }))
+          .filter((s) => s.uri && s.title);
+      }
+
+      return { text, sources };
+    }
+
+    async function callGeminiImage(prompt, aspectRatio = "1:1") {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseModalities: ["IMAGE"],
+          imageConfig: { aspectRatio }
+        }
+      };
+
+      const response = await fetchWithBackoff(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`Image generation failed (${response.status})`);
+      }
+
+      const result = await response.json();
+      const part = result?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
+      if (!part || !part.inlineData?.data) {
+        throw new Error("No image returned from model.");
+      }
+      return `data:${part.inlineData.mimeType || "image/png"};base64,${part.inlineData.data}`;
+    }
+
+    // ---------------------------------------------------------
+    // 5. UI UTILITIES, THEME, NAVIGATION & RENDERING
+    // ---------------------------------------------------------
+    function showToast(msg) {
+      const toast = document.getElementById("toastMessage");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.add("hidden"), 3000);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch {
+        showToast("Copy failed — select and copy manually.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function formatMarkdownSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 text-xs font-mono">$1</code>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold">$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em class="italic">$1</em>')
+        .replace(/\n/g, "<br/>");
+    }
+
+    function switchTab(tabName) {
+      if (tabName === "debate" && !state.features.debateArena) {
+        showToast("Debate Arena is currently disabled by the Admin.");
+        return;
+      }
+      if (tabName === "studio" && !state.features.imageStudio) {
+        showToast("Image Studio is currently disabled by the Admin.");
+        return;
+      }
+
+      document.querySelectorAll('[id^="view-"]').forEach((el) => el.classList.add("hidden"));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("bg-indigo-600", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("shadow", active);
+        btn.classList.toggle("text-slate-600", !active);
+        btn.classList.toggle("dark:text-slate-300", !active);
+      });
+
+      if (tabName === "workspaces") renderWorkspaces();
+      if (tabName === "admin") renderAdmin();
+    }
+
+    function renderBranding() {
+      document.getElementById("brandTitle").textContent = state.branding.name || "ChatMitch";
+      document.getElementById("brandTagline").textContent = state.branding.tagline || "Intelligence Without Boundaries.";
+      document.title = `${state.branding.name} by Michael Atwiine — ${state.branding.tagline}`;
+
+      const banner = document.getElementById("announcementBanner");
+      const bannerText = document.getElementById("announcementText");
+      if (state.branding.announcement && state.branding.announcement.trim()) {
+        bannerText.textContent = state.branding.announcement;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      const searchEl = document.getElementById("webSearchStatus");
+      searchEl.textContent = state.features.webSearch ? "ON" : "OFF";
+      searchEl.className = state.features.webSearch
+        ? "text-emerald-600 dark:text-emerald-400"
+        : "text-slate-400";
+    }
+
+    function renderChat() {
+      const container = document.getElementById("chatMessages");
+      container.innerHTML = "";
+      state.messages.forEach((m) => {
+        const isUser = m.role === "user";
+        const row = document.createElement("div");
+        row.className = `flex ${isUser ? "justify-end" : "justify-start"}`;
+
+        const bubble = document.createElement("div");
+        bubble.className = `max-w-[88%] sm:max-w-[78%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed shadow-sm ${
+          isUser
+            ? "bg-indigo-600 text-white rounded-br-sm"
+            : "bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 rounded-bl-sm"
+        }`;
+
+        let sourcesHtml = "";
+        if (!isUser && Array.isArray(m.sources) && m.sources.length) {
+          const links = m.sources
+            .slice(0, 4)
+            .map(
+              (s) =>
+                `<a href="${s.uri}" target="_blank" rel="noopener noreferrer" class="inline-block underline text-indigo-600 dark:text-indigo-300 hover:opacity-80 mr-2 truncate max-w-[200px]">🔗 ${s.title}</a>`
+            )
+            .join("");
+          sourcesHtml = `<div class="mt-2 pt-1.5 border-t border-slate-200 dark:border-slate-700 text-[11px] flex flex-wrap gap-1">${links}</div>`;
+        }
+
+        bubble.innerHTML = `<div>${formatMarkdownSafe(m.text)}</div>${sourcesHtml}<div class="text-[10px] opacity-60 mt-1 text-right">${m.timestamp || ""}</div>`;
+        row.appendChild(bubble);
+        container.appendChild(row);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderMemory() {
+      document.getElementById("memoryEnabledCheckbox").checked = state.memoryEnabled;
+      document.getElementById("memoryCountBadge").textContent = state.memories.length;
+      const list = document.getElementById("memoryList");
+      list.innerHTML = "";
+      if (!state.memories.length) {
+        list.innerHTML = '<li class="text-slate-500 dark:text-slate-400 italic">No personal memory items saved.</li>';
+        return;
+      }
+      state.memories.forEach((item, idx) => {
+        const li = document.createElement("li");
+        li.className = "flex items-center justify-between gap-2 bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5";
+        li.innerHTML = `<span class="text-slate-800 dark:text-slate-200 truncate">${item}</span><button data-del-mem="${idx}" class="text-rose-500 hover:text-rose-400 font-bold shrink-0 px-1">✕</button>`;
+        list.appendChild(li);
+      });
+      list.querySelectorAll("[data-del-mem]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.memories.splice(Number(btn.dataset.delMem), 1);
+          renderMemory();
+          persistUserState();
+        });
+      });
+    }
+
+    function renderDebate() {
+      document.getElementById("debateTopicInput").value = state.debate.topic;
+      document.getElementById("userStanceSelect").value = state.debate.stance;
+      document.getElementById("aiRoleSelect").value = state.debate.role;
+
+      const roundLabels = [
+        "Round 1: Opening Statements",
+        "Round 2: Rebuttals",
+        "Round 3: Cross-Examination",
+        "Round 4: Closing Arguments"
+      ];
+      const badge = roundLabels[Math.min(state.debate.round - 1, roundLabels.length - 1)] || `Round ${state.debate.round}`;
+      document.getElementById("debateRoundBadge").textContent = badge;
+
+      const logEl = document.getElementById("debateLog");
+      logEl.innerHTML = "";
+      state.debate.log.forEach((entry) => {
+        const isUser = entry.speaker === "You";
+        const isJudge = entry.speaker.includes("Judge") || entry.speaker.includes("Coach");
+        const card = document.createElement("div");
+        card.className = `rounded-2xl p-3.5 text-sm border ${
+          isUser
+            ? "bg-indigo-50 dark:bg-indigo-950/50 border-indigo-300 dark:border-indigo-500/40 text-slate-900 dark:text-white"
+            : isJudge
+            ? "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-500/30 text-slate-900 dark:text-slate-100"
+            : "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100"
+        }`;
+        card.innerHTML = `<div class="text-xs font-extrabold mb-1 ${isUser ? "text-indigo-600 dark:text-indigo-300" : "text-amber-600 dark:text-amber-300"}">${entry.speaker}</div><div>${formatMarkdownSafe(entry.text)}</div>`;
+        logEl.appendChild(card);
+      });
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    function renderWorkspaces() {
+      const select = document.getElementById("workspaceSelect");
+      const names = Object.keys(state.workspaces);
+      if (!names.includes(state.activeWorkspace)) {
+        state.activeWorkspace = names[0];
+      }
+      select.innerHTML = names
+        .map((w) => `<option value="${w}" ${w === state.activeWorkspace ? "selected" : ""}>${w}</option>`)
+        .join("");
+
+      const notesList = document.getElementById("notesList");
+      const notes = state.workspaces[state.activeWorkspace] || [];
+      notesList.innerHTML = "";
+
+      if (!notes.length) {
+        notesList.innerHTML = '<div class="col-span-full text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-center">No notes in this workspace yet.</div>';
+        return;
+      }
+
+      notes.forEach((note) => {
+        const card = document.createElement("div");
+        card.className = "bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 flex flex-col justify-between gap-2";
+        card.innerHTML = `
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">${formatMarkdownSafe(note.title)}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${formatMarkdownSafe(note.body)}</p>
+          </div>
+          <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-200 dark:border-slate-700/60">
+            <button data-export-note="${note.id}" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Export .md</button>
+            <button data-del-note="${note.id}" class="text-xs font-semibold text-rose-500 hover:underline">Delete</button>
+          </div>
+        `;
+        notesList.appendChild(card);
+      });
+
+      notesList.querySelectorAll("[data-export-note]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const note = notes.find((n) => n.id === btn.dataset.exportNote);
+          if (!note) return;
+          downloadFile(
+            `${note.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "chatmitch-note"}.md`,
+            `# ${note.title}\n\n${note.body}\n\n---\n*Created with ChatMitch by Michael Atwiine*`,
+            "text/markdown"
+          );
+        });
+      });
+
+      notesList.querySelectorAll("[data-del-note]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.workspaces[state.activeWorkspace] = state.workspaces[state.activeWorkspace].filter(
+            (n) => n.id !== btn.dataset.delNote
+          );
+          renderWorkspaces();
+          persistUserState();
+          showToast("Note deleted.");
+        });
+      });
+    }
+
+    function renderAdmin() {
+      const gate = document.getElementById("adminLockGate");
+      const panel = document.getElementById("adminPanelContent");
+      if (!adminUnlocked) {
+        gate.classList.remove("hidden");
+        panel.classList.add("hidden");
+        return;
+      }
+      gate.classList.add("hidden");
+      panel.classList.remove("hidden");
+
+      const totalNotes = Object.values(state.workspaces).reduce((acc, arr) => acc + arr.length, 0);
+      document.getElementById("metricMessages").textContent = state.stats.messagesSent;
+      document.getElementById("metricDebates").textContent = state.stats.debateTurns;
+      document.getElementById("metricNotes").textContent = totalNotes;
+      document.getElementById("metricUsers").textContent = state.users.filter((u) => u.active).length;
+
+      document.getElementById("adminBrandName").value = state.branding.name;
+      document.getElementById("adminBrandTagline").value = state.branding.tagline;
+      document.getElementById("adminAnnouncement").value = state.branding.announcement;
+      document.getElementById("adminNewPasscode").value = "";
+
+      const flagLabels = [
+        ["debateArena", "Debate Arena"],
+        ["imageStudio", "AI Image Studio"],
+        ["voice", "Voice Input & Speech"],
+        ["memory", "Personal Memory"],
+        ["documentTools", "PDF & Document Tools"],
+        ["webSearch", "Live Internet Research"]
+      ];
+
+      const flagsBox = document.getElementById("featureFlagsContainer");
+      flagsBox.innerHTML = "";
+      flagLabels.forEach(([key, label]) => {
+        const checked = Boolean(state.features[key]);
+        const row = document.createElement("label");
+        row.className = "flex items-center justify-between bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 cursor-pointer";
+        row.innerHTML = `<span class="font-semibold text-slate-800 dark:text-slate-200">${label}</span><input type="checkbox" data-flag="${key}" ${checked ? "checked" : ""} class="w-4 h-4 accent-indigo-600" />`;
+        flagsBox.appendChild(row);
+      });
+
+      flagsBox.querySelectorAll("[data-flag]").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          state.features[e.target.dataset.flag] = e.target.checked;
+          renderBranding();
+          persistPublicConfig();
+          showToast("Feature flag updated.");
+        });
+      });
+
+      const usersList = document.getElementById("adminUsersList");
+      usersList.innerHTML = "";
+      state.users.forEach((u, i) => {
+        const li = document.createElement("li");
+        li.className = "py-2 flex items-center justify-between gap-2";
+        li.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-slate-900 dark:text-slate-100 font-semibold truncate">${u.email}</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">${u.role} • ${u.active ? "Active" : "Suspended"}</p>
+          </div>
+          <button data-toggle-user="${i}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-900 hover:opacity-80 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 shrink-0">
+            ${u.active ? "Suspend" : "Activate"}
+          </button>
+        `;
+        usersList.appendChild(li);
+      });
+
+      usersList.querySelectorAll("[data-toggle-user]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.toggleUser);
+          state.users[idx].active = !state.users[idx].active;
+          renderAdmin();
+          persistPublicConfig();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderBranding();
+      renderChat();
+      renderMemory();
+      renderDebate();
+      renderWorkspaces();
+      renderAdmin();
+    }
+
+    // ---------------------------------------------------------
+    // 6. EVENT LISTENERS: CHAT, DOCS, IMAGE VISION, VOICE
+    // ---------------------------------------------------------
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      showToast(document.documentElement.classList.contains("dark") ? "Dark theme active" : "Light theme active");
+    });
+
+    document.getElementById("headerInstallBtn").addEventListener("click", triggerAndroidInstall);
+    document.getElementById("triggerNativeInstallBtn").addEventListener("click", triggerAndroidInstall);
+    document.getElementById("closeInstallModalBtn").addEventListener("click", () => {
+      document.getElementById("installModal").classList.add("hidden");
+    });
+    document.getElementById("gotItInstallBtn").addEventListener("click", () => {
+      document.getElementById("installModal").classList.add("hidden");
+    });
+
+    document.getElementById("downloadManifestBtn").addEventListener("click", () => {
+      downloadFile("manifest.json", MANIFEST_JSON_CONTENT, "application/manifest+json");
+    });
+    document.getElementById("downloadSwBtn").addEventListener("click", () => {
+      downloadFile("sw.js", SW_JS_CONTENT, "application/javascript");
+    });
+    document.getElementById("copyManifestBtn").addEventListener("click", () => {
+      copyTextToClipboard(MANIFEST_JSON_CONTENT, "Copied manifest.json!");
+    });
+    document.getElementById("copySwBtn").addEventListener("click", () => {
+      copyTextToClipboard(SW_JS_CONTENT, "Copied sw.js!");
+    });
+
+    document.getElementById("dismissAnnouncementBtn").addEventListener("click", () => {
+      document.getElementById("announcementBanner").classList.add("hidden");
+    });
+
+    document.getElementById("toggleWebSearchBtn").addEventListener("click", () => {
+      state.features.webSearch = !state.features.webSearch;
+      renderBranding();
+      persistPublicConfig();
+      showToast(`Live Internet Research ${state.features.webSearch ? "ON" : "OFF"}`);
+    });
+
+    document.getElementById("toggleMemoryDrawerBtn").addEventListener("click", () => {
+      if (!state.features.memory) {
+        showToast("Personal Memory is disabled by Admin.");
+        return;
+      }
+      document.getElementById("memoryPanel").classList.toggle("hidden");
+      renderMemory();
+    });
+
+    document.getElementById("memoryEnabledCheckbox").addEventListener("change", (e) => {
+      state.memoryEnabled = e.target.checked;
+      persistUserState();
+      showToast(`Personal Memory ${state.memoryEnabled ? "enabled" : "paused"}`);
+    });
+
+    document.getElementById("addMemoryBtn").addEventListener("click", () => {
+      const inp = document.getElementById("newMemoryInput");
+      const val = inp.value.trim();
+      if (!val) return;
+      state.memories.unshift(val);
+      inp.value = "";
+      renderMemory();
+      persistUserState();
+      showToast("Saved to Personal Memory.");
+    });
+
+    document.getElementById("clearAllMemoryBtn").addEventListener("click", () => {
+      state.memories = [];
+      renderMemory();
+      persistUserState();
+      showToast("Personal Memory cleared.");
+    });
+
+    // Document / PDF Upload & Extraction
+    function clearAttachment() {
+      attachmentData = null;
+      document.getElementById("attachmentPreview").classList.add("hidden");
+      document.getElementById("attachmentThumb").classList.add("hidden");
+      document.getElementById("summarizeDocBtn").classList.add("hidden");
+      document.getElementById("docFileInput").value = "";
+      document.getElementById("imageFileInput").value = "";
+    }
+
+    document.getElementById("removeAttachmentBtn").addEventListener("click", clearAttachment);
+
+    document.getElementById("docFileInput").addEventListener("change", async (e) => {
+      if (!state.features.documentTools) {
+        showToast("Document tools are disabled by Admin.");
+        return;
+      }
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      showToast(`Reading "${file.name}"...`);
+      try {
+        let extractedText = "";
+        if (file.name.toLowerCase().endsWith(".pdf") && window.pdfjsLib) {
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const maxPages = Math.min(pdf.numPages, 15);
+          for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+            const page = await pdf.getPage(pageNum);
+            const content = await page.getTextContent();
+            extractedText += content.items.map((item) => item.str).join(" ") + "\n";
+          }
+        } else {
+          extractedText = await file.text();
+        }
+
+        attachmentData = {
+          kind: "doc",
+          name: file.name,
+          textContent: extractedText.trim().slice(0, 14000) || `Document "${file.name}" loaded.`
+        };
+        document.getElementById("attachmentInfo").textContent = `📄 ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+        document.getElementById("attachmentThumb").classList.add("hidden");
+        document.getElementById("attachmentPreview").classList.remove("hidden");
+        document.getElementById("summarizeDocBtn").classList.remove("hidden");
+        showToast(`Document "${file.name}" ready!`);
+      } catch (err) {
+        console.error(err);
+        showToast("Could not read document file.");
+      }
+    });
+
+    document.getElementById("summarizeDocBtn").addEventListener("click", () => {
+      if (!attachmentData || attachmentData.kind !== "doc") return;
+      document.getElementById("chatInput").value = `Summarize "${attachmentData.name}" with key takeaways, critical facts, and action items.`;
+      document.getElementById("chatForm").dispatchEvent(new Event("submit"));
+    });
+
+    // Image / Camera Upload for Vision Q&A
+    document.getElementById("imageFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const base64Data = String(dataUrl).split(",")[1];
+        attachmentData = {
+          kind: "image",
+          name: file.name,
+          mimeType: file.type || "image/png",
+          base64Data,
+          previewUrl: dataUrl
+        };
+        const thumb = document.getElementById("attachmentThumb");
+        thumb.src = dataUrl;
+        thumb.classList.remove("hidden");
+        document.getElementById("attachmentInfo").textContent = `📷 ${file.name}`;
+        document.getElementById("attachmentPreview").classList.remove("hidden");
+        showToast(`Image "${file.name}" attached.`);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Chat Form Submit
+    document.getElementById("chatForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const submitBtn = document.getElementById("chatSubmitBtn");
+      const rawText = input.value.trim();
+      if (!rawText && !attachmentData) return;
+
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const userPrompt = rawText || `Analyze attached file: ${attachmentData.name}`;
+      const displayMsg = attachmentData
+        ? `${userPrompt}\n📎 *[Attached: ${attachmentData.name}]*`
+        : userPrompt;
+
+      state.messages.push({ role: "user", text: displayMsg, timestamp: now });
+      state.stats.messagesSent += 1;
+
+      const domain = document.getElementById("domainSelect").value;
+      const currentAttachment = attachmentData;
+
+      input.value = "";
+      input.style.height = "auto";
+      clearAttachment();
+      renderChat();
+
+      const placeholderIdx = state.messages.length;
+      state.messages.push({ role: "assistant", text: "Thinking...", timestamp: now });
+      renderChat();
+      submitBtn.disabled = true;
+
+      try {
+        const memoryBlock =
+          state.memoryEnabled && state.memories.length
+            ? `\nUser Memory Preferences:\n- ${state.memories.join("\n- ")}`
+            : "";
+
+        const systemInstruction = `You are ChatMitch by Michael Atwiine ("Intelligence Without Boundaries."), a versatile general-purpose AI assistant. Active focus domain: ${domain}. Provide accurate, well-structured, insightful, and helpful answers across science, medicine, technology, history, mathematics, business, law, and education.${memoryBlock}`;
+
+        let fullPrompt = userPrompt;
+        if (currentAttachment && currentAttachment.kind === "doc") {
+          fullPrompt = `${userPrompt}\n\n--- Document Content (${currentAttachment.name}) ---\n${currentAttachment.textContent}`;
+        }
+
+        const aiResult = await callGeminiText({
+          prompt: fullPrompt,
+          systemInstruction,
+          useSearch: state.features.webSearch,
+          imagePart: currentAttachment && currentAttachment.kind === "image" ? currentAttachment : null
+        });
+
+        state.messages[placeholderIdx] = {
+          role: "assistant",
+          text: aiResult.text || "I could not generate a response. Please try again.",
+          sources: aiResult.sources,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        };
+      } catch (err) {
+        state.messages[placeholderIdx] = {
+          role: "assistant",
+          text: `⚠️ Unable to reach the AI service right now (${err.message}). Please check your internet connection and try again.`,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        };
+      } finally {
+        submitBtn.disabled = false;
+        renderChat();
+        persistUserState();
+        persistPublicConfig();
+      }
+    });
+
+    const chatInput = document.getElementById("chatInput");
+    chatInput.addEventListener("input", () => {
+      chatInput.style.height = "auto";
+      chatInput.style.height = `${Math.min(chatInput.scrollHeight, 128)}px`;
+    });
+
+    document.getElementById("exportChatMdBtn").addEventListener("click", () => {
+      const md = state.messages
+        .map((m) => `### ${m.role === "user" ? "User" : "ChatMitch"} (${m.timestamp || ""})\n\n${m.text}`)
+        .join("\n\n---\n\n");
+      downloadFile(
+        `chatmitch-conversation-${Date.now()}.md`,
+        `# ChatMitch by Michael Atwiine — Conversation Export\n\n${md}`,
+        "text/markdown"
+      );
+      showToast("Conversation exported as Markdown.");
+    });
+
+    document.getElementById("clearChatBtn").addEventListener("click", () => {
+      state.messages = [defaultState.messages[0]];
+      renderChat();
+      persistUserState();
+      showToast("Chat cleared.");
+    });
+
+    // Voice Speech-to-Text & Text-to-Speech
+    document.getElementById("voiceInputBtn").addEventListener("click", () => {
+      if (!state.features.voice) {
+        showToast("Voice tools are disabled by Admin.");
+        return;
+      }
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Speech recognition is not supported on this browser.");
+        return;
+      }
+      const btn = document.getElementById("voiceInputBtn");
+      const recognition = new SpeechRecognition();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      btn.classList.add("mic-recording");
+      showToast("Listening... speak now.");
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById("chatInput").value = transcript;
+        showToast("Voice captured!");
+      };
+      recognition.onerror = () => showToast("Voice capture cancelled or failed.");
+      recognition.onend = () => btn.classList.remove("mic-recording");
+      recognition.start();
+    });
+
+    document.getElementById("speakLastReplyBtn").addEventListener("click", () => {
+      if (!state.features.voice) {
+        showToast("Voice tools are disabled by Admin.");
+        return;
+      }
+      if (!("speechSynthesis" in window)) {
+        showToast("Text-to-speech is not supported on this browser.");
+        return;
+      }
+      const lastReply = [...state.messages].reverse().find((m) => m.role === "assistant");
+      if (!lastReply) return;
+      window.speechSynthesis.cancel();
+      const clean = lastReply.text.replace(/[*#_`]/g, "");
+      const utterance = new SpeechSynthesisUtterance(clean);
+      window.speechSynthesis.speak(utterance);
+      showToast("Reading last reply aloud...");
+    });
+
+    // ---------------------------------------------------------
+    // 7. EVENT LISTENERS: DEBATE ARENA
+    // ---------------------------------------------------------
+    document.getElementById("startDebateBtn").addEventListener("click", () => {
+      state.debate.topic = document.getElementById("debateTopicInput").value.trim() || defaultState.debate.topic;
+      state.debate.stance = document.getElementById("userStanceSelect").value;
+      state.debate.role = document.getElementById("aiRoleSelect").value;
+      state.debate.round = 1;
+      state.debate.log = [
+        {
+          speaker: `ChatMitch (${state.debate.role})`,
+          text: `Debate initialized on: **${state.debate.topic}**\nYour stance: **${state.debate.stance}** | My role: **${state.debate.role}**.\nDeliver your opening argument whenever you are ready!`
+        }
+      ];
+      renderDebate();
+      persistUserState();
+      showToast("Debate reset & ready.");
+    });
+
+    document.getElementById("debateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const argInput = document.getElementById("debateArgumentInput");
+      const submitBtn = document.getElementById("debateSubmitBtn");
+      const arg = argInput.value.trim();
+      if (!arg) return;
+
+      state.debate.topic = document.getElementById("debateTopicInput").value.trim() || state.debate.topic;
+      state.debate.stance = document.getElementById("userStanceSelect").value;
+      state.debate.role = document.getElementById("aiRoleSelect").value;
+
+      state.debate.log.push({ speaker: "You", text: arg });
+      argInput.value = "";
+      const waitIdx = state.debate.log.length;
+      state.debate.log.push({ speaker: `ChatMitch (${state.debate.role})`, text: "Formulating response..." });
+      renderDebate();
+      submitBtn.disabled = true;
+
+      try {
+        const transcriptContext = state.debate.log
+          .slice(0, waitIdx)
+          .map((item) => `${item.speaker}: ${item.text}`)
+          .join("\n");
+
+        const sysPrompt = `You are ChatMitch acting as an expert debate ${state.debate.role}. Motion: "${state.debate.topic}". User stance: "${state.debate.stance}". Current round: ${state.debate.round}. Respond rigorously, logically, and persuasively in your assigned role (${state.debate.role}).`;
+
+        const res = await callGeminiText({
+          prompt: `Debate transcript so far:\n${transcriptContext}\n\nProvide your Round ${state.debate.round} response as ${state.debate.role}.`,
+          systemInstruction: sysPrompt,
+          useSearch: state.features.webSearch
+        });
+
+        state.debate.log[waitIdx] = {
+          speaker: `ChatMitch (${state.debate.role})`,
+          text: res.text
+        };
+        state.debate.round += 1;
+        state.stats.debateTurns += 1;
+      } catch (err) {
+        state.debate.log[waitIdx] = {
+          speaker: `ChatMitch (${state.debate.role})`,
+          text: `⚠️ Debate AI error: ${err.message}`
+        };
+      } finally {
+        submitBtn.disabled = false;
+        renderDebate();
+        persistUserState();
+        persistPublicConfig();
+      }
+    });
+
+    document.getElementById("requestScoreBtn").addEventListener("click", async () => {
+      const transcript = state.debate.log.map((x) => `${x.speaker}: ${x.text}`).join("\n");
+      const waitIdx = state.debate.log.length;
+      state.debate.log.push({ speaker: "ChatMitch (Judge Scorecard)", text: "Evaluating round arguments..." });
+      renderDebate();
+
+      try {
+        const res = await callGeminiText({
+          prompt: `Evaluate this debate on "${state.debate.topic}" (User stance: ${state.debate.stance}):\n\n${transcript}\n\nProvide scores out of 10 for Logic, Evidence, and Rebuttal Clash, plus actionable coaching tips.`,
+          systemInstruction: "You are an impartial, world-class championship debate adjudicator."
+        });
+        state.debate.log[waitIdx] = { speaker: "ChatMitch (Judge Scorecard)", text: res.text };
+      } catch (err) {
+        state.debate.log[waitIdx] = { speaker: "ChatMitch (Judge Scorecard)", text: `⚠️ Scoring error: ${err.message}` };
+      }
+      renderDebate();
+      persistUserState();
+    });
+
+    document.getElementById("saveDebateTranscriptBtn").addEventListener("click", () => {
+      const body = state.debate.log.map((x) => `**${x.speaker}:** ${x.text}`).join("\n\n");
+      state.workspaces[state.activeWorkspace].unshift({
+        id: "debate_" + Date.now(),
+        title: `Debate: ${state.debate.topic.slice(0, 60)}`,
+        body
+      });
+      persistUserState();
+      showToast(`Debate transcript saved to "${state.activeWorkspace}"!`);
+    });
+
+    // ---------------------------------------------------------
+    // 8. EVENT LISTENERS: AI IMAGE STUDIO
+    // ---------------------------------------------------------
+    document.getElementById("generateImageBtn").addEventListener("click", async () => {
+      const prompt = document.getElementById("imageGenPromptInput").value.trim();
+      if (!prompt) {
+        showToast("Please describe the image you want to generate.");
+        return;
+      }
+      const aspect = document.getElementById("imageAspectSelect").value;
+      const loadingEl = document.getElementById("studioLoading");
+      const emptyEl = document.getElementById("studioEmptyText");
+      const imgEl = document.getElementById("studioResultImg");
+      const dlBtn = document.getElementById("downloadGeneratedImgBtn");
+      const genBtn = document.getElementById("generateImageBtn");
+
+      loadingEl.classList.remove("hidden");
+      emptyEl.classList.add("hidden");
+      imgEl.classList.add("hidden");
+      dlBtn.classList.add("hidden");
+      genBtn.disabled = true;
+
+      try {
+        const dataUrl = await callGeminiImage(prompt, aspect);
+        imgEl.src = dataUrl;
+        imgEl.classList.remove("hidden");
+        dlBtn.href = dataUrl;
+        dlBtn.classList.remove("hidden");
+        showToast("Image generated!");
+      } catch (err) {
+        emptyEl.textContent = `⚠️ Could not generate image: ${err.message}`;
+        emptyEl.classList.remove("hidden");
+      } finally {
+        loadingEl.classList.add("hidden");
+        genBtn.disabled = false;
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 9. EVENT LISTENERS: WORKSPACES & NOTES
+    // ---------------------------------------------------------
+    document.getElementById("workspaceSelect").addEventListener("change", (e) => {
+      state.activeWorkspace = e.target.value;
+      renderWorkspaces();
+      persistUserState();
+    });
+
+    document.getElementById("addWorkspaceBtn").addEventListener("click", () => {
+      const idx = Object.keys(state.workspaces).length + 1;
+      const name = `Workspace ${idx}`;
+      if (!state.workspaces[name]) {
+        state.workspaces[name] = [];
+        state.activeWorkspace = name;
+        renderWorkspaces();
+        persistUserState();
+        showToast(`Created "${name}".`);
+      }
+    });
+
+    document.getElementById("aiDraftNoteBtn").addEventListener("click", async () => {
+      const titleEl = document.getElementById("noteTitleInput");
+      const bodyEl = document.getElementById("noteBodyInput");
+      const seed = titleEl.value.trim() || bodyEl.value.trim();
+      if (!seed) {
+        showToast("Enter a title or topic first for AI to draft.");
+        return;
+      }
+      const btn = document.getElementById("aiDraftNoteBtn");
+      btn.disabled = true;
+      showToast("Drafting structured document with AI...");
+      try {
+        const res = await callGeminiText({
+          prompt: `Create a clear, structured document/note on: "${seed}". Current draft notes: "${bodyEl.value}". Use headings and bullet points.`,
+          systemInstruction: "You are ChatMitch Document Creator. Produce clean, well-organized Markdown documents."
+        });
+        bodyEl.value = res.text;
+        showToast("AI draft complete!");
+      } catch (err) {
+        showToast(`AI draft error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("saveNoteBtn").addEventListener("click", () => {
+      const titleEl = document.getElementById("noteTitleInput");
+      const bodyEl = document.getElementById("noteBodyInput");
+      const title = titleEl.value.trim();
+      const body = bodyEl.value.trim();
+      if (!title && !body) return;
+
+      state.workspaces[state.activeWorkspace].unshift({
+        id: "note_" + Date.now(),
+        title: title || "Untitled Document",
+        body
+      });
+      titleEl.value = "";
+      bodyEl.value = "";
+      renderWorkspaces();
+      persistUserState();
+      showToast("Saved to workspace.");
+    });
+
+    // ---------------------------------------------------------
+    // 10. EVENT LISTENERS: ACCOUNT MODAL & OWNER/ADMIN CONSOLE
+    // ---------------------------------------------------------
+    document.getElementById("openAuthModalBtn").addEventListener("click", () => {
+      document.getElementById("authModal").classList.remove("hidden");
+    });
+    document.getElementById("closeAuthModalBtn").addEventListener("click", () => {
+      document.getElementById("authModal").classList.add("hidden");
+    });
+
+    document.getElementById("emailAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) {
+        showToast("Cloud authentication is unavailable in offline mode.");
+        return;
+      }
+      const email = document.getElementById("authEmailInput").value.trim();
+      const password = document.getElementById("authPasswordInput").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById("authModal").classList.add("hidden");
+        showToast(`Signed in as ${email}`);
+      } catch (err) {
+        showToast(`Sign in failed: ${err.message}`);
+      }
+    });
+
+    document.getElementById("emailSignUpBtn").addEventListener("click", async () => {
+      if (!auth) {
+        showToast("Cloud authentication is unavailable in offline mode.");
+        return;
+      }
+      const email = document.getElementById("authEmailInput").value.trim();
+      const password = document.getElementById("authPasswordInput").value;
+      if (!email || password.length < 6) {
+        showToast("Enter a valid email and a password of at least 6 characters.");
+        return;
+      }
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        document.getElementById("authModal").classList.add("hidden");
+        showToast(`Account created for ${email}!`);
+      } catch (err) {
+        showToast(`Registration failed: ${err.message}`);
+      }
+    });
+
+    document.getElementById("guestContinueBtn").addEventListener("click", async () => {
+      if (auth && !currentUser) {
+        await signInAnonymously(auth);
+      }
+      document.getElementById("authModal").classList.add("hidden");
+      showToast("Continuing in Guest session.");
+    });
+
+    document.getElementById("signOutBtn").addEventListener("click", async () => {
+      if (auth) {
+        await signOut(auth);
+        await signInAnonymously(auth);
+        showToast("Signed out.");
+      }
+      document.getElementById("authModal").classList.add("hidden");
+    });
+
+    // Admin Dashboard Gate & Controls
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("adminPasscodeInput").value;
+      if (entered === state.adminPasscode) {
+        adminUnlocked = true;
+        document.getElementById("adminLoginError").classList.add("hidden");
+        document.getElementById("adminPasscodeInput").value = "";
+        renderAdmin();
+        showToast("Owner/Admin Console unlocked.");
+      } else {
+        document.getElementById("adminLoginError").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      adminUnlocked = false;
+      renderAdmin();
+      showToast("Admin Console locked.");
+    });
+
+    document.getElementById("saveAdminSettingsBtn").addEventListener("click", () => {
+      state.branding.name = document.getElementById("adminBrandName").value.trim() || "ChatMitch";
+      state.branding.tagline = document.getElementById("adminBrandTagline").value.trim() || "Intelligence Without Boundaries.";
+      state.branding.announcement = document.getElementById("adminAnnouncement").value.trim();
+      const newPass = document.getElementById("adminNewPasscode").value.trim();
+      if (newPass) {
+        state.adminPasscode = newPass;
+      }
+      renderBranding();
+      renderAdmin();
+      persistPublicConfig();
+      showToast("Settings published and synced!");
+    });
+
+    document.getElementById("addUserBtn").addEventListener("click", () => {
+      const emailInput = document.getElementById("newUserEmailInput");
+      const roleSelect = document.getElementById("newUserRoleSelect");
+      const email = emailInput.value.trim();
+      if (!email) return;
+      state.users.push({ email, role: roleSelect.value, active: true });
+      emailInput.value = "";
+      renderAdmin();
+      persistPublicConfig();
+      showToast(`Added ${email} (${roleSelect.value}).`);
+    });
+
+    // Boot Application
+    initPwaSupport();
+    renderAll();
+    initFirebase();
+  </script>
+</body>
+</html>
+```
