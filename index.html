@@ -1200,3 +1200,1268 @@
   </script>
 </body>
 </html>
+  <script>
+    const DEFAULT_WORKER_URL = "https://chatmitch-api.michaelatwiine647.workers.dev/";
+    const STORAGE_KEY = "chatmitch_pwa_workspace_v5";
+    const UGX_PER_USD = 3700;
+
+    const SEARCH_URLS = {
+      google: (q) => "https://www.google.com/search?q=" + encodeURIComponent(q),
+      duckduckgo: (q) => "https://duckduckgo.com/?q=" + encodeURIComponent(q),
+      bing: (q) => "https://www.bing.com/search?q=" + encodeURIComponent(q),
+      brave: (q) => "https://search.brave.com/search?q=" + encodeURIComponent(q),
+      wikipedia: (q) => "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(q),
+      pubmed: (q) => "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(q)
+    };
+
+    function svgToDataUrl(svgString) {
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svgString.trim());
+    }
+
+    const WALLPAPER_PRESETS = [
+      {
+        id: "anime-sunset",
+        title: "Anime Sunset Horizon",
+        kind: "Anime",
+        subtitle: "Cel-shaded twilight sky, drifting clouds & skyline",
+        src: svgToDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e1b4b"/>
+                <stop offset="45%" stop-color="#db2777"/>
+                <stop offset="82%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#fde047"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g1)"/>
+            <circle cx="580" cy="240" r="95" fill="#fef08a" opacity="0.9"/>
+            <path d="M0 320 Q200 260 400 315 T800 300 L800 500 L0 500 Z" fill="#311042"/>
+            <path d="M0 370 Q260 330 520 375 T800 360 L800 500 L0 500 Z" fill="#170a26"/>
+            <ellipse cx="220" cy="140" rx="110" ry="22" fill="#fbcfe8" opacity="0.45"/>
+            <ellipse cx="470" cy="110" rx="85" ry="16" fill="#fed7aa" opacity="0.4"/>
+          </svg>
+        `)
+      },
+      {
+        id: "anime-cyber",
+        title: "Neo Tokyo Night",
+        kind: "Anime",
+        subtitle: "Neon towers, glowing windows & night rain glow",
+        src: svgToDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#090d16"/>
+                <stop offset="55%" stop-color="#3b0764"/>
+                <stop offset="100%" stop-color="#0e7490"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g2)"/>
+            <circle cx="170" cy="120" r="55" fill="#22d3ee" opacity="0.25"/>
+            <rect x="70" y="190" width="90" height="310" rx="6" fill="#111827"/>
+            <rect x="190" y="140" width="110" height="360" rx="6" fill="#0f172a"/>
+            <rect x="330" y="220" width="85" height="280" rx="6" fill="#1e1b4b"/>
+            <rect x="460" y="160" width="120" height="340" rx="6" fill="#0f172a"/>
+            <rect x="610" y="210" width="110" height="290" rx="6" fill="#111827"/>
+            <rect x="210" y="175" width="12" height="12" fill="#f472b6"/>
+            <rect x="235" y="175" width="12" height="12" fill="#22d3ee"/>
+            <rect x="210" y="205" width="12" height="12" fill="#22d3ee"/>
+            <rect x="485" y="195" width="14" height="10" fill="#fde047"/>
+            <rect x="515" y="225" width="14" height="10" fill="#f472b6"/>
+          </svg>
+        `)
+      },
+      {
+        id: "anime-sakura",
+        title: "Sakura Breeze & Peaks",
+        kind: "Anime",
+        subtitle: "Soft blossom petals, distant mountain & pastel sky",
+        src: svgToDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+            <defs>
+              <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fbcfe8"/>
+                <stop offset="55%" stop-color="#f9a8d4"/>
+                <stop offset="100%" stop-color="#e0e7ff"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g3)"/>
+            <polygon points="120,420 360,180 600,420" fill="#9d174d" opacity="0.35"/>
+            <polygon points="340,440 580,210 820,440" fill="#831843" opacity="0.45"/>
+            <rect y="390" width="800" height="110" fill="#881337" opacity="0.65"/>
+            <circle cx="150" cy="95" r="9" fill="#ffffff" opacity="0.8"/>
+            <circle cx="290" cy="145" r="7" fill="#ffffff" opacity="0.7"/>
+            <circle cx="510" cy="115" r="8" fill="#ffffff" opacity="0.75"/>
+            <circle cx="660" cy="160" r="6" fill="#ffffff" opacity="0.7"/>
+          </svg>
+        `)
+      },
+      {
+        id: "real-highlands",
+        title: "Highland Ridge & Mist",
+        kind: "Non-Anime",
+        subtitle: "Layered natural mountain valleys & morning mist",
+        src: svgToDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+            <defs>
+              <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0f766e"/>
+                <stop offset="60%" stop-color="#5eead4"/>
+                <stop offset="100%" stop-color="#f0fdfa"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g4)"/>
+            <path d="M0 290 L190 190 L380 280 L590 175 L800 275 L800 500 L0 500 Z" fill="#115e59" opacity="0.55"/>
+            <path d="M0 350 L240 265 L470 345 L690 250 L800 320 L800 500 L0 500 Z" fill="#064e3b" opacity="0.8"/>
+            <rect y="330" width="800" height="28" fill="#ecfdf5" opacity="0.35"/>
+          </svg>
+        `)
+      },
+      {
+        id: "real-ocean",
+        title: "Coastal Horizon & Waves",
+        kind: "Non-Anime",
+        subtitle: "Clean ocean horizon, turquoise water & sky",
+        src: svgToDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+            <defs>
+              <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0369a1"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="51%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0c4a6e"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g5)"/>
+            <path d="M0 310 Q200 295 400 315 T800 305" stroke="#e0f2fe" stroke-width="4" fill="none" opacity="0.65"/>
+            <path d="M0 375 Q240 355 480 380 T800 365" stroke="#bae6fd" stroke-width="5" fill="none" opacity="0.5"/>
+          </svg>
+        `)
+      },
+      {
+        id: "real-savanna",
+        title: "Golden Savanna & Dusk",
+        kind: "Non-Anime",
+        subtitle: "Warm golden horizon, acacia silhouette & open sky",
+        src: svgToDataUrl(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+            <defs>
+              <linearGradient id="g6" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7c2d12"/>
+                <stop offset="55%" stop-color="#ea580c"/>
+                <stop offset="100%" stop-color="#facc15"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g6)"/>
+            <circle cx="400" cy="275" r="72" fill="#fef08a" opacity="0.85"/>
+            <rect y="340" width="800" height="160" fill="#451a03"/>
+            <path d="M180 340 L180 250 M130 250 Q180 220 230 250 Z" fill="#290f02"/>
+          </svg>
+        `)
+      }
+    ];
+
+    const QUICK_PROMPTS = [
+      "Who created and owns ChatMitch?",
+      "Create a 5-point active recall quiz for clinical pharmacology.",
+      "Debate: Should community health clinics prioritize mobile outreach or fixed hubs?",
+      "Summarize what tools are inside ChatMitch PWA Workspace."
+    ];
+
+    function createDefaultState() {
+      const firstId = "thread_" + Date.now();
+      return {
+        theme: "midnight-neon",
+        activeTab: "chat",
+        ownerUnlocked: false,
+        arenaMode: false,
+        autoSpeak: false,
+        currency: "UGX",
+        activeWallpaper: "anime-sunset",
+        customWallpaperDataUrl: "",
+        activeThreadId: firstId,
+        config: {
+          ownerName: "Michael",
+          personaName: "Nova",
+          modelLabel: "ChatMitch Worker",
+          ownerPin: "1234",
+          apiEndpoint: DEFAULT_WORKER_URL,
+          apiKey: ""
+        },
+        memories: [
+          "ChatMitch is created and owned by Michael.",
+          "Integrated modules: AI Chat & Debate Arena, Study & Notes Hub, Charity & Donations Hub, Anime + Non-Anime Visual Gallery, Saved Chats, Notes Library, Voice Audio & Multi-Search."
+        ],
+        threads: [
+          {
+            id: firstId,
+            title: "ChatMitch Studio Session",
+            updatedAt: new Date().toISOString(),
+            messages: [
+              {
+                role: "ai",
+                text: "Hello Michael! I am ChatMitch, created and owned by you. Everything in ChatMitch PWA Workspace—AI Chat, Debate Arena, Study Hub, Charity Hub, Anime & Non-Anime Gallery, Audio, Memory, History, and Multi-Search—is connected."
+              }
+            ]
+          }
+        ],
+        rotations: [
+          { id: "rot_1", dayTopic: "Mon • Pharmacology", lead: "Michael • 5:00 PM" },
+          { id: "rot_2", dayTopic: "Wed • Anatomy & Physiology", lead: "Peer Group • 5:00 PM" },
+          { id: "rot_3", dayTopic: "Fri • Case & Debate Review", lead: "Michael • 4:30 PM" }
+        ],
+        recallCards: [
+          {
+            id: "rec_1",
+            question: "What are the core elements of structured active recall?",
+            markingGuide: "1) Retrieve without notes first; 2) Check rubric points; 3) Review missed concepts at spaced intervals."
+          }
+        ],
+        campaigns: [
+          {
+            id: "camp_1",
+            title: "Kakoba Clean Borehole & Water Safety Drive",
+            category: "Water",
+            goalUgx: 2500000,
+            raisedUgx: 850000,
+            summary: "Supporting safe community drinking water access and hygiene awareness."
+          },
+          {
+            id: "camp_2",
+            title: "Student Clinician Study & Revision Materials Fund",
+            category: "Education",
+            goalUgx: 1500000,
+            raisedUgx: 620000,
+            summary: "Providing printed revision guides, anatomy charts, and exam prep resources."
+          },
+          {
+            id: "camp_3",
+            title: "Community Health Outreach & First-Aid Kit Drive",
+            category: "Health",
+            goalUgx: 2000000,
+            raisedUgx: 940000,
+            summary: "Equipping local outreach volunteers with essential health screening and relief supplies."
+          }
+        ],
+        donations: [],
+        library: [
+          {
+            id: "lib_1",
+            title: "Creator & Ownership Prompt",
+            category: "Prompt",
+            body: "Introduce ChatMitch clearly and state that Michael created and owns it."
+          },
+          {
+            id: "lib_2",
+            title: "Active Recall Study Note",
+            category: "Note",
+            body: "Test yourself with timed questions first, then score against the marking rubric before re-reading notes."
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let charityFilter = "All";
+    let galleryFilter = "All";
+    let lastReceipt = null;
+    let recognition = null;
+    let isListening = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          config: { ...def.config, ...(parsed.config || {}) },
+          threads: Array.isArray(parsed.threads) && parsed.threads.length ? parsed.threads : def.threads,
+          memories: Array.isArray(parsed.memories) && parsed.memories.length ? parsed.memories : def.memories,
+          rotations: Array.isArray(parsed.rotations) ? parsed.rotations : def.rotations,
+          recallCards: Array.isArray(parsed.recallCards) ? parsed.recallCards : def.recallCards,
+          campaigns: Array.isArray(parsed.campaigns) ? parsed.campaigns : def.campaigns,
+          donations: Array.isArray(parsed.donations) ? parsed.donations : [],
+          library: Array.isArray(parsed.library) ? parsed.library : def.library
+        };
+      } catch (_) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showStatusBanner(msg) {
+      const banner = document.getElementById("status-banner");
+      const text = document.getElementById("status-banner-text");
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove("hidden");
+    }
+
+    function hideStatusBanner() {
+      const banner = document.getElementById("status-banner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    function formatMoney(ugxAmount) {
+      const num = Number(ugxAmount || 0);
+      if (state.currency === "USD") {
+        return "$" + (num / UGX_PER_USD).toFixed(2);
+      }
+      return "UGX " + Math.round(num).toLocaleString();
+    }
+
+    // Themes & Anime + Non-Anime Graphics
+    function applyTheme(themeName) {
+      state.theme = themeName || "midnight-neon";
+      document.body.setAttribute("data-theme", state.theme);
+      const sel = document.getElementById("theme-selector");
+      if (sel) sel.value = state.theme;
+      saveState();
+    }
+
+    function applyWallpaperPreset(id) {
+      state.activeWallpaper = id;
+      const layer = document.getElementById("workspace-wallpaper-layer");
+      const cap = document.getElementById("active-wallpaper-caption");
+
+      if (id === "none" || !id) {
+        state.customWallpaperDataUrl = "";
+        if (layer) layer.style.backgroundImage = "none";
+        if (cap) cap.textContent = "Current: Clean Default Background";
+        saveState();
+        renderWallpapers();
+        return;
+      }
+
+      if (id === "custom-upload" && state.customWallpaperDataUrl) {
+        if (layer) layer.style.backgroundImage = `url("${state.customWallpaperDataUrl}")`;
+        if (cap) cap.textContent = "Current: Custom Uploaded Graphic";
+        saveState();
+        renderWallpapers();
+        return;
+      }
+
+      const preset = WALLPAPER_PRESETS.find((w) => w.id === id) || WALLPAPER_PRESETS[0];
+      if (layer) layer.style.backgroundImage = `url("${preset.src}")`;
+      if (cap) cap.textContent = `Current: ${preset.title} (${preset.kind})`;
+      saveState();
+      renderWallpapers();
+    }
+
+    function handleCustomWallpaperUpload(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.customWallpaperDataUrl = String(reader.result || "");
+        applyWallpaperPreset("custom-upload");
+        showStatusBanner("Custom wallpaper applied.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setGalleryFilter(filterName) {
+      galleryFilter = filterName;
+      ["All", "Anime", "Non-Anime"].forEach((k) => {
+        const idMap = { All: "gal-filter-all", Anime: "gal-filter-anime", "Non-Anime": "gal-filter-real" };
+        const btn = document.getElementById(idMap[k]);
+        if (!btn) return;
+        const active = k === filterName;
+        btn.className = active
+          ? "px-3 py-1.5 rounded-full text-xs font-bold bg-mitch-700 text-white shrink-0"
+          : "px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shrink-0";
+      });
+      renderWallpapers();
+    }
+
+    function renderWallpapers() {
+      const grid = document.getElementById("wallpaper-gallery-grid");
+      if (!grid) return;
+
+      const items = galleryFilter === "All"
+        ? WALLPAPER_PRESETS
+        : WALLPAPER_PRESETS.filter((w) => w.kind === galleryFilter);
+
+      const customCard = state.customWallpaperDataUrl
+        ? `
+          <div class="bg-white/95 rounded-3xl p-3.5 border ${state.activeWallpaper === "custom-upload" ? "border-mitch-600 ring-2 ring-mitch-200" : "border-slate-200"} shadow-xs space-y-2.5">
+            <img src="${state.customWallpaperDataUrl}" alt="Custom Wallpaper" class="h-32 w-full object-cover rounded-2xl border border-slate-200" />
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-extrabold text-slate-900">Custom Uploaded Graphic</p>
+                <p class="text-[10px] text-slate-500">Saved on device</p>
+              </div>
+              <button type="button" onclick="applyWallpaperPreset('custom-upload')" class="px-3 py-1.5 rounded-xl bg-mitch-700 text-white text-xs font-extrabold">
+                Use
+              </button>
+            </div>
+          </div>
+        `
+        : "";
+
+      grid.innerHTML = customCard + items.map((w) => {
+        const active = state.activeWallpaper === w.id;
+        return `
+          <div class="bg-white/95 rounded-3xl p-3.5 border ${active ? "border-mitch-600 ring-2 ring-mitch-200" : "border-slate-200"} shadow-xs space-y-2.5">
+            <div class="relative h-32 rounded-2xl w-full overflow-hidden border border-slate-200">
+              <img src="${w.src}" alt="${escapeHtml(w.title)}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-3 text-white">
+                <div>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-black/50">${escapeHtml(w.kind)}</span>
+                  <p class="text-sm font-extrabold mt-1">${escapeHtml(w.title)}</p>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] text-slate-600 truncate">${escapeHtml(w.subtitle)}</p>
+              <button type="button" onclick="applyWallpaperPreset('${w.id}')" class="px-3 py-1.5 rounded-xl shrink-0 ${active ? "bg-mint-500 text-slate-950" : "bg-mitch-700 text-white"} text-xs font-extrabold">
+                ${active ? "Applied" : "Apply BG"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Audio
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(text).slice(0, 1500));
+        window.speechSynthesis.speak(utter);
+      } catch (_) {}
+    }
+
+    function stopSpeechAudio() {
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+    }
+
+    function toggleAutoSpeak() {
+      state.autoSpeak = !state.autoSpeak;
+      saveState();
+      updateHeaderAndBrand();
+      if (!state.autoSpeak) stopSpeechAudio();
+    }
+
+    function toggleVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showStatusBanner("Speech recognition is not available in this browser.");
+        return;
+      }
+      if (!recognition) {
+        recognition = new SpeechRec();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.onresult = (e) => {
+          const spoken = e?.results?.[0]?.[0]?.transcript || "";
+          const input = document.getElementById("chat-prompt-input");
+          if (input && spoken) {
+            input.value = (input.value ? input.value + " " : "") + spoken;
+          }
+        };
+        recognition.onend = () => {
+          isListening = false;
+          const btn = document.getElementById("mic-record-btn");
+          if (btn) {
+            btn.textContent = "Mic";
+            btn.classList.remove("bg-rose-600", "text-white");
+          }
+        };
+      }
+      const btn = document.getElementById("mic-record-btn");
+      if (isListening) {
+        recognition.stop();
+      } else {
+        isListening = true;
+        if (btn) {
+          btn.textContent = "Listening...";
+          btn.classList.add("bg-rose-600", "text-white");
+        }
+        recognition.start();
+      }
+    }
+
+    // Navigation
+    function switchMainTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      ["chat", "study", "charity", "visuals", "owner"].forEach((name) => {
+        const el = document.getElementById("view-" + name);
+        const nav = document.getElementById("bottom-nav-" + name);
+        if (el) el.classList.toggle("hidden", name !== tab);
+        if (nav) {
+          nav.classList.toggle("text-mitch-700", name === tab);
+          nav.classList.toggle("font-bold", name === tab);
+          nav.classList.toggle("text-slate-500", name !== tab);
+        }
+      });
+      if (tab === "study") renderStudyHub();
+      if (tab === "charity") renderCharityHub();
+      if (tab === "visuals") renderWallpapers();
+      if (tab === "owner") renderOwnerHub();
+    }
+
+    function updateHeaderAndBrand() {
+      const owner = state.config.ownerName || "Michael";
+      const persona = state.config.personaName || "Nova";
+      const sub = document.getElementById("chatmitch-persona-sub");
+      const badge = document.getElementById("chatmitch-mode-badge");
+      const count = document.getElementById("header-chat-count");
+      const voiceBtn = document.getElementById("auto-speak-toggle-btn");
+      const ownerHeading = document.getElementById("owner-display-heading");
+      const ownerCredit = document.getElementById("owner-credit-line");
+
+      if (sub) sub.textContent = `Created & Owned by ${owner} • ${persona}`;
+      if (badge) badge.textContent = state.config.apiEndpoint ? "Worker Ready" : "Local Ready";
+      if (count) count.textContent = String(state.threads.length);
+      if (voiceBtn) {
+        voiceBtn.textContent = state.autoSpeak ? "Voice: ON" : "Voice: OFF";
+        voiceBtn.classList.toggle("bg-mint-400", state.autoSpeak);
+        voiceBtn.classList.toggle("text-mitch-900", state.autoSpeak);
+      }
+      if (ownerHeading) ownerHeading.textContent = owner;
+      if (ownerCredit) ownerCredit.textContent = `ChatMitch PWA Workspace • Created & Owned by ${owner}`;
+    }
+
+    // Threads & AI Chat
+    function getActiveThread() {
+      let t = state.threads.find((x) => x.id === state.activeThreadId);
+      if (!t) {
+        t = state.threads[0];
+        state.activeThreadId = t.id;
+      }
+      return t;
+    }
+
+    function startNewChat() {
+      const owner = state.config.ownerName || "Michael";
+      const id = "thread_" + Date.now();
+      const thread = {
+        id,
+        title: "Chat (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")",
+        updatedAt: new Date().toISOString(),
+        messages: [
+          {
+            role: "ai",
+            text: `New ChatMitch thread ready for ${owner}. Created and owned by ${owner}.`
+          }
+        ]
+      };
+      state.threads.unshift(thread);
+      state.activeThreadId = id;
+      saveState();
+      renderChatView();
+      updateHeaderAndBrand();
+    }
+
+    function toggleArenaMode() {
+      state.arenaMode = !state.arenaMode;
+      saveState();
+      renderChatView();
+    }
+
+    function renderQuickPrompts() {
+      const wrap = document.getElementById("quick-prompts-chips");
+      if (!wrap) return;
+      wrap.innerHTML = QUICK_PROMPTS.map((q) => `
+        <button type="button" onclick="sendChatMessage(${JSON.stringify(q)})" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-mitch-400 text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 transition">
+          ${escapeHtml(q.slice(0, 38))}${q.length > 38 ? "..." : ""}
+        </button>
+      `).join("");
+    }
+
+    function renderChatView() {
+      const thread = getActiveThread();
+      const titleEl = document.getElementById("active-thread-title");
+      const arenaBtn = document.getElementById("arena-mode-btn");
+      const arenaDesc = document.getElementById("arena-mode-desc");
+      const stream = document.getElementById("messages-stream");
+
+      if (titleEl) titleEl.textContent = thread.title;
+      if (arenaBtn) {
+        arenaBtn.textContent = state.arenaMode ? "Arena: ON" : "Arena: OFF";
+        arenaBtn.className = state.arenaMode
+          ? "px-3 py-1.5 rounded-xl bg-mitch-700 text-white text-[11px] font-extrabold transition shrink-0"
+          : "px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-mitch-100 text-slate-700 text-[11px] font-extrabold transition shrink-0";
+      }
+      if (arenaDesc) {
+        arenaDesc.textContent = state.arenaMode
+          ? "Debate Arena Mode: structured arguments, counterpoints & verdict"
+          : "Standard Studio Mode: direct helpful answers";
+      }
+
+      if (stream) {
+        stream.innerHTML = thread.messages.map((m, idx) => {
+          const isUser = m.role === "user";
+          const safeText = escapeHtml(m.text);
+          const snippet = escapeHtml(String(m.text || "").slice(0, 100));
+          return `
+            <div class="flex flex-col ${isUser ? "items-end" : "items-start"} gap-1">
+              <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${isUser ? "chatmitch-user-bubble" : "chatmitch-ai-bubble"}">${safeText}</div>
+              <div class="flex items-center gap-1.5 px-1">
+                <button type="button" onclick="speakMessageIndex(${idx})" class="text-[10px] font-bold text-slate-500 hover:text-mitch-700">Listen</button>
+                <button type="button" onclick="copyTextValue(${JSON.stringify(m.text)})" class="text-[10px] font-bold text-slate-500 hover:text-mitch-700">Copy</button>
+                <button type="button" onclick="openSearchQuery('google', ${JSON.stringify(snippet)})" class="text-[10px] font-bold text-slate-500 hover:text-mitch-700">Google</button>
+                <button type="button" onclick="openSearchQuery('duckduckgo', ${JSON.stringify(snippet)})" class="text-[10px] font-bold text-slate-500 hover:text-mitch-700">DDG</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderMemories();
+    }
+
+    function speakMessageIndex(idx) {
+      const thread = getActiveThread();
+      const msg = thread.messages[idx];
+      if (msg) speakText(msg.text);
+    }
+
+    function copyTextValue(val) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(String(val || "")).catch(() => {});
+      }
+      showStatusBanner("Copied to clipboard.");
+    }
+
+    function openSearchQuery(engine, query) {
+      const q = String(query || "").trim();
+      if (!q) return;
+      const fn = SEARCH_URLS[engine] || SEARCH_URLS.google;
+      window.open(fn(q), "_blank", "noopener,noreferrer");
+    }
+
+    function runExternalSearch(engine) {
+      const input = document.getElementById("chat-prompt-input");
+      const q = (input && input.value.trim()) || getActiveThread().messages.slice(-1)[0]?.text || "ChatMitch";
+      openSearchQuery(engine, q.slice(0, 140));
+    }
+
+    function addMemoryFact(e) {
+      e.preventDefault();
+      const input = document.getElementById("memory-fact-input");
+      if (!input || !input.value.trim()) return;
+      state.memories.push(input.value.trim());
+      input.value = "";
+      saveState();
+      renderMemories();
+    }
+
+    function removeMemoryFact(idx) {
+      state.memories.splice(idx, 1);
+      if (!state.memories.length) {
+        state.memories = [`ChatMitch is created and owned by ${state.config.ownerName || "Michael"}.`];
+      }
+      saveState();
+      renderMemories();
+    }
+
+    function renderMemories() {
+      const list = document.getElementById("memory-facts-list");
+      if (!list) return;
+      list.innerHTML = state.memories.map((m, i) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <span class="text-slate-700 truncate">${escapeHtml(m)}</span>
+          <button type="button" onclick="removeMemoryFact(${i})" class="text-[10px] font-bold text-rose-600 shrink-0">Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function handleSendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-prompt-input");
+      if (!input || !input.value.trim()) return;
+      const text = input.value.trim();
+      input.value = "";
+      sendChatMessage(text);
+    }
+
+    async function sendChatMessage(promptText) {
+      const clean = String(promptText || "").trim();
+      if (!clean) return;
+
+      const owner = state.config.ownerName || "Michael";
+      const thread = getActiveThread();
+      if (thread.messages.length <= 1) {
+        thread.title = clean.slice(0, 40);
+      }
+      thread.messages.push({ role: "user", text: clean });
+      thread.updatedAt = new Date().toISOString();
+      saveState();
+      renderChatView();
+
+      const btn = document.getElementById("send-message-btn");
+      if (btn) btn.disabled = true;
+
+      const recentTurns = thread.messages
+        .slice(-6, -1)
+        .map((m) => (m.role === "user" ? "User: " : "ChatMitch: ") + m.text)
+        .join("\n");
+
+      const workspaceSummary =
+        `Tab=${state.activeTab}, Theme=${state.theme}, Wallpaper=${state.activeWallpaper}, ` +
+        `Rotations=${state.rotations.length}, RecallCards=${state.recallCards.length}, ` +
+        `Campaigns=${state.campaigns.length}, Donations=${state.donations.length}`;
+
+      const payloadMessage =
+        `[Owner & Creator: ${owner} | Persona: ${state.config.personaName || "Nova"} | Workspace: ${workspaceSummary} | Saved Memory: ${state.memories.join(" ; ")} | Debate Arena: ${state.arenaMode ? "ON" : "OFF"}]\n` +
+        (recentTurns ? `Recent Conversation:\n${recentTurns}\n` : "") +
+        `Current Message: ${clean}`;
+
+      const endpoint = (state.config.apiEndpoint || DEFAULT_WORKER_URL).trim();
+
+      try {
+        const headers = { "Content-Type": "application/json" };
+        if (state.config.apiKey) {
+          headers["Authorization"] = "Bearer " + state.config.apiKey.trim();
+        }
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            message: payloadMessage,
+            domain: state.arenaMode ? "Debate Arena" : `ChatMitch PWA (${state.activeTab})`,
+            owner
+          })
+        });
+        const rawText = await res.text();
+        let parsed = null;
+        try { parsed = JSON.parse(rawText); } catch (_) {}
+
+        let reply = "";
+        if (!res.ok) {
+          reply = `Request failed (${res.status}): ${parsed?.error?.message || rawText || "Worker error"}`;
+        } else {
+          reply = parsed?.reply || parsed?.response || parsed?.text || rawText || "(Empty reply)";
+        }
+
+        thread.messages.push({ role: "ai", text: String(reply).trim() });
+        thread.updatedAt = new Date().toISOString();
+        saveState();
+        renderChatView();
+        if (state.autoSpeak) speakText(reply);
+      } catch (err) {
+        thread.messages.push({
+          role: "ai",
+          text: `Network error contacting Worker (${endpoint}): ${err?.message || String(err)}`
+        });
+        saveState();
+        renderChatView();
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // Study Hub
+    function addRotationSlot(e) {
+      e.preventDefault();
+      const dayTopic = document.getElementById("rot-day-topic").value.trim();
+      const lead = document.getElementById("rot-lead").value.trim();
+      if (!dayTopic || !lead) return;
+      state.rotations.push({ id: "rot_" + Date.now(), dayTopic, lead });
+      e.target.reset();
+      saveState();
+      renderStudyHub();
+    }
+
+    function deleteRotationSlot(id) {
+      state.rotations = state.rotations.filter((r) => r.id !== id);
+      saveState();
+      renderStudyHub();
+    }
+
+    function addRecallCard(e) {
+      e.preventDefault();
+      const question = document.getElementById("recall-question").value.trim();
+      const markingGuide = document.getElementById("recall-marking-guide").value.trim();
+      if (!question || !markingGuide) return;
+      state.recallCards.unshift({ id: "rec_" + Date.now(), question, markingGuide });
+      e.target.reset();
+      saveState();
+      renderStudyHub();
+    }
+
+    function renderStudyHub() {
+      const rotList = document.getElementById("rotation-timetable-list");
+      const recList = document.getElementById("recall-cards-list");
+      if (rotList) {
+        rotList.innerHTML = state.rotations.map((r) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+            <div>
+              <p class="font-bold text-slate-900">${escapeHtml(r.dayTopic)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(r.lead)}</p>
+            </div>
+            <button type="button" onclick="deleteRotationSlot('${r.id}')" class="text-[11px] font-bold text-rose-600">Remove</button>
+          </div>
+        `).join("");
+      }
+      if (recList) {
+        recList.innerHTML = state.recallCards.map((c) => `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+            <p class="font-extrabold text-slate-900">${escapeHtml(c.question)}</p>
+            <p class="text-[11px] text-slate-600 whitespace-pre-wrap">${escapeHtml(c.markingGuide)}</p>
+            <button type="button" onclick="sendChatMessage(${JSON.stringify("Quiz me on this and mark my answer: " + c.question)})" class="text-[11px] font-bold text-mitch-700 hover:underline">Practice in AI Chat</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    // Charity Hub
+    function setCharityCurrency(curr) {
+      state.currency = curr;
+      const ugxBtn = document.getElementById("curr-ugx-btn");
+      const usdBtn = document.getElementById("curr-usd-btn");
+      if (ugxBtn && usdBtn) {
+        ugxBtn.className = curr === "UGX" ? "px-2.5 py-1 rounded-lg bg-mint-400 text-mitch-900 transition" : "px-2.5 py-1 rounded-lg text-indigo-200 hover:text-white transition";
+        usdBtn.className = curr === "USD" ? "px-2.5 py-1 rounded-lg bg-mint-400 text-mitch-900 transition" : "px-2.5 py-1 rounded-lg text-indigo-200 hover:text-white transition";
+      }
+      saveState();
+      renderCharityHub();
+    }
+
+    function renderCharityHub() {
+      const totalEl = document.getElementById("charity-total-raised");
+      const countEl = document.getElementById("charity-active-count");
+      const filtersEl = document.getElementById("charity-category-filters");
+      const listEl = document.getElementById("charity-campaigns-list");
+
+      const totalRaised = state.campaigns.reduce((sum, c) => sum + Number(c.raisedUgx || 0), 0);
+      if (totalEl) totalEl.textContent = formatMoney(totalRaised);
+      if (countEl) countEl.textContent = String(state.campaigns.length);
+
+      const cats = ["All", "Water", "Education", "Health", "Relief"];
+      if (filtersEl) {
+        filtersEl.innerHTML = cats.map((cat) => {
+          const active = charityFilter === cat;
+          return `<button type="button" onclick="charityFilter='${cat}'; renderCharityHub();" class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 ${active ? "bg-mitch-700 text-white" : "bg-white border border-slate-200 text-slate-700"}">${cat}</button>`;
+        }).join("");
+      }
+
+      const filtered = charityFilter === "All"
+        ? state.campaigns
+        : state.campaigns.filter((c) => c.category === charityFilter);
+
+      if (listEl) {
+        listEl.innerHTML = filtered.map((c) => {
+          const pct = Math.min(100, Math.round((Number(c.raisedUgx || 0) / Math.max(1, Number(c.goalUgx || 1))) * 100));
+          return `
+            <div class="bg-white/95 rounded-3xl p-4 border border-slate-200 shadow-xs space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-mitch-50 text-mitch-800">${escapeHtml(c.category)}</span>
+                  <h3 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(c.title)}</h3>
+                </div>
+                <span class="text-xs font-extrabold text-mint-600">${pct}%</span>
+              </div>
+              <p class="text-xs text-slate-600">${escapeHtml(c.summary)}</p>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-mint-500" style="width: ${pct}%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-600 font-semibold">
+                <span>Raised: ${formatMoney(c.raisedUgx)}</span>
+                <span>Goal: ${formatMoney(c.goalUgx)}</span>
+              </div>
+              <button type="button" onclick="openDonationModal('${c.id}')" class="w-full py-2.5 rounded-xl bg-mitch-700 hover:bg-mitch-800 text-white font-bold text-xs transition">
+                Donate &amp; Get Receipt
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function openDonationModal(campId) {
+      const camp = state.campaigns.find((c) => c.id === campId);
+      if (!camp) return;
+      document.getElementById("donation-campaign-id").value = camp.id;
+      document.getElementById("donation-modal-campaign").textContent = camp.title;
+      document.getElementById("donation-form-view").classList.remove("hidden");
+      document.getElementById("donation-receipt-view").classList.add("hidden");
+      document.getElementById("donation-modal").classList.remove("hidden");
+    }
+
+    function closeDonationModal() {
+      document.getElementById("donation-modal").classList.add("hidden");
+    }
+
+    function selectPresetDonation(amt) {
+      document.getElementById("donation-amount-ugx").value = String(amt);
+    }
+
+    function processSimulatedDonation(e) {
+      e.preventDefault();
+      const campId = document.getElementById("donation-campaign-id").value;
+      const amt = Math.max(1000, Number(document.getElementById("donation-amount-ugx").value || 0));
+      const method = document.getElementById("donation-method").value;
+      const anon = document.getElementById("donor-anonymous-check").checked;
+      const donor = anon ? "Anonymous Supporter" : (document.getElementById("donor-name-input").value.trim() || "Supporter");
+
+      const camp = state.campaigns.find((c) => c.id === campId);
+      if (camp) {
+        camp.raisedUgx = Number(camp.raisedUgx || 0) + amt;
+      }
+
+      const receipt = {
+        id: "RCPT-" + Date.now().toString().slice(-6),
+        campaignTitle: camp ? camp.title : "ChatMitch Campaign",
+        donor,
+        amountUgx: amt,
+        method,
+        owner: state.config.ownerName || "Michael",
+        date: new Date().toLocaleString()
+      };
+      lastReceipt = receipt;
+      state.donations.unshift(receipt);
+      saveState();
+      renderCharityHub();
+
+      document.getElementById("donation-form-view").classList.add("hidden");
+      document.getElementById("donation-receipt-view").classList.remove("hidden");
+      document.getElementById("donation-receipt-card").innerHTML = `
+        <p class="font-extrabold text-sm text-slate-900">Official Receipt • ${escapeHtml(receipt.id)}</p>
+        <p><strong>Campaign:</strong> ${escapeHtml(receipt.campaignTitle)}</p>
+        <p><strong>Donor:</strong> ${escapeHtml(receipt.donor)}</p>
+        <p><strong>Amount:</strong> ${escapeHtml(formatMoney(receipt.amountUgx))} (UGX ${receipt.amountUgx.toLocaleString()})</p>
+        <p><strong>Method:</strong> ${escapeHtml(receipt.method)}</p>
+        <p><strong>Date:</strong> ${escapeHtml(receipt.date)}</p>
+        <p class="text-[11px] text-slate-500 pt-1">ChatMitch PWA • Created &amp; Owned by ${escapeHtml(receipt.owner)}</p>
+      `;
+    }
+
+    function printDonationReceipt() {
+      if (!lastReceipt) return;
+      const w = window.open("", "_blank", "width=420,height=520");
+      if (!w) return;
+      w.document.write(`<pre style="font-family:sans-serif;padding:20px;">Receipt: ${lastReceipt.id}\nCampaign: ${lastReceipt.campaignTitle}\nDonor: ${lastReceipt.donor}\nAmount: UGX ${lastReceipt.amountUgx.toLocaleString()}\nMethod: ${lastReceipt.method}\nDate: ${lastReceipt.date}\nOwner: ${lastReceipt.owner}</pre>`);
+      w.print();
+    }
+
+    // Owner Panel & CRUD
+    function handleOwnerPinUnlock(e) {
+      e.preventDefault();
+      const pin = document.getElementById("owner-pin-input").value.trim();
+      const errEl = document.getElementById("owner-pin-error");
+      if (pin === String(state.config.ownerPin || "1234")) {
+        state.ownerUnlocked = true;
+        if (errEl) errEl.classList.add("hidden");
+        saveState();
+        renderOwnerHub();
+      } else if (errEl) {
+        errEl.textContent = "Incorrect PIN.";
+        errEl.classList.remove("hidden");
+      }
+    }
+
+    function lockOwnerPanel() {
+      state.ownerUnlocked = false;
+      saveState();
+      renderOwnerHub();
+    }
+
+    function saveOwnerAiAndBrandSettings(e) {
+      e.preventDefault();
+      state.config.ownerName = document.getElementById("cfg-owner-name").value.trim() || "Michael";
+      state.config.personaName = document.getElementById("cfg-persona-name").value.trim() || "Nova";
+      state.config.modelLabel = document.getElementById("cfg-model-label").value.trim() || "ChatMitch Worker";
+      state.config.ownerPin = document.getElementById("cfg-owner-pin").value.trim() || "1234";
+      state.config.apiEndpoint = document.getElementById("cfg-api-endpoint").value.trim() || DEFAULT_WORKER_URL;
+      state.config.apiKey = document.getElementById("cfg-api-key").value.trim();
+      saveState();
+      updateHeaderAndBrand();
+      showStatusBanner("Saved Worker, AI & Owner settings.");
+    }
+
+    function handleCampaignFormSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-campaign-id").value;
+      const title = document.getElementById("camp-title").value.trim();
+      const category = document.getElementById("camp-category").value;
+      const goalUgx = Math.max(5000, Number(document.getElementById("camp-goal-ugx").value || 50000));
+      const summary = document.getElementById("camp-summary").value.trim();
+
+      if (editId) {
+        const idx = state.campaigns.findIndex((c) => c.id === editId);
+        if (idx !== -1) {
+          state.campaigns[idx] = { ...state.campaigns[idx], title, category, goalUgx, summary };
+        }
+      } else {
+        state.campaigns.unshift({
+          id: "camp_" + Date.now(),
+          title,
+          category,
+          goalUgx,
+          raisedUgx: 0,
+          summary
+        });
+      }
+      cancelCampaignEdit();
+      saveState();
+      renderOwnerHub();
+      renderCharityHub();
+    }
+
+    function startEditCampaign(id) {
+      const camp = state.campaigns.find((c) => c.id === id);
+      if (!camp) return;
+      document.getElementById("edit-campaign-id").value = camp.id;
+      document.getElementById("camp-title").value = camp.title;
+      document.getElementById("camp-category").value = camp.category;
+      document.getElementById("camp-goal-ugx").value = String(camp.goalUgx);
+      document.getElementById("camp-summary").value = camp.summary;
+      document.getElementById("campaign-form-heading").textContent = "Edit Campaign";
+      document.getElementById("save-campaign-btn").textContent = "Update Campaign";
+      document.getElementById("cancel-edit-campaign-btn").classList.remove("hidden");
+    }
+
+    function cancelCampaignEdit() {
+      document.getElementById("campaign-editor-form").reset();
+      document.getElementById("edit-campaign-id").value = "";
+      document.getElementById("campaign-form-heading").textContent = "Campaign Manager (CRUD)";
+      document.getElementById("save-campaign-btn").textContent = "Create Campaign";
+      document.getElementById("cancel-edit-campaign-btn").classList.add("hidden");
+    }
+
+    function deleteCampaign(id) {
+      state.campaigns = state.campaigns.filter((c) => c.id !== id);
+      saveState();
+      renderOwnerHub();
+      renderCharityHub();
+    }
+
+    function copyDonationReport() {
+      const lines = state.donations.map((d) => `${d.id} | ${d.campaignTitle} | ${d.donor} | UGX ${d.amountUgx} | ${d.method} | ${d.date}`);
+      copyTextValue(lines.join("\n") || "No donations yet.");
+    }
+
+    function exportDonationsCsv() {
+      const rows = [["ReceiptID", "Campaign", "Donor", "AmountUGX", "Method", "Date"]];
+      state.donations.forEach((d) => rows.push([d.id, d.campaignTitle, d.donor, d.amountUgx, d.method, d.date]));
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "chatmitch-donations.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderOwnerHub() {
+      const gate = document.getElementById("owner-pin-gate");
+      const unlocked = document.getElementById("owner-unlocked-controls");
+      const lockBtn = document.getElementById("owner-lock-btn");
+
+      if (!state.ownerUnlocked) {
+        if (gate) gate.classList.remove("hidden");
+        if (unlocked) unlocked.classList.add("hidden");
+        if (lockBtn) lockBtn.classList.add("hidden");
+        return;
+      }
+
+      if (gate) gate.classList.add("hidden");
+      if (unlocked) unlocked.classList.remove("hidden");
+      if (lockBtn) lockBtn.classList.remove("hidden");
+
+      document.getElementById("cfg-owner-name").value = state.config.ownerName || "Michael";
+      document.getElementById("cfg-persona-name").value = state.config.personaName || "Nova";
+      document.getElementById("cfg-model-label").value = state.config.modelLabel || "ChatMitch Worker";
+      document.getElementById("cfg-owner-pin").value = state.config.ownerPin || "1234";
+      document.getElementById("cfg-api-endpoint").value = state.config.apiEndpoint || DEFAULT_WORKER_URL;
+      document.getElementById("cfg-api-key").value = state.config.apiKey || "";
+
+      const crudList = document.getElementById("owner-campaign-crud-list");
+      if (crudList) {
+        crudList.innerHTML = state.campaigns.map((c) => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="min-w-0">
+              <p class="font-bold text-slate-900 truncate">${escapeHtml(c.title)}</p>
+              <p class="text-[10px] text-slate-500">${escapeHtml(c.category)} • Goal UGX ${Number(c.goalUgx).toLocaleString()}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="startEditCampaign('${c.id}')" class="px-2 py-1 rounded-lg bg-mitch-50 text-mitch-800 font-bold text-[10px]">Edit</button>
+              <button type="button" onclick="deleteCampaign('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold text-[10px]">Del</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const ledgerCount = document.getElementById("donation-ledger-count");
+      const ledgerList = document.getElementById("donation-records-list");
+      if (ledgerCount) ledgerCount.textContent = `${state.donations.length} donations recorded`;
+      if (ledgerList) {
+        ledgerList.innerHTML = state.donations.length
+          ? state.donations.map((d) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between gap-2">
+                <div>
+                  <p class="font-bold text-slate-900">${escapeHtml(d.donor)} • ${formatMoney(d.amountUgx)}</p>
+                  <p class="text-[10px] text-slate-500">${escapeHtml(d.campaignTitle)} • ${escapeHtml(d.id)}</p>
+                </div>
+                <span class="text-[10px] font-mono text-slate-500">${escapeHtml(d.method.split(" ")[0])}</span>
+              </div>
+            `).join("")
+          : '<p class="text-xs text-slate-500">No donations recorded yet.</p>';
+      }
+    }
+
+    // Drawers
+    function openSavedChatsDrawer() {
+      const list = document.getElementById("saved-chats-list");
+      if (list) {
+        list.innerHTML = state.threads.map((t) => `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(t.title)}</p>
+              <p class="text-[10px] text-slate-500">${t.messages.length} messages</p>
+            </div>
+            <button type="button" onclick="selectThread('${t.id}')" class="px-3 py-1.5 rounded-xl bg-mitch-700 text-white text-xs font-bold shrink-0">Open</button>
+          </div>
+        `).join("");
+      }
+      document.getElementById("saved-chats-drawer").classList.remove("hidden");
+    }
+
+    function closeSavedChatsDrawer() {
+      document.getElementById("saved-chats-drawer").classList.add("hidden");
+    }
+
+    function selectThread(id) {
+      state.activeThreadId = id;
+      saveState();
+      renderChatView();
+      closeSavedChatsDrawer();
+      switchMainTab("chat");
+    }
+
+    function openLibraryDrawer() {
+      const list = document.getElementById("library-entries-list");
+      if (list) {
+        list.innerHTML = state.library.map((item) => `
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between">
+              <p class="font-extrabold text-slate-900">${escapeHtml(item.title)}</p>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mitch-100 text-mitch-800">${escapeHtml(item.category)}</span>
+            </div>
+            <p class="text-slate-600 whitespace-pre-wrap">${escapeHtml(item.body)}</p>
+            <button type="button" onclick="useLibraryItem(${JSON.stringify(item.body)})" class="text-[11px] font-bold text-mitch-700 hover:underline">Use in Chat</button>
+          </div>
+        `).join("");
+      }
+      document.getElementById("library-drawer").classList.remove("hidden");
+    }
+
+    function closeLibraryDrawer() {
+      document.getElementById("library-drawer").classList.add("hidden");
+    }
+
+    function saveLibraryEntry(e) {
+      e.preventDefault();
+      const title = document.getElementById("entry-title").value.trim();
+      const category = document.getElementById("entry-category").value;
+      const body = document.getElementById("entry-body").value.trim();
+      if (!title || !body) return;
+      state.library.unshift({ id: "lib_" + Date.now(), title, category, body });
+      e.target.reset();
+      saveState();
+      openLibraryDrawer();
+    }
+
+    function useLibraryItem(text) {
+      closeLibraryDrawer();
+      switchMainTab("chat");
+      const input = document.getElementById("chat-prompt-input");
+      if (input) {
+        input.value = text;
+        input.focus();
+      }
+    }
+
+    function openShareDrawer() {
+      const url = window.location.href || "https://chaelatwiine647-sys.github.io/";
+      const urlEl = document.getElementById("chatmitch-share-url");
+      const qrBox = document.getElementById("chatmitch-qr-box");
+      if (urlEl) urlEl.textContent = url;
+      if (qrBox) {
+        qrBox.innerHTML = "";
+        if (typeof QRCode === "function") {
+          new QRCode(qrBox, { text: url, width: 132, height: 132 });
+        }
+      }
+      document.getElementById("share-save-drawer").classList.remove("hidden");
+    }
+
+    function closeShareDrawer() {
+      document.getElementById("share-save-drawer").classList.add("hidden");
+    }
+
+    function copyChatMitchLink() {
+      copyTextValue(window.location.href || "https://chaelatwiine647-sys.github.io/");
+    }
+
+    function shareChatMitchLink() {
+      const url = window.location.href || "https://chaelatwiine647-sys.github.io/";
+      if (navigator.share) {
+        navigator.share({ title: "ChatMitch PWA Workspace", text: "ChatMitch created & owned by Michael", url }).catch(() => {});
+      } else {
+        copyTextValue(url);
+      }
+    }
+
+    function downloadChatMitchHtml() {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ChatMitch-PWA-Workspace.html";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function resetWorkspaceDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      saveState();
+      applyTheme(state.theme);
+      applyWallpaperPreset(state.activeWallpaper);
+      updateHeaderAndBrand();
+      renderQuickPrompts();
+      renderChatView();
+      renderStudyHub();
+      renderCharityHub();
+      renderOwnerHub();
+      showStatusBanner("Workspace reset to clean defaults (Owner: Michael).");
+    }
+
+    // Boot
+    applyTheme(state.theme);
+    applyWallpaperPreset(state.activeWallpaper);
+    updateHeaderAndBrand();
+    renderQuickPrompts();
+    renderChatView();
+    switchMainTab(state.activeTab || "chat");
+  </script>
+</body>
+</html>
+
