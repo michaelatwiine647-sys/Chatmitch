@@ -3,1206 +3,707 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChatMitch — Owned &amp; Created by Michael</title>
+  <meta name="theme-color" content="#000000" />
+  <title>ChatMitch — Created &amp; Owned by Michael</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23000000'/%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='none' stroke='%2327272a' stroke-width='4'/%3E%3Ctext x='64' y='78' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='48' letter-spacing='-2'%3ECM%3C/text%3E%3Ccircle cx='98' cy='30' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23000000'/%3E%3Ctext x='64' y='78' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='48'%3ECM%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            mitch: {
+              50: '#18181b', 100: '#27272a', 500: '#71717a',
+              600: '#3f3f46', 700: '#18181b', 800: '#09090b', 900: '#000000'
+            },
+            mint: {
+              100: '#064e3b', 400: '#34d399', 500: '#10b981', 600: '#059669'
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root,
+    :root, [data-theme="obsidian-black"] {
+      --bg: #000000;
+      --shell-bg: #070708;
+      --card-bg: #111113;
+      --card-2: #18181b;
+      --border: #27272a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --user-bubble: #27272a;
+      --user-text: #ffffff;
+      --accent-btn: #ffffff;
+      --accent-btn-text: #000000;
+    }
     [data-theme="midnight-neon"] {
-      --bg: #0b0e17;
-      --surface: #131826;
-      --surface-2: #1b2236;
-      --text: #eef2ff;
-      --muted: #9aa4c2;
-      --accent: #7c5cff;
-      --accent-2: #06b6d4;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #090d16; --shell-bg: #0f172a; --card-bg: #1e293b; --card-2: #334155;
+      --border: #334155; --text: #f8fafc; --muted: #94a3b8;
+      --user-bubble: #4338ca; --user-text: #ffffff; --accent-btn: #6366f1; --accent-btn-text: #ffffff;
     }
-
     [data-theme="daylight-paper"] {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-2: #eef1f8;
-      --text: #111827;
-      --muted: #4b5563;
-      --accent: #4f46e5;
-      --accent-2: #0284c7;
-      --border: rgba(17, 24, 39, 0.12);
+      --bg: #e2e8f0; --shell-bg: #ffffff; --card-bg: #f8fafc; --card-2: #f1f5f9;
+      --border: #e2e8f0; --text: #0f172a; --muted: #475569;
+      --user-bubble: #18181b; --user-text: #ffffff; --accent-btn: #000000; --accent-btn-text: #ffffff;
     }
-
     [data-theme="emerald-forest"] {
-      --bg: #07140f;
-      --surface: #0d2119;
-      --surface-2: #143025;
-      --text: #ecfdf5;
-      --muted: #86efac;
-      --accent: #10b981;
-      --accent-2: #34d399;
-      --border: rgba(52, 211, 153, 0.18);
+      --bg: #022c22; --shell-bg: #064e3b; --card-bg: #065f46; --card-2: #047857;
+      --border: #10b98144; --text: #ecfdf5; --muted: #a7f3d0;
+      --user-bubble: #10b981; --user-text: #022c22; --accent-btn: #34d399; --accent-btn-text: #022c22;
     }
-
     [data-theme="sunset-ember"] {
-      --bg: #160d0b;
-      --surface: #231411;
-      --surface-2: #321d18;
-      --text: #fff7ed;
-      --muted: #fdba74;
-      --accent: #f97316;
-      --accent-2: #ef4444;
-      --border: rgba(251, 146, 60, 0.2);
+      --bg: #1c0a00; --shell-bg: #291105; --card-bg: #3b1808; --card-2: #4c1d0b;
+      --border: #ea580c44; --text: #fff7ed; --muted: #fdba74;
+      --user-bubble: #ea580c; --user-text: #ffffff; --accent-btn: #f97316; --accent-btn-text: #ffffff;
     }
-
     [data-theme="ocean-abyss"] {
-      --bg: #04111d;
-      --surface: #091d30;
-      --surface-2: #0f2b46;
-      --text: #e0f2fe;
-      --muted: #7dd3fc;
-      --accent: #0ea5e9;
-      --accent-2: #2dd4bf;
-      --border: rgba(56, 189, 248, 0.18);
+      --bg: #041524; --shell-bg: #08243c; --card-bg: #0c3252; --card-2: #12426b;
+      --border: #0284c755; --text: #f0f9ff; --muted: #7dd3fc;
+      --user-bubble: #0284c7; --user-text: #ffffff; --accent-btn: #38bdf8; --accent-btn-text: #041524;
     }
-
     [data-theme="royal-gold"] {
-      --bg: #0d0b08;
-      --surface: #18140e;
-      --surface-2: #251f16;
-      --text: #fefce8;
-      --muted: #fde047;
-      --accent: #eab308;
-      --accent-2: #d97706;
-      --border: rgba(234, 179, 8, 0.22);
+      --bg: #0c0a09; --shell-bg: #171412; --card-bg: #241f1b; --card-2: #302923;
+      --border: #ca8a0455; --text: #fefce8; --muted: #fde047;
+      --user-bubble: #ca8a04; --user-text: #0c0a09; --accent-btn: #eab308; --accent-btn-text: #0c0a09;
     }
-
     [data-theme="cyberpunk-synth"] {
-      --bg: #12061f;
-      --surface: #1d0b30;
-      --surface-2: #2b1147;
-      --text: #fdf4ff;
-      --muted: #f0abfc;
-      --accent: #ec4899;
-      --accent-2: #22d3ee;
-      --border: rgba(236, 72, 153, 0.26);
+      --bg: #120424; --shell-bg: #1e073b; --card-bg: #2d0b57; --card-2: #3c1073;
+      --border: #d946ef55; --text: #fdf4ff; --muted: #f0abfc;
+      --user-bubble: #c026d3; --user-text: #ffffff; --accent-btn: #22d3ee; --accent-btn-text: #120424;
     }
-
     [data-theme="nordic-frost"] {
-      --bg: #1e2430;
-      --surface: #272f3d;
-      --surface-2: #323c4e;
-      --text: #eceff4;
-      --muted: #a3be8c;
-      --accent: #88c0d0;
-      --accent-2: #81a1c1;
-      --border: rgba(136, 192, 208, 0.2);
+      --bg: #0f172a; --shell-bg: #1e293b; --card-bg: #273549; --card-2: #334155;
+      --border: #475569; --text: #f1f5f9; --muted: #cbd5e1;
+      --user-bubble: #0284c7; --user-text: #ffffff; --accent-btn: #38bdf8; --accent-btn-text: #0f172a;
     }
-
-    [data-theme="sakura-blossom"] {
-      --bg: #fff5f7;
-      --surface: #ffffff;
-      --surface-2: #ffe4ec;
-      --text: #3b0d1e;
-      --muted: #9d174d;
-      --accent: #e11d48;
-      --accent-2: #f43f5e;
-      --border: rgba(225, 29, 72, 0.16);
-    }
-
     [data-theme="clinical-clean"] {
-      --bg: #f0fdfa;
-      --surface: #ffffff;
-      --surface-2: #ccfbf1;
-      --text: #0f172a;
-      --muted: #0f766e;
-      --accent: #0d9488;
-      --accent-2: #0284c7;
-      --border: rgba(13, 148, 136, 0.18);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      --bg: #f1f5f9; --shell-bg: #ffffff; --card-bg: #f0fdfa; --card-2: #ccfbf1;
+      --border: #99f6e4; --text: #0f172a; --muted: #0f766e;
+      --user-bubble: #0d9488; --user-text: #ffffff; --accent-btn: #0d9488; --accent-btn-text: #ffffff;
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: background-color 200ms ease, color 200ms ease;
     }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    .workspace-shell {
+      position: relative;
+      overflow-x: clip;
+      background-color: var(--shell-bg);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .workspace-wallpaper-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.14;
+      transition: opacity 250ms ease, background-image 250ms ease;
     }
-
-    .logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #fff;
-      font-size: 15px;
-    }
-
-    .brand-title {
-      font-weight: 700;
-      font-size: 16px;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .owner-pill {
-      display: inline-block;
-      margin-left: 6px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      background: var(--surface-2);
-      color: var(--accent);
+    .workspace-foreground { position: relative; z-index: 10; }
+    .themed-card {
+      background-color: var(--card-bg);
       border: 1px solid var(--border);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    button, select, input, textarea {
-      font-family: inherit;
       color: var(--text);
     }
-
-    button {
+    .themed-subcard {
+      background-color: var(--card-2);
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      padding: 7px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
+      color: var(--text);
     }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    button.primary {
-      background: var(--accent);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    button.recording {
-      background: #dc2626;
-      border-color: transparent;
-      color: #fff;
-    }
-
-    select.compact {
-      width: auto;
-      padding: 7px 9px;
-      font-size: 12px;
-    }
-
-    nav.tabs {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 5px;
-      padding: 8px 12px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-
-    nav.tabs button {
-      background: transparent;
-      border-color: transparent;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-size: 12px;
-    }
-
-    nav.tabs button.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    main {
-      flex: 1;
-      max-width: 860px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel.active {
-      display: flex;
-    }
-
-    .card {
-      background: var(--surface);
+    .themed-input {
+      background-color: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      color: var(--text);
     }
-
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .themed-input::placeholder { color: var(--muted); }
+    .themed-muted { color: var(--muted); }
+    .themed-primary-btn {
+      background-color: var(--accent-btn);
+      color: var(--accent-btn-text);
     }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .chatmitch-user-bubble {
+      background-color: var(--user-bubble);
+      color: var(--user-text);
+      border: 1px solid var(--border);
     }
-
-    .chip {
-      padding: 5px 10px;
-      border-radius: 999px;
+    .chatmitch-ai-bubble {
+      background-color: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    pre.cm-code {
+      background: #000000;
+      color: #e4e4e7;
+      border: 1px solid #27272a;
+      border-radius: 0.75rem;
+      padding: 0.65rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    select, input[type="text"], input[type="url"], textarea {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 14px;
-      width: 100%;
-    }
-
-    .chat-log {
-      min-height: 270px;
-      max-height: 52vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 4px 0;
-    }
-
-    .msg-wrap {
-      display: flex;
-      flex-direction: column;
-      max-width: 88%;
-      gap: 4px;
-    }
-
-    .msg-wrap.user {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
-
-    .msg-wrap.bot {
-      align-self: flex-start;
-      align-items: flex-start;
-    }
-
-    .msg {
-      padding: 10px 14px;
-      border-radius: 14px;
-      line-height: 1.45;
-      font-size: 14px;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .msg.user {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .msg.bot {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .msg-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .msg-tools button {
-      padding: 3px 7px;
-      font-size: 11px;
-      border-radius: 7px;
-    }
-
-    .composer {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .composer input {
-      flex: 1;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      margin-right: 6px;
-    }
-
-    .list-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    footer {
-      text-align: center;
-      padding: 12px;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      background: var(--surface);
+      margin-top: 0.4rem;
+      margin-bottom: 0.4rem;
     }
   </style>
 </head>
-<body data-theme="midnight-neon">
-  <header>
-    <div class="brand">
-      <div class="logo">CM</div>
+<body data-theme="obsidian-black" class="min-h-screen antialiased">
+  <div class="workspace-shell max-w-md mx-auto min-h-screen shadow-2xl flex flex-col justify-between pb-24">
+    <div id="workspace-wallpaper-layer" class="workspace-wallpaper-layer"></div>
+
+    <div class="workspace-foreground flex-1 flex flex-col justify-between">
       <div>
-        <div class="brand-title">ChatMitch <span class="owner-pill">OWNER: MICHAEL</span></div>
-        <div class="brand-sub">Created &amp; Owned by Michael</div>
+        <!-- Top Header (ChatGPT-Style Minimal Black Bar + Black CM Icon) -->
+        <header class="sticky top-0 z-20 bg-black/95 backdrop-blur text-white px-3.5 pt-3 pb-2.5 border-b border-zinc-800 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <!-- Sidebar Toggle -->
+              <button type="button" onclick="openSavedChatsDrawer()" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-800 transition shrink-0" title="Chat History Sidebar" aria-label="Open Chat Sidebar">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+                </svg>
+              </button>
+
+              <!-- Pure Black CM App Icon -->
+              <div class="relative w-9 h-9 rounded-xl bg-black border border-zinc-700 text-white flex items-center justify-center font-extrabold text-sm tracking-tighter shrink-0 shadow-inner">
+                CM
+                <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-black"></span>
+              </div>
+
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h1 id="header-app-name" class="font-extrabold text-sm tracking-tight text-white truncate">ChatMitch</h1>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-700">v3</span>
+                </div>
+                <p id="chatmitch-persona-sub" class="text-[10px] text-zinc-400 truncate">
+                  Owner &amp; Creator: Michael
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="startNewChat()" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white border border-zinc-800 transition" title="New Chat" aria-label="New Chat">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </button>
+              <button type="button" onclick="openLibraryDrawer()" class="px-2 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-[11px] font-bold border border-zinc-800 transition">
+                Notes
+              </button>
+              <button type="button" onclick="openShareDrawer()" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-zinc-200 text-black text-[11px] font-extrabold transition">
+                Share
+              </button>
+            </div>
+          </div>
+
+          <!-- Model Mode + 10 Themes + Audio Bar -->
+          <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-zinc-900">
+            <select id="model-mode-selector" onchange="setAiMode(this.value)" aria-label="AI Mode" class="px-2 py-1 rounded-lg bg-zinc-900 text-zinc-200 text-[11px] font-bold border border-zinc-800 focus:outline-none">
+              <option value="standard">ChatMitch Fast</option>
+              <option value="deep">Deep Reasoning</option>
+              <option value="debate">Debate Arena</option>
+            </select>
+
+            <select id="theme-selector" onchange="applyTheme(this.value)" aria-label="Select Theme" class="px-2 py-1 rounded-lg bg-zinc-900 text-zinc-200 text-[11px] font-bold border border-zinc-800 focus:outline-none">
+              <option value="obsidian-black">1. Obsidian Black</option>
+              <option value="midnight-neon">2. Midnight Neon</option>
+              <option value="daylight-paper">3. Daylight Paper</option>
+              <option value="emerald-forest">4. Emerald Forest</option>
+              <option value="sunset-ember">5. Sunset Ember</option>
+              <option value="ocean-abyss">6. Ocean Abyss</option>
+              <option value="royal-gold">7. Royal Gold</option>
+              <option value="cyberpunk-synth">8. Cyberpunk Synth</option>
+              <option value="nordic-frost">9. Nordic Frost</option>
+              <option value="clinical-clean">10. Clinical Clean</option>
+            </select>
+
+            <button type="button" id="auto-speak-toggle-btn" onclick="toggleAutoSpeak()" class="px-2 py-1 rounded-lg bg-zinc-900 text-zinc-300 text-[11px] font-bold border border-zinc-800 shrink-0">
+              Voice: OFF
+            </button>
+          </div>
+        </header>
+
+        <!-- Status Banner -->
+        <div id="status-banner" class="hidden mx-4 mt-3 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-100 text-xs font-medium shadow-md flex items-center justify-between gap-2">
+          <span id="status-banner-text">Ready</span>
+          <button type="button" onclick="hideStatusBanner()" class="text-emerald-400 font-bold text-xs shrink-0">OK</button>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- MODULE 1: CHATGPT-STYLE AI CHAT, MEMORY & MULTI-SEARCH            -->
+        <!-- ================================================================= -->
+        <main id="view-chat" class="px-3.5 pt-3.5 space-y-3.5">
+          <!-- Thread Title & Quick Controls -->
+          <div class="flex items-center justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <p id="active-thread-title" class="text-xs font-extrabold truncate">ChatMitch Studio Session</p>
+              <p id="arena-mode-desc" class="text-[10px] themed-muted">ChatMitch Fast • Created &amp; Owned by Michael</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="regenerateLastReply()" class="px-2.5 py-1 rounded-lg themed-card text-[11px] font-bold hover:opacity-80 transition" title="Regenerate last reply">
+                Regenerate
+              </button>
+              <button type="button" onclick="stopSpeechAudio()" class="px-2 py-1 rounded-lg themed-card text-[11px] font-bold hover:opacity-80 transition">
+                Mute
+              </button>
+            </div>
+          </div>
+
+          <!-- ChatGPT-Style 2x2 Starter Cards (Shown on fresh chats) -->
+          <section id="starter-cards-grid" class="grid grid-cols-2 gap-2"></section>
+
+          <!-- Message Stream -->
+          <section id="messages-stream" class="space-y-3 min-h-[210px]"></section>
+
+          <!-- ChatGPT-Style Floating Bottom Composer -->
+          <section class="themed-card rounded-3xl p-2.5 shadow-lg space-y-2">
+            <form id="chat-composer-form" onsubmit="handleSendMessage(event)" class="space-y-2">
+              <textarea
+                id="chat-prompt-input"
+                rows="2"
+                required
+                placeholder="Message ChatMitch (Owned by Michael)..."
+                class="w-full px-3 py-2 rounded-2xl themed-input text-sm focus:outline-none resize-none"
+              ></textarea>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="mic-record-btn" onclick="toggleVoiceInput()" class="px-2.5 py-1.5 rounded-xl themed-subcard text-xs font-bold transition">
+                    Mic
+                  </button>
+                  <button type="button" onclick="toggleMemoryDrawerInline()" class="px-2.5 py-1.5 rounded-xl themed-subcard text-xs font-bold transition">
+                    Memory (<span id="memory-count-badge">2</span>)
+                  </button>
+                </div>
+
+                <button type="submit" id="send-message-btn" class="px-4 py-1.5 rounded-xl themed-primary-btn font-extrabold text-xs shrink-0 transition shadow">
+                  Send &uarr;
+                </button>
+              </div>
+            </form>
+
+            <!-- Multi-Search Engine Launchers -->
+            <div class="pt-1.5 border-t border-zinc-800/60 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <span class="text-[10px] font-bold uppercase themed-muted shrink-0">Web:</span>
+              <button type="button" onclick="runExternalSearch('google')" class="px-2 py-0.5 rounded-md themed-subcard text-[10px] font-bold shrink-0">Google</button>
+              <button type="button" onclick="runExternalSearch('duckduckgo')" class="px-2 py-0.5 rounded-md themed-subcard text-[10px] font-bold shrink-0">DuckDuckGo</button>
+              <button type="button" onclick="runExternalSearch('bing')" class="px-2 py-0.5 rounded-md themed-subcard text-[10px] font-bold shrink-0">Bing</button>
+              <button type="button" onclick="runExternalSearch('brave')" class="px-2 py-0.5 rounded-md themed-subcard text-[10px] font-bold shrink-0">Brave</button>
+              <button type="button" onclick="runExternalSearch('wikipedia')" class="px-2 py-0.5 rounded-md themed-subcard text-[10px] font-bold shrink-0">Wikipedia</button>
+              <button type="button" onclick="runExternalSearch('pubmed')" class="px-2 py-0.5 rounded-md themed-subcard text-[10px] font-bold shrink-0">PubMed</button>
+            </div>
+          </section>
+
+          <!-- Collapsible Persistent Memory Panel -->
+          <section id="inline-memory-panel" class="hidden themed-card rounded-3xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider">Saved Memory (Owner: Michael)</h3>
+              <button type="button" onclick="toggleMemoryDrawerInline()" class="text-[11px] font-bold themed-muted">Hide</button>
+            </div>
+            <form onsubmit="addMemoryFact(event)" class="flex gap-2">
+              <input type="text" id="memory-fact-input" required placeholder="Save a fact or instruction..." class="flex-1 px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+              <button type="submit" class="px-3 py-2 rounded-xl themed-primary-btn font-bold text-xs shrink-0">Save</button>
+            </form>
+            <div id="memory-facts-list" class="space-y-1.5"></div>
+          </section>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- MODULE 2: STUDY & NOTES HUB                                       -->
+        <!-- ================================================================= -->
+        <main id="view-study" class="hidden px-3.5 pt-4 space-y-4">
+          <section class="themed-card rounded-3xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Study &amp; Notes Hub</span>
+              <h2 class="text-base font-extrabold mt-0.5">Rotations &amp; Active Recall</h2>
+              <p class="text-[11px] themed-muted mt-0.5">Peer timetable, recall cards &amp; marking guides.</p>
+            </div>
+            <button type="button" onclick="openLibraryDrawer()" class="px-3 py-2 rounded-xl themed-primary-btn text-xs font-extrabold shrink-0">
+              Library
+            </button>
+          </section>
+
+          <section class="themed-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold">Peer Rotation Timetable</h3>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full themed-subcard">Weekly</span>
+            </div>
+            <div id="rotation-timetable-list" class="space-y-2"></div>
+            <form id="rotation-add-form" onsubmit="addRotationSlot(event)" class="pt-2 border-t border-zinc-800/60 space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="rot-day-topic" required placeholder="Day & Topic" class="px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+                <input type="text" id="rot-lead" required placeholder="Lead / Time" class="px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+              </div>
+              <button type="submit" class="w-full py-2 rounded-xl themed-primary-btn font-bold text-xs">
+                Add Rotation Slot
+              </button>
+            </form>
+          </section>
+
+          <section class="themed-card rounded-3xl p-4 space-y-3">
+            <h3 class="text-sm font-extrabold">Active Recall &amp; Marking Guide</h3>
+            <form id="recall-card-form" onsubmit="addRecallCard(event)" class="space-y-2">
+              <input type="text" id="recall-question" required placeholder="Recall Question..." class="w-full px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+              <textarea id="recall-marking-guide" rows="2" required placeholder="Marking rubric & model answer..." class="w-full px-3 py-2 rounded-xl themed-input text-xs focus:outline-none"></textarea>
+              <button type="submit" class="w-full py-2 rounded-xl bg-emerald-500 text-black font-extrabold text-xs">
+                Save Recall Card
+              </button>
+            </form>
+            <div id="recall-cards-list" class="space-y-2 pt-1"></div>
+          </section>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- MODULE 3: CHARITY & DONATIONS HUB                                 -->
+        <!-- ================================================================= -->
+        <main id="view-charity" class="hidden px-3.5 pt-4 space-y-4">
+          <section class="themed-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Charity Hub</span>
+                <h2 class="text-base font-extrabold mt-0.5">Campaigns &amp; Instant Receipts</h2>
+                <p class="text-[11px] themed-muted mt-0.5">Mobile Money, Card &amp; Bank simulation.</p>
+              </div>
+              <div class="flex items-center themed-subcard rounded-xl p-1 text-xs font-bold shrink-0">
+                <button type="button" id="curr-ugx-btn" onclick="setCharityCurrency('UGX')" class="px-2.5 py-1 rounded-lg bg-white text-black transition">UGX</button>
+                <button type="button" id="curr-usd-btn" onclick="setCharityCurrency('USD')" class="px-2.5 py-1 rounded-lg themed-muted transition">USD</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="themed-subcard rounded-2xl p-3">
+                <span class="text-[10px] uppercase tracking-wider themed-muted block">Total Raised</span>
+                <span id="charity-total-raised" class="text-sm font-extrabold text-emerald-400 mt-0.5 block">UGX 0</span>
+              </div>
+              <div class="themed-subcard rounded-2xl p-3">
+                <span class="text-[10px] uppercase tracking-wider themed-muted block">Active Campaigns</span>
+                <span id="charity-active-count" class="text-sm font-extrabold mt-0.5 block">0</span>
+              </div>
+            </div>
+          </section>
+
+          <div id="charity-category-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          <div id="charity-campaigns-list" class="space-y-3"></div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- MODULE 4: VISUAL GALLERY (ANIME + NON-ANIME + CUSTOM UPLOAD)      -->
+        <!-- ================================================================= -->
+        <main id="view-visuals" class="hidden px-3.5 pt-4 space-y-4">
+          <section class="themed-card rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Visual Gallery</span>
+                <h2 class="text-base font-extrabold mt-0.5">Anime Art &amp; Real Scenery</h2>
+                <p id="active-wallpaper-caption" class="text-[11px] themed-muted mt-0.5">Current: Obsidian Black Minimal</p>
+              </div>
+              <button type="button" onclick="applyWallpaperPreset('none')" class="px-3 py-2 rounded-xl themed-subcard text-xs font-bold shrink-0">
+                Pure Black
+              </button>
+            </div>
+
+            <div class="pt-2 border-t border-zinc-800/60 flex items-center justify-between gap-2">
+              <span class="text-[11px] themed-muted">Upload anime or real photo:</span>
+              <label class="px-3 py-1.5 rounded-xl themed-primary-btn text-xs font-extrabold cursor-pointer shrink-0">
+                Upload Image
+                <input type="file" accept="image/*" onchange="handleCustomWallpaperUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </section>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" id="gal-filter-all" onclick="setGalleryFilter('All')" class="px-3 py-1.5 rounded-full text-xs font-bold themed-primary-btn shrink-0">All Graphics</button>
+            <button type="button" id="gal-filter-anime" onclick="setGalleryFilter('Anime')" class="px-3 py-1.5 rounded-full text-xs font-bold themed-card shrink-0">Anime</button>
+            <button type="button" id="gal-filter-real" onclick="setGalleryFilter('Non-Anime')" class="px-3 py-1.5 rounded-full text-xs font-bold themed-card shrink-0">Non-Anime / Scenery</button>
+          </div>
+
+          <div id="wallpaper-gallery-grid" class="space-y-3.5"></div>
+        </main>
+
+        <!-- ================================================================= -->
+        <!-- MODULE 5: OWNER & SOFTWARE CONTROL (PIN: 1234)                    -->
+        <!-- ================================================================= -->
+        <main id="view-owner" class="hidden px-3.5 pt-4 space-y-4">
+          <section class="themed-card rounded-3xl p-4 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Owner Control</span>
+              <h2 id="owner-display-heading" class="text-base font-extrabold mt-0.5">Michael</h2>
+              <p id="owner-credit-line" class="text-xs themed-muted mt-0.5">ChatMitch PWA &bull; Created &amp; Owned by Michael</p>
+            </div>
+            <button type="button" id="owner-lock-btn" onclick="lockOwnerPanel()" class="hidden px-3 py-1.5 rounded-xl themed-subcard text-xs font-bold">
+              Lock
+            </button>
+          </section>
+
+          <section id="owner-pin-gate" class="themed-card rounded-3xl p-5 space-y-3">
+            <h3 class="text-sm font-extrabold">Owner Security PIN</h3>
+            <p class="text-xs themed-muted leading-relaxed">
+              Enter your Owner PIN to manage campaigns, donor ledger, Cloudflare Worker endpoint, persona, and PIN settings. Default PIN: <code class="font-mono font-bold">1234</code>.
+            </p>
+            <form id="owner-pin-form" onsubmit="handleOwnerPinUnlock(event)" class="flex gap-2">
+              <input type="password" id="owner-pin-input" inputmode="numeric" maxlength="8" required placeholder="PIN (1234)" class="flex-1 px-3.5 py-2.5 rounded-xl themed-input text-sm font-mono tracking-widest focus:outline-none" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl themed-primary-btn font-extrabold text-xs">
+                Unlock
+              </button>
+            </form>
+            <p id="owner-pin-error" class="hidden text-xs font-semibold text-rose-400"></p>
+          </section>
+
+          <div id="owner-unlocked-controls" class="hidden space-y-4">
+            <section class="themed-card rounded-3xl p-4 space-y-3">
+              <h3 class="text-sm font-extrabold">Worker, Persona &amp; Owner Settings</h3>
+              <form id="owner-ai-form" onsubmit="saveOwnerAiAndBrandSettings(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="cfg-owner-name" class="block text-xs font-semibold themed-muted mb-1">Owner / Creator</label>
+                    <input type="text" id="cfg-owner-name" required class="w-full px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="cfg-persona-name" class="block text-xs font-semibold themed-muted mb-1">Persona Name</label>
+                    <input type="text" id="cfg-persona-name" required class="w-full px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="cfg-model-label" class="block text-xs font-semibold themed-muted mb-1">Engine Label</label>
+                    <input type="text" id="cfg-model-label" required class="w-full px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+                  </div>
+                  <div>
+                    <label for="cfg-owner-pin" class="block text-xs font-semibold themed-muted mb-1">Owner PIN</label>
+                    <input type="password" id="cfg-owner-pin" inputmode="numeric" minlength="4" maxlength="8" required class="w-full px-3 py-2 rounded-xl themed-input text-xs font-mono focus:outline-none" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="cfg-api-endpoint" class="block text-xs font-semibold themed-muted mb-1">Cloudflare Worker Endpoint URL</label>
+                  <input type="url" id="cfg-api-endpoint" required class="w-full px-3 py-2 rounded-xl themed-input text-xs font-mono focus:outline-none" />
+                </div>
+
+                <div>
+                  <label for="cfg-api-key" class="block text-xs font-semibold themed-muted mb-1">Optional Bearer Key</label>
+                  <input type="password" id="cfg-api-key" placeholder="Optional" class="w-full px-3 py-2 rounded-xl themed-input text-xs font-mono focus:outline-none" />
+                </div>
+
+                <button type="submit" class="w-full py-2.5 rounded-xl themed-primary-btn font-extrabold text-xs">
+                  Save Settings
+                </button>
+              </form>
+            </section>
+
+            <section class="themed-card rounded-3xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 id="campaign-form-heading" class="text-sm font-extrabold">Campaign Manager (CRUD)</h3>
+                <button type="button" id="cancel-edit-campaign-btn" onclick="cancelCampaignEdit()" class="hidden text-xs font-bold text-rose-400">
+                  Cancel
+                </button>
+              </div>
+              <form id="campaign-editor-form" onsubmit="handleCampaignFormSubmit(event)" class="space-y-2.5">
+                <input type="hidden" id="edit-campaign-id" />
+                <input type="text" id="camp-title" required placeholder="Campaign Title" class="w-full px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="camp-category" class="px-3 py-2 rounded-xl themed-input text-xs focus:outline-none">
+                    <option value="Water">Water</option>
+                    <option value="Education">Education</option>
+                    <option value="Health">Health</option>
+                    <option value="Relief">Relief</option>
+                  </select>
+                  <input type="number" id="camp-goal-ugx" min="5000" step="5000" required placeholder="Goal (UGX)" class="px-3 py-2 rounded-xl themed-input text-xs focus:outline-none" />
+                </div>
+                <textarea id="camp-summary" rows="2" required placeholder="Campaign description..." class="w-full px-3 py-2 rounded-xl themed-input text-xs focus:outline-none"></textarea>
+                <button type="submit" id="save-campaign-btn" class="w-full py-2.5 rounded-xl themed-primary-btn font-extrabold text-xs">
+                  Create Campaign
+                </button>
+              </form>
+              <div id="owner-campaign-crud-list" class="space-y-2 pt-2 border-t border-zinc-800/60"></div>
+            </section>
+
+            <section class="themed-card rounded-3xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold">Donor Ledger</h3>
+                  <p id="donation-ledger-count" class="text-[11px] themed-muted">0 donations recorded</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="copyDonationReport()" class="px-2.5 py-1.5 rounded-xl themed-subcard text-xs font-bold">Copy</button>
+                  <button type="button" onclick="exportDonationsCsv()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-black text-xs font-extrabold">CSV</button>
+                </div>
+              </div>
+              <div id="donation-records-list" class="space-y-2 max-h-52 overflow-y-auto"></div>
+            </section>
+
+            <section class="themed-card rounded-3xl p-4 space-y-2.5 text-xs">
+              <h3 class="text-sm font-extrabold">Export &amp; Reset</h3>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="downloadChatMitchHtml()" class="px-3 py-2 rounded-xl themed-primary-btn text-xs font-extrabold">Download .HTML</button>
+                <button type="button" onclick="resetWorkspaceDemoData()" class="px-3 py-2 rounded-xl bg-rose-950 text-rose-200 border border-rose-800 text-xs font-bold">Reset Data</button>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-black/95 backdrop-blur border-t border-zinc-800 px-1.5 py-2 flex items-center justify-around">
+        <button type="button" id="bottom-nav-chat" onclick="switchMainTab('chat')" class="py-1 px-2.5 rounded-xl text-white font-extrabold text-[11px]">Chat</button>
+        <button type="button" id="bottom-nav-study" onclick="switchMainTab('study')" class="py-1 px-2.5 rounded-xl text-zinc-400 font-semibold text-[11px]">Study</button>
+        <button type="button" id="bottom-nav-charity" onclick="switchMainTab('charity')" class="py-1 px-2.5 rounded-xl text-zinc-400 font-semibold text-[11px]">Charity</button>
+        <button type="button" id="bottom-nav-visuals" onclick="switchMainTab('visuals')" class="py-1 px-2.5 rounded-xl text-zinc-400 font-semibold text-[11px]">Gallery</button>
+        <button type="button" id="bottom-nav-owner" onclick="switchMainTab('owner')" class="py-1 px-2.5 rounded-xl text-zinc-400 font-semibold text-[11px]">Owner</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- DRAWER 1: CHATGPT-STYLE HISTORY SIDEBAR -->
+  <div id="saved-chats-drawer" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-zinc-950 border border-zinc-800 text-zinc-100 w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[85vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-zinc-950 px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Chat History</h3>
+          <p class="text-[11px] text-zinc-400">ChatMitch &bull; Created &amp; Owned by Michael</p>
+        </div>
+        <button type="button" onclick="closeSavedChatsDrawer()" class="px-3 py-1 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">Close</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <button type="button" onclick="startNewChat(); closeSavedChatsDrawer();" class="w-full py-2.5 rounded-2xl bg-white text-black font-extrabold text-xs">+ New Chat</button>
+        <input type="text" id="history-search-input" oninput="renderSavedChatsList()" placeholder="Search conversations..." class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none" />
+        <div id="saved-chats-list" class="space-y-2"></div>
       </div>
     </div>
-    <div class="header-actions">
-      <select id="themeSelect" class="compact" aria-label="Choose Theme" title="Choose Appearance Theme">
-        <option value="midnight-neon">1. Midnight Neon</option>
-        <option value="daylight-paper">2. Daylight Paper</option>
-        <option value="emerald-forest">3. Emerald Forest</option>
-        <option value="sunset-ember">4. Sunset Ember</option>
-        <option value="ocean-abyss">5. Ocean Abyss</option>
-        <option value="royal-gold">6. Royal Gold</option>
-        <option value="cyberpunk-synth">7. Cyberpunk Synth</option>
-        <option value="nordic-frost">8. Nordic Frost</option>
-        <option value="sakura-blossom">9. Sakura Blossom</option>
-        <option value="clinical-clean">10. Clinical Clean</option>
-      </select>
-      <button type="button" id="autoSpeakBtn" title="Toggle Automatic Voice Output">Voice: Off</button>
-    </div>
-  </header>
+  </div>
 
-  <nav class="tabs" aria-label="Sections">
-    <button type="button" class="active" data-tab="chat">Chat</button>
-    <button type="button" data-tab="history">History</button>
-    <button type="button" data-tab="memory">Memory</button>
-    <button type="button" data-tab="search">Search</button>
-    <button type="button" data-tab="studio">Studio</button>
-    <button type="button" data-tab="admin">Owner</button>
-  </nav>
-
-  <main>
-    <!-- CHAT TAB -->
-    <section id="panel-chat" class="panel active">
-      <div class="card">
-        <div class="row" style="justify-content: space-between;">
-          <div style="flex: 1; min-width: 170px;">
-            <label class="muted" for="domainSelect">Domain</label>
-            <select id="domainSelect">
-              <option value="General Intelligence">General Intelligence</option>
-              <option value="Clinical & Health Sciences">Clinical &amp; Health Sciences</option>
-              <option value="Study & Exam Prep">Study &amp; Exam Prep</option>
-              <option value="Debate & Critical Analysis">Debate &amp; Critical Analysis</option>
-              <option value="Creative & Writing">Creative &amp; Writing</option>
+  <!-- DRAWER 2: NOTES & PROMPTS LIBRARY -->
+  <div id="library-drawer" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-zinc-950 border border-zinc-800 text-zinc-100 w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[88vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-zinc-950 px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Notes &amp; Prompts Library</h3>
+          <p class="text-[11px] text-zinc-400">Saved prompts &amp; study notes</p>
+        </div>
+        <button type="button" onclick="closeLibraryDrawer()" class="px-3 py-1 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">Close</button>
+      </div>
+      <div class="p-4 space-y-4">
+        <form id="library-entry-form" onsubmit="saveLibraryEntry(event)" class="bg-zinc-900 rounded-2xl p-3.5 border border-zinc-800 space-y-2.5">
+          <div class="grid grid-cols-3 gap-2">
+            <input type="text" id="entry-title" required placeholder="Title" class="col-span-2 px-3 py-2 rounded-xl border border-zinc-800 bg-black text-xs text-white focus:outline-none" />
+            <select id="entry-category" class="px-2 py-2 rounded-xl border border-zinc-800 bg-black text-xs text-white focus:outline-none">
+              <option value="Prompt">Prompt</option>
+              <option value="Note">Note</option>
             </select>
           </div>
-          <div class="row">
-            <button type="button" id="newChatBtn">+ New Chat</button>
-            <button type="button" id="stopAudioBtn">Stop Audio</button>
-          </div>
-        </div>
-        <div class="chips" aria-label="Quick Prompts">
-          <button type="button" class="chip" data-quick="Who created and owns ChatMitch?">Who owns ChatMitch?</button>
-          <button type="button" class="chip" data-quick="Give me 5 active recall questions on pharmacology.">Study Quiz</button>
-          <button type="button" class="chip" data-quick="Outline pros and cons for a structured debate on AI in healthcare.">Debate Outline</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div id="chatLog" class="chat-log"></div>
-        <form id="chatForm" class="composer">
-          <button type="button" id="micBtn" title="Speak your message">Mic</button>
-          <input id="chatInput" type="text" placeholder="Ask ChatMitch anything, Michael..." autocomplete="off" required />
-          <button type="submit" class="primary" id="sendBtn">Send</button>
+          <textarea id="entry-body" rows="2" required placeholder="Write note or prompt..." class="w-full px-3 py-2 rounded-xl border border-zinc-800 bg-black text-xs text-white focus:outline-none"></textarea>
+          <button type="submit" class="w-full py-2 rounded-xl bg-white text-black font-extrabold text-xs">Save to Library</button>
         </form>
-        <div id="statusLine" class="muted"><span class="status-dot"></span>ChatMitch (Owner: Michael) — Ready</div>
+        <div id="library-entries-list" class="space-y-2"></div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- HISTORY TAB -->
-    <section id="panel-history" class="panel">
-      <div class="card">
-        <div class="row" style="justify-content: space-between;">
-          <h3>Saved Chat History</h3>
-          <div class="row">
-            <button type="button" id="exportHistoryBtn">Export JSON</button>
-            <button type="button" id="clearAllHistoryBtn">Clear All</button>
+  <!-- DRAWER 3: SHARE & INSTALL -->
+  <div id="share-save-drawer" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-zinc-950 border border-zinc-800 text-zinc-100 w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-zinc-950 px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Share &amp; Install ChatMitch</h3>
+        <button type="button" onclick="closeShareDrawer()" class="px-3 py-1 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">Close</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="rounded-3xl bg-zinc-900 border border-zinc-800 p-4 text-center">
+          <p class="text-xs font-extrabold text-white">Scan QR Code or Copy Link</p>
+          <div id="chatmitch-qr-box" class="inline-flex items-center justify-center p-3 bg-white rounded-2xl mx-auto mt-2.5"></div>
+          <p id="chatmitch-share-url" class="mt-2.5 text-[11px] font-mono text-zinc-300 bg-black px-3 py-1.5 rounded-xl border border-zinc-800 truncate"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="shareChatMitchLink()" class="py-2.5 px-3 rounded-2xl bg-white text-black font-extrabold text-xs">Share App</button>
+          <button type="button" onclick="copyChatMitchLink()" class="py-2.5 px-3 rounded-2xl bg-zinc-900 border border-zinc-800 text-white font-bold text-xs">Copy Link</button>
+        </div>
+        <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-extrabold text-white">Download Offline File</p>
+            <p class="text-[11px] text-zinc-400 mt-0.5">Saves <code class="font-mono">ChatMitch.html</code> for sharing.</p>
           </div>
-        </div>
-        <p class="muted">Conversations are saved locally on your device for Owner Michael.</p>
-        <div id="historyList" class="panel active" style="gap: 8px;"></div>
-      </div>
-    </section>
-
-    <!-- MEMORY TAB -->
-    <section id="panel-memory" class="panel">
-      <div class="card">
-        <h3>Persistent AI Memory</h3>
-        <p class="muted">Store facts, preferences, or notes that ChatMitch includes in your conversations.</p>
-        <div class="row">
-          <input id="memoryInput" type="text" placeholder="Add a memory note for ChatMitch..." />
-          <button type="button" class="primary" id="addMemoryBtn">Save Memory</button>
-        </div>
-        <div id="memoryList" class="panel active" style="gap: 8px;"></div>
-      </div>
-    </section>
-
-    <!-- MULTI-SEARCH ENGINE TAB -->
-    <section id="panel-search" class="panel">
-      <div class="card">
-        <h3>Multi-Engine Web Search</h3>
-        <p class="muted">Open your query directly across multiple search engines.</p>
-        <input id="webSearchQuery" type="text" placeholder="Enter search terms..." />
-        <div class="row">
-          <button type="button" class="primary" data-engine="google">Google</button>
-          <button type="button" data-engine="duckduckgo">DuckDuckGo</button>
-          <button type="button" data-engine="bing">Bing</button>
-          <button type="button" data-engine="brave">Brave</button>
-          <button type="button" data-engine="wikipedia">Wikipedia</button>
-          <button type="button" data-engine="pubmed">PubMed</button>
+          <button type="button" onclick="downloadChatMitchHtml()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-black font-extrabold text-xs shrink-0">Download</button>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- STUDIO TAB -->
-    <section id="panel-studio" class="panel">
-      <div class="card">
-        <h3>Prompt &amp; Debate Studio</h3>
-        <textarea id="studioPrompt" rows="4" placeholder="Draft a debate motion, study quiz, or creative prompt..."></textarea>
-        <div class="row">
-          <button type="button" class="primary" id="sendStudioBtn">Send to ChatMitch</button>
-          <button type="button" id="speakStudioBtn">Read Aloud</button>
+  <!-- MODAL: CHARITY DONATION & RECEIPT -->
+  <div id="donation-modal" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-zinc-950 border border-zinc-800 text-zinc-100 w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 bg-zinc-950 px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-white">Donate to Campaign</h3>
+          <p id="donation-modal-campaign" class="text-[11px] text-zinc-400"></p>
+        </div>
+        <button type="button" onclick="closeDonationModal()" class="px-3 py-1 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">Close</button>
+      </div>
+
+      <div id="donation-form-view" class="p-5">
+        <form id="donation-submit-form" onsubmit="processSimulatedDonation(event)" class="space-y-3.5">
+          <input type="hidden" id="donation-campaign-id" />
+          <div>
+            <label class="block text-xs font-semibold text-zinc-400 mb-1.5">Quick Amount (UGX)</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectPresetDonation(25000)" class="py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold">25,000</button>
+              <button type="button" onclick="selectPresetDonation(50000)" class="py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold">50,000</button>
+              <button type="button" onclick="selectPresetDonation(100000)" class="py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold">100,000</button>
+            </div>
+          </div>
+          <div>
+            <label for="donation-amount-ugx" class="block text-xs font-semibold text-zinc-400 mb-1">Amount (UGX)</label>
+            <input type="number" id="donation-amount-ugx" min="1000" step="500" required value="50000" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-black text-sm font-bold text-white focus:outline-none" />
+          </div>
+          <div>
+            <label for="donation-method" class="block text-xs font-semibold text-zinc-400 mb-1">Payment Method</label>
+            <select id="donation-method" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-black text-xs font-semibold text-white focus:outline-none">
+              <option value="Mobile Money (MTN / Airtel)">Mobile Money (MTN / Airtel)</option>
+              <option value="Card (Visa / Mastercard)">Card (Visa / Mastercard)</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+          <div>
+            <label for="donor-name-input" class="block text-xs font-semibold text-zinc-400 mb-1">Donor Name</label>
+            <input type="text" id="donor-name-input" placeholder="e.g., Grace Kato" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-800 bg-black text-xs text-white focus:outline-none" />
+          </div>
+          <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+            <input type="checkbox" id="donor-anonymous-check" class="w-4 h-4 accent-emerald-500" />
+            <span>Donate anonymously</span>
+          </label>
+          <button type="submit" class="w-full py-3 rounded-xl bg-white text-black font-extrabold text-sm">
+            Complete Donation &amp; Receipt
+          </button>
+        </form>
+      </div>
+
+      <div id="donation-receipt-view" class="hidden p-5 space-y-4">
+        <div id="donation-receipt-card" class="rounded-2xl bg-zinc-900 border border-zinc-800 p-4 space-y-2 text-xs text-zinc-200"></div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="printDonationReceipt()" class="py-2.5 rounded-xl bg-white text-black font-extrabold text-xs">Print Receipt</button>
+          <button type="button" onclick="closeDonationModal()" class="py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white font-bold text-xs">Done</button>
         </div>
       </div>
-    </section>
-
-    <!-- OWNER / ADMIN TAB -->
-    <section id="panel-admin" class="panel">
-      <div class="card">
-        <h3>Owner &amp; Endpoint Settings</h3>
-        <p class="muted">Owner &amp; Creator: <strong>Michael</strong></p>
-        <label class="muted" for="endpointInput">Cloudflare Worker Endpoint URL</label>
-        <input id="endpointInput" type="url" />
-        <div class="row">
-          <button type="button" class="primary" id="saveEndpointBtn">Save Endpoint</button>
-          <button type="button" id="resetEndpointBtn">Reset Default</button>
-        </div>
-        <label class="muted" for="voiceSelect">Text-to-Speech Voice</label>
-        <select id="voiceSelect"></select>
-        <div id="adminMsg" class="muted"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    ChatMitch Intelligence Workspace &bull; Created &amp; Owned by <strong>Michael</strong>
-  </footer>
-
-  <script>
-    (function () {
-      const OWNER_NAME = "Michael";
-      const DEFAULT_ENDPOINT = "https://chatmitch-api.michaelatwiine647.workers.dev/";
-      const KEYS = {
-        ENDPOINT: "chatmitch_endpoint_v3",
-        THEME: "chatmitch_theme_v3",
-        SESSIONS: "chatmitch_sessions_v3",
-        ACTIVE_ID: "chatmitch_active_session_v3",
-        MEMORY: "chatmitch_memory_v3",
-        AUTO_SPEAK: "chatmitch_autospeak_v3"
-      };
-
-      const SEARCH_ENGINES = {
-        google: (q) => "https://www.google.com/search?q=" + encodeURIComponent(q),
-        duckduckgo: (q) => "https://duckduckgo.com/?q=" + encodeURIComponent(q),
-        bing: (q) => "https://www.bing.com/search?q=" + encodeURIComponent(q),
-        brave: (q) => "https://search.brave.com/search?q=" + encodeURIComponent(q),
-        wikipedia: (q) => "https://en.wikipedia.org/w/index.php?search=" + encodeURIComponent(q),
-        pubmed: (q) => "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(q)
-      };
-
-      function storageGet(key, fallback) {
-        try {
-          const v = localStorage.getItem(key);
-          return v !== null ? v : fallback;
-        } catch (_) {
-          return fallback;
-        }
-      }
-
-      function storageSet(key, val) {
-        try {
-          localStorage.setItem(key, val);
-        } catch (_) {}
-      }
-
-      function storageRemove(key) {
-        try {
-          localStorage.removeItem(key);
-        } catch (_) {}
-      }
-
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      // DOM references
-      const tabs = document.querySelectorAll("nav.tabs button");
-      const panels = document.querySelectorAll("main .panel");
-      const themeSelect = document.getElementById("themeSelect");
-      const autoSpeakBtn = document.getElementById("autoSpeakBtn");
-      const domainSelect = document.getElementById("domainSelect");
-      const newChatBtn = document.getElementById("newChatBtn");
-      const stopAudioBtn = document.getElementById("stopAudioBtn");
-      const chatLog = document.getElementById("chatLog");
-      const chatForm = document.getElementById("chatForm");
-      const chatInput = document.getElementById("chatInput");
-      const micBtn = document.getElementById("micBtn");
-      const sendBtn = document.getElementById("sendBtn");
-      const statusLine = document.getElementById("statusLine");
-
-      const historyList = document.getElementById("historyList");
-      const exportHistoryBtn = document.getElementById("exportHistoryBtn");
-      const clearAllHistoryBtn = document.getElementById("clearAllHistoryBtn");
-
-      const memoryInput = document.getElementById("memoryInput");
-      const addMemoryBtn = document.getElementById("addMemoryBtn");
-      const memoryList = document.getElementById("memoryList");
-
-      const webSearchQuery = document.getElementById("webSearchQuery");
-      const studioPrompt = document.getElementById("studioPrompt");
-      const sendStudioBtn = document.getElementById("sendStudioBtn");
-      const speakStudioBtn = document.getElementById("speakStudioBtn");
-
-      const endpointInput = document.getElementById("endpointInput");
-      const saveEndpointBtn = document.getElementById("saveEndpointBtn");
-      const resetEndpointBtn = document.getElementById("resetEndpointBtn");
-      const voiceSelect = document.getElementById("voiceSelect");
-      const adminMsg = document.getElementById("adminMsg");
-
-      // Persistent state
-      let autoSpeak = storageGet(KEYS.AUTO_SPEAK, "false") === "true";
-      let memories = [];
-      let sessions = [];
-      let activeSessionId = storageGet(KEYS.ACTIVE_ID, "");
-
-      try {
-        memories = JSON.parse(storageGet(KEYS.MEMORY, "[]"));
-      } catch (_) {
-        memories = [];
-      }
-      if (!Array.isArray(memories) || memories.length === 0) {
-        memories = ["ChatMitch is owned and created by Michael."];
-        storageSet(KEYS.MEMORY, JSON.stringify(memories));
-      }
-
-      try {
-        sessions = JSON.parse(storageGet(KEYS.SESSIONS, "[]"));
-      } catch (_) {
-        sessions = [];
-      }
-      if (!Array.isArray(sessions)) sessions = [];
-
-      // Subtle Web Audio feedback
-      function playTone(freq) {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.035, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.14);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.14);
-          setTimeout(() => ctx.close().catch(() => {}), 200);
-        } catch (_) {}
-      }
-
-      // Text-to-Speech
-      function loadVoices() {
-        try {
-          if (!("speechSynthesis" in window)) return;
-          const voices = window.speechSynthesis.getVoices() || [];
-          voiceSelect.innerHTML = "";
-          voices.forEach((v, idx) => {
-            const opt = document.createElement("option");
-            opt.value = String(idx);
-            opt.textContent = v.name + " (" + v.lang + ")";
-            voiceSelect.appendChild(opt);
-          });
-        } catch (_) {}
-      }
-
-      try {
-        if ("speechSynthesis" in window) {
-          loadVoices();
-          window.speechSynthesis.onvoiceschanged = loadVoices;
-        }
-      } catch (_) {}
-
-      function speakText(text) {
-        try {
-          if (!("speechSynthesis" in window) || !text) return;
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(String(text).slice(0, 1500));
-          const voices = window.speechSynthesis.getVoices() || [];
-          const chosenIdx = parseInt(voiceSelect.value, 10);
-          if (!isNaN(chosenIdx) && voices[chosenIdx]) {
-            utter.voice = voices[chosenIdx];
-          }
-          window.speechSynthesis.speak(utter);
-        } catch (_) {}
-      }
-
-      function updateAutoSpeakUI() {
-        autoSpeakBtn.textContent = autoSpeak ? "Voice: On" : "Voice: Off";
-        autoSpeakBtn.classList.toggle("primary", autoSpeak);
-      }
-      updateAutoSpeakUI();
-
-      autoSpeakBtn.addEventListener("click", () => {
-        autoSpeak = !autoSpeak;
-        storageSet(KEYS.AUTO_SPEAK, String(autoSpeak));
-        updateAutoSpeakUI();
-        try {
-          if (!autoSpeak && "speechSynthesis" in window) window.speechSynthesis.cancel();
-        } catch (_) {}
-        playTone(autoSpeak ? 620 : 420);
-      });
-
-      stopAudioBtn.addEventListener("click", () => {
-        try {
-          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-        } catch (_) {}
-      });
-
-      // Speech-to-Text (Microphone)
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      let recognition = null;
-      let isListening = false;
-
-      if (SpeechRec) {
-        try {
-          recognition = new SpeechRec();
-          recognition.lang = "en-US";
-          recognition.interimResults = false;
-          recognition.continuous = false;
-
-          recognition.onstart = () => {
-            isListening = true;
-            micBtn.textContent = "Listening...";
-            micBtn.classList.add("recording");
-            setStatus("Listening via microphone...");
-          };
-
-          recognition.onresult = (event) => {
-            const transcript = event?.results?.[0]?.[0]?.transcript || "";
-            if (transcript) {
-              chatInput.value = (chatInput.value ? chatInput.value + " " : "") + transcript;
-            }
-          };
-
-          recognition.onerror = (event) => {
-            setStatus("Mic notice: " + (event?.error || "unavailable"));
-          };
-
-          recognition.onend = () => {
-            isListening = false;
-            micBtn.textContent = "Mic";
-            micBtn.classList.remove("recording");
-          };
-        } catch (_) {
-          recognition = null;
-        }
-      }
-
-      micBtn.addEventListener("click", () => {
-        if (!recognition) {
-          setStatus("Voice input not supported on this browser; type your message instead.");
-          return;
-        }
-        try {
-          if (isListening) recognition.stop();
-          else recognition.start();
-        } catch (_) {}
-      });
-
-      // Themes
-      const savedTheme = storageGet(KEYS.THEME, "midnight-neon");
-      document.body.setAttribute("data-theme", savedTheme);
-      themeSelect.value = savedTheme;
-
-      themeSelect.addEventListener("change", () => {
-        const chosen = themeSelect.value;
-        document.body.setAttribute("data-theme", chosen);
-        storageSet(KEYS.THEME, chosen);
-        playTone(520);
-      });
-
-      // Tabs
-      function switchTab(name) {
-        tabs.forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
-        panels.forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
-        if (name === "history") renderHistory();
-        if (name === "memory") renderMemory();
-      }
-      tabs.forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-
-      function setStatus(text) {
-        statusLine.innerHTML = '<span class="status-dot"></span>' + escapeHtml(text);
-      }
-
-      function getEndpoint() {
-        return (storageGet(KEYS.ENDPOINT, DEFAULT_ENDPOINT) || DEFAULT_ENDPOINT).trim();
-      }
-
-      // Chat Sessions & History
-      function saveSessions() {
-        storageSet(KEYS.SESSIONS, JSON.stringify(sessions.slice(0, 40)));
-        storageSet(KEYS.ACTIVE_ID, activeSessionId);
-      }
-
-      function createNewSession() {
-        const id = "chat_" + Date.now();
-        const session = {
-          id,
-          title: "Chat (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")",
-          updatedAt: new Date().toISOString(),
-          messages: [
-            {
-              role: "bot",
-              text: "Welcome back, Michael. I am ChatMitch—created and owned by you. How can I help?"
-            }
-          ]
-        };
-        sessions.unshift(session);
-        activeSessionId = id;
-        saveSessions();
-        renderCurrentChat();
-      }
-
-      function getActiveSession() {
-        let found = sessions.find((s) => s.id === activeSessionId);
-        if (!found) {
-          if (sessions.length === 0) {
-            createNewSession();
-            found = sessions[0];
-          } else {
-            activeSessionId = sessions[0].id;
-            found = sessions[0];
-          }
-        }
-        return found;
-      }
-
-      function openSearch(engine, query) {
-        const clean = (query || "").trim();
-        if (!clean) return;
-        const builder = SEARCH_ENGINES[engine] || SEARCH_ENGINES.google;
-        window.open(builder(clean), "_blank", "noopener,noreferrer");
-      }
-
-      function renderMessageBubble(msg) {
-        const wrap = document.createElement("div");
-        wrap.className = "msg-wrap " + (msg.role === "user" ? "user" : "bot");
-
-        const bubble = document.createElement("div");
-        bubble.className = "msg " + (msg.role === "user" ? "user" : "bot");
-        bubble.textContent = msg.text;
-        wrap.appendChild(bubble);
-
-        const tools = document.createElement("div");
-        tools.className = "msg-tools";
-
-        const listenBtn = document.createElement("button");
-        listenBtn.type = "button";
-        listenBtn.textContent = "Listen";
-        listenBtn.addEventListener("click", () => speakText(msg.text));
-        tools.appendChild(listenBtn);
-
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.textContent = "Copy";
-        copyBtn.addEventListener("click", () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(msg.text).catch(() => {});
-          }
-          copyBtn.textContent = "Copied";
-          setTimeout(() => { copyBtn.textContent = "Copy"; }, 1200);
-        });
-        tools.appendChild(copyBtn);
-
-        const searchSnippet = String(msg.text || "").slice(0, 120);
-        ["google", "duckduckgo", "bing"].forEach((eng) => {
-          const sBtn = document.createElement("button");
-          sBtn.type = "button";
-          sBtn.textContent = eng.charAt(0).toUpperCase() + eng.slice(1);
-          sBtn.addEventListener("click", () => openSearch(eng, searchSnippet));
-          tools.appendChild(sBtn);
-        });
-
-        wrap.appendChild(tools);
-        chatLog.appendChild(wrap);
-      }
-
-      function renderCurrentChat() {
-        const session = getActiveSession();
-        chatLog.innerHTML = "";
-        session.messages.forEach(renderMessageBubble);
-        chatLog.scrollTop = chatLog.scrollHeight;
-      }
-
-      function renderHistory() {
-        historyList.innerHTML = "";
-        if (sessions.length === 0) {
-          historyList.innerHTML = '<p class="muted">No saved chats yet.</p>';
-          return;
-        }
-        sessions.forEach((s) => {
-          const item = document.createElement("div");
-          item.className = "list-item";
-
-          const info = document.createElement("div");
-          info.innerHTML =
-            "<strong>" +
-            escapeHtml(s.title) +
-            '</strong><div class="muted">' +
-            s.messages.length +
-            " messages &bull; " +
-            escapeHtml(new Date(s.updatedAt).toLocaleString()) +
-            "</div>";
-
-          const actions = document.createElement("div");
-          actions.className = "row";
-
-          const openBtn = document.createElement("button");
-          openBtn.type = "button";
-          openBtn.className = "primary";
-          openBtn.textContent = "Open";
-          openBtn.addEventListener("click", () => {
-            activeSessionId = s.id;
-            saveSessions();
-            renderCurrentChat();
-            switchTab("chat");
-          });
-
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.textContent = "Delete";
-          delBtn.addEventListener("click", () => {
-            sessions = sessions.filter((x) => x.id !== s.id);
-            if (activeSessionId === s.id) activeSessionId = "";
-            saveSessions();
-            renderHistory();
-            renderCurrentChat();
-          });
-
-          actions.appendChild(openBtn);
-          actions.appendChild(delBtn);
-          item.appendChild(info);
-          item.appendChild(actions);
-          historyList.appendChild(item);
-        });
-      }
-
-      newChatBtn.addEventListener("click", () => {
-        createNewSession();
-        playTone(600);
-      });
-
-      exportHistoryBtn.addEventListener("click", () => {
-        try {
-          const blob = new Blob(
-            [JSON.stringify({ owner: OWNER_NAME, creator: OWNER_NAME, sessions, memories }, null, 2)],
-            { type: "application/json" }
-          );
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement("a");
-          a.href = url;
-          a.download = "chatmitch-owner-michael.json";
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        } catch (_) {}
-      });
-
-      clearAllHistoryBtn.addEventListener("click", () => {
-        sessions = [];
-        activeSessionId = "";
-        createNewSession();
-        renderHistory();
-      });
-
-      // Memory
-      function renderMemory() {
-        memoryList.innerHTML = "";
-        memories.forEach((mem, idx) => {
-          const item = document.createElement("div");
-          item.className = "list-item";
-          const span = document.createElement("span");
-          span.textContent = mem;
-          const del = document.createElement("button");
-          del.type = "button";
-          del.textContent = "Remove";
-          del.addEventListener("click", () => {
-            memories.splice(idx, 1);
-            storageSet(KEYS.MEMORY, JSON.stringify(memories));
-            renderMemory();
-          });
-          item.appendChild(span);
-          item.appendChild(del);
-          memoryList.appendChild(item);
-        });
-      }
-
-      addMemoryBtn.addEventListener("click", () => {
-        const val = memoryInput.value.trim();
-        if (!val) return;
-        memories.push(val);
-        storageSet(KEYS.MEMORY, JSON.stringify(memories));
-        memoryInput.value = "";
-        renderMemory();
-        playTone(640);
-      });
-
-      // Quick prompt chips
-      document.querySelectorAll("button.chip[data-quick]").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          sendPrompt(chip.dataset.quick);
-        });
-      });
-
-      // Multi-Search Engine buttons
-      document.querySelectorAll("#panel-search button[data-engine]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const q = webSearchQuery.value.trim();
-          if (!q) {
-            webSearchQuery.focus();
-            return;
-          }
-          openSearch(btn.dataset.engine, q);
-        });
-      });
-
-      // Studio
-      sendStudioBtn.addEventListener("click", () => {
-        if (!studioPrompt.value.trim()) return;
-        sendPrompt(studioPrompt.value.trim());
-      });
-
-      speakStudioBtn.addEventListener("click", () => {
-        if (studioPrompt.value.trim()) speakText(studioPrompt.value.trim());
-      });
-
-      // Send prompt
-      function extractReply(data, rawText) {
-        if (data && typeof data === "object") {
-          if (typeof data.reply === "string") return data.reply;
-          if (typeof data.response === "string") return data.response;
-          if (typeof data.text === "string") return data.text;
-          if (data.error && data.error.message) return "Error: " + data.error.message;
-        }
-        return rawText;
-      }
-
-      async function sendPrompt(promptText) {
-        const clean = String(promptText || "").trim();
-        if (!clean) return;
-
-        switchTab("chat");
-        const session = getActiveSession();
-        if (session.messages.length <= 1) {
-          session.title = clean.slice(0, 42);
-        }
-
-        session.messages.push({ role: "user", text: clean });
-        session.updatedAt = new Date().toISOString();
-        saveSessions();
-        renderCurrentChat();
-
-        chatInput.value = "";
-        sendBtn.disabled = true;
-        playTone(480);
-        setStatus("ChatMitch (Owner: Michael) is responding...");
-
-        const recentTurns = session.messages
-          .slice(-6, -1)
-          .map((m) => (m.role === "user" ? "User: " : "ChatMitch: ") + m.text)
-          .join("\n");
-
-        const contextualMessage =
-          "[Owner & Creator: Michael | Saved Memory: " +
-          memories.join(" ; ") +
-          "]\n" +
-          (recentTurns ? "Recent Conversation:\n" + recentTurns + "\n" : "") +
-          "Current Message: " +
-          clean;
-
-        try {
-          const endpoint = getEndpoint();
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              message: contextualMessage,
-              domain: domainSelect.value,
-              owner: OWNER_NAME
-            })
-          });
-
-          const rawText = await res.text();
-          let parsed = null;
-          try {
-            parsed = JSON.parse(rawText);
-          } catch (_) {
-            parsed = null;
-          }
-
-          let botReply = "";
-          if (!res.ok) {
-            botReply =
-              "Request failed (" +
-              res.status +
-              "): " +
-              (parsed?.error?.message || rawText || "No response body");
-            setStatus("HTTP " + res.status + " — Owner: Michael");
-          } else {
-            botReply = extractReply(parsed, rawText) || "(Empty response from Worker)";
-            setStatus("Ready — ChatMitch (Owner: Michael)");
-          }
-
-          session.messages.push({ role: "bot", text: botReply });
-          session.updatedAt = new Date().toISOString();
-          saveSessions();
-          renderCurrentChat();
-          playTone(680);
-
-          if (autoSpeak) {
-            speakText(botReply);
-          }
-        } catch (err) {
-          const errText = "Network error: " + (err && err.message ? err.message : String(err));
-          session.messages.push({ role: "bot", text: errText });
-          saveSessions();
-          renderCurrentChat();
-          setStatus("Connection error — Owner: Michael");
-        } finally {
-          sendBtn.disabled = false;
-          chatInput.focus();
-        }
-      }
-
-      chatForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        sendPrompt(chatInput.value);
-      });
-
-      // Owner endpoint settings
-      endpointInput.value = getEndpoint();
-      saveEndpointBtn.addEventListener("click", () => {
-        const val = endpointInput.value.trim();
-        if (!val) return;
-        storageSet(KEYS.ENDPOINT, val);
-        adminMsg.textContent = "Saved endpoint for Owner Michael: " + val;
-        setStatus("Endpoint updated — Owner: Michael");
-      });
-
-      resetEndpointBtn.addEventListener("click", () => {
-        storageRemove(KEYS.ENDPOINT);
-        endpointInput.value = DEFAULT_ENDPOINT;
-        adminMsg.textContent = "Reset to Michael's default Worker URL.";
-        setStatus("Endpoint reset — Owner: Michael");
-      });
-
-      // Boot
-      renderCurrentChat();
-      renderMemory();
-    })();
-  </script>
-</body>
-</html>
+    </div>
+  </div>
   <script>
     const DEFAULT_WORKER_URL = "https://chatmitch-api.michaelatwiine647.workers.dev/";
-    const STORAGE_KEY = "chatmitch_pwa_workspace_v5";
+    const STORAGE_KEY = "chatmitch_obsidian_gpt_v6";
     const UGX_PER_USD = 3700;
 
     const SEARCH_URLS = {
@@ -1224,198 +725,86 @@
         title: "Anime Sunset Horizon",
         kind: "Anime",
         subtitle: "Cel-shaded twilight sky, drifting clouds & skyline",
-        src: svgToDataUrl(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-            <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1e1b4b"/>
-                <stop offset="45%" stop-color="#db2777"/>
-                <stop offset="82%" stop-color="#f97316"/>
-                <stop offset="100%" stop-color="#fde047"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="500" fill="url(#g1)"/>
-            <circle cx="580" cy="240" r="95" fill="#fef08a" opacity="0.9"/>
-            <path d="M0 320 Q200 260 400 315 T800 300 L800 500 L0 500 Z" fill="#311042"/>
-            <path d="M0 370 Q260 330 520 375 T800 360 L800 500 L0 500 Z" fill="#170a26"/>
-            <ellipse cx="220" cy="140" rx="110" ry="22" fill="#fbcfe8" opacity="0.45"/>
-            <ellipse cx="470" cy="110" rx="85" ry="16" fill="#fed7aa" opacity="0.4"/>
-          </svg>
-        `)
+        src: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#09090b"/><stop offset="48%" stop-color="#be185d"/><stop offset="85%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs><rect width="800" height="500" fill="url(#g1)"/><circle cx="580" cy="240" r="95" fill="#fef08a" opacity="0.9"/><path d="M0 320 Q200 260 400 315 T800 300 L800 500 L0 500 Z" fill="#18181b"/><path d="M0 370 Q260 330 520 375 T800 360 L800 500 L0 500 Z" fill="#09090b"/></svg>`)
       },
       {
         id: "anime-cyber",
-        title: "Neo Tokyo Night",
+        title: "Neo Tokyo Monochrome",
         kind: "Anime",
-        subtitle: "Neon towers, glowing windows & night rain glow",
-        src: svgToDataUrl(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-            <defs>
-              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#090d16"/>
-                <stop offset="55%" stop-color="#3b0764"/>
-                <stop offset="100%" stop-color="#0e7490"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="500" fill="url(#g2)"/>
-            <circle cx="170" cy="120" r="55" fill="#22d3ee" opacity="0.25"/>
-            <rect x="70" y="190" width="90" height="310" rx="6" fill="#111827"/>
-            <rect x="190" y="140" width="110" height="360" rx="6" fill="#0f172a"/>
-            <rect x="330" y="220" width="85" height="280" rx="6" fill="#1e1b4b"/>
-            <rect x="460" y="160" width="120" height="340" rx="6" fill="#0f172a"/>
-            <rect x="610" y="210" width="110" height="290" rx="6" fill="#111827"/>
-            <rect x="210" y="175" width="12" height="12" fill="#f472b6"/>
-            <rect x="235" y="175" width="12" height="12" fill="#22d3ee"/>
-            <rect x="210" y="205" width="12" height="12" fill="#22d3ee"/>
-            <rect x="485" y="195" width="14" height="10" fill="#fde047"/>
-            <rect x="515" y="225" width="14" height="10" fill="#f472b6"/>
-          </svg>
-        `)
+        subtitle: "Dark anime city towers & neon reflections",
+        src: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#000000"/><stop offset="60%" stop-color="#18181b"/><stop offset="100%" stop-color="#064e3b"/></linearGradient></defs><rect width="800" height="500" fill="url(#g2)"/><rect x="80" y="180" width="90" height="320" fill="#09090b"/><rect x="200" y="130" width="115" height="370" fill="#111113"/><rect x="350" y="210" width="90" height="290" fill="#09090b"/><rect x="480" y="155" width="120" height="345" fill="#111113"/><rect x="220" y="170" width="12" height="12" fill="#34d399"/><rect x="245" y="200" width="12" height="12" fill="#ffffff"/><rect x="510" y="195" width="14" height="10" fill="#34d399"/></svg>`)
       },
       {
         id: "anime-sakura",
-        title: "Sakura Breeze & Peaks",
+        title: "Sakura Moonlit Peaks",
         kind: "Anime",
-        subtitle: "Soft blossom petals, distant mountain & pastel sky",
-        src: svgToDataUrl(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-            <defs>
-              <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#fbcfe8"/>
-                <stop offset="55%" stop-color="#f9a8d4"/>
-                <stop offset="100%" stop-color="#e0e7ff"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="500" fill="url(#g3)"/>
-            <polygon points="120,420 360,180 600,420" fill="#9d174d" opacity="0.35"/>
-            <polygon points="340,440 580,210 820,440" fill="#831843" opacity="0.45"/>
-            <rect y="390" width="800" height="110" fill="#881337" opacity="0.65"/>
-            <circle cx="150" cy="95" r="9" fill="#ffffff" opacity="0.8"/>
-            <circle cx="290" cy="145" r="7" fill="#ffffff" opacity="0.7"/>
-            <circle cx="510" cy="115" r="8" fill="#ffffff" opacity="0.75"/>
-            <circle cx="660" cy="160" r="6" fill="#ffffff" opacity="0.7"/>
-          </svg>
-        `)
+        subtitle: "Midnight anime peaks & floating cherry blossoms",
+        src: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><rect width="800" height="500" fill="#09090b"/><circle cx="610" cy="120" r="46" fill="#f4f4f5" opacity="0.9"/><polygon points="100,450 350,180 600,450" fill="#27272a"/><polygon points="340,470 590,200 840,470" fill="#18181b"/><circle cx="180" cy="120" r="6" fill="#f472b6"/><circle cx="310" cy="170" r="5" fill="#f472b6"/><circle cx="490" cy="140" r="6" fill="#fbcfe8"/></svg>`)
       },
       {
         id: "real-highlands",
         title: "Highland Ridge & Mist",
         kind: "Non-Anime",
-        subtitle: "Layered natural mountain valleys & morning mist",
-        src: svgToDataUrl(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-            <defs>
-              <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0f766e"/>
-                <stop offset="60%" stop-color="#5eead4"/>
-                <stop offset="100%" stop-color="#f0fdfa"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="500" fill="url(#g4)"/>
-            <path d="M0 290 L190 190 L380 280 L590 175 L800 275 L800 500 L0 500 Z" fill="#115e59" opacity="0.55"/>
-            <path d="M0 350 L240 265 L470 345 L690 250 L800 320 L800 500 L0 500 Z" fill="#064e3b" opacity="0.8"/>
-            <rect y="330" width="800" height="28" fill="#ecfdf5" opacity="0.35"/>
-          </svg>
-        `)
+        subtitle: "Layered natural mountain valleys & mist",
+        src: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="65%" stop-color="#0f766e"/><stop offset="100%" stop-color="#09090b"/></linearGradient></defs><rect width="800" height="500" fill="url(#g4)"/><path d="M0 290 L190 190 L380 280 L590 175 L800 275 L800 500 L0 500 Z" fill="#115e59" opacity="0.65"/><path d="M0 350 L240 265 L470 345 L690 250 L800 320 L800 500 L0 500 Z" fill="#042f2e"/></svg>`)
       },
       {
         id: "real-ocean",
-        title: "Coastal Horizon & Waves",
+        title: "Deep Midnight Ocean",
         kind: "Non-Anime",
-        subtitle: "Clean ocean horizon, turquoise water & sky",
-        src: svgToDataUrl(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-            <defs>
-              <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0369a1"/>
-                <stop offset="50%" stop-color="#38bdf8"/>
-                <stop offset="51%" stop-color="#0284c7"/>
-                <stop offset="100%" stop-color="#0c4a6e"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="500" fill="url(#g5)"/>
-            <path d="M0 310 Q200 295 400 315 T800 305" stroke="#e0f2fe" stroke-width="4" fill="none" opacity="0.65"/>
-            <path d="M0 375 Q240 355 480 380 T800 365" stroke="#bae6fd" stroke-width="5" fill="none" opacity="0.5"/>
-          </svg>
-        `)
-      },
-      {
-        id: "real-savanna",
-        title: "Golden Savanna & Dusk",
-        kind: "Non-Anime",
-        subtitle: "Warm golden horizon, acacia silhouette & open sky",
-        src: svgToDataUrl(`
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
-            <defs>
-              <linearGradient id="g6" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7c2d12"/>
-                <stop offset="55%" stop-color="#ea580c"/>
-                <stop offset="100%" stop-color="#facc15"/>
-              </linearGradient>
-            </defs>
-            <rect width="800" height="500" fill="url(#g6)"/>
-            <circle cx="400" cy="275" r="72" fill="#fef08a" opacity="0.85"/>
-            <rect y="340" width="800" height="160" fill="#451a03"/>
-            <path d="M180 340 L180 250 M130 250 Q180 220 230 250 Z" fill="#290f02"/>
-          </svg>
-        `)
+        subtitle: "Dark coastal horizon & silver moonlight waves",
+        src: svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#020617"/><stop offset="50%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#000000"/></linearGradient></defs><rect width="800" height="500" fill="url(#g5)"/><path d="M0 310 Q200 295 400 315 T800 305" stroke="#38bdf8" stroke-width="3" fill="none" opacity="0.5"/><path d="M0 375 Q240 355 480 380 T800 365" stroke="#bae6fd" stroke-width="4" fill="none" opacity="0.35"/></svg>`)
       }
     ];
 
-    const QUICK_PROMPTS = [
-      "Who created and owns ChatMitch?",
-      "Create a 5-point active recall quiz for clinical pharmacology.",
-      "Debate: Should community health clinics prioritize mobile outreach or fixed hubs?",
-      "Summarize what tools are inside ChatMitch PWA Workspace."
+    const STARTER_CARDS = [
+      { title: "Creator & Ownership", desc: "Verify Michael as owner", prompt: "Who created and owns ChatMitch?" },
+      { title: "Study & Active Recall", desc: "5 clinical quiz questions", prompt: "Generate 5 active recall questions on clinical pharmacology with short marking points." },
+      { title: "Deep Reasoning", desc: "Step-by-step problem breakdown", prompt: "Explain how beta-blockers work step by step with clinical examples." },
+      { title: "Debate Arena", desc: "Pros, cons & verdict", prompt: "Debate: Should community health clinics prioritize mobile outreach over fixed clinics?" }
     ];
 
     function createDefaultState() {
       const firstId = "thread_" + Date.now();
       return {
-        theme: "midnight-neon",
+        theme: "obsidian-black",
         activeTab: "chat",
+        aiMode: "standard",
         ownerUnlocked: false,
-        arenaMode: false,
         autoSpeak: false,
         currency: "UGX",
-        activeWallpaper: "anime-sunset",
+        activeWallpaper: "none",
         customWallpaperDataUrl: "",
         activeThreadId: firstId,
         config: {
           ownerName: "Michael",
-          personaName: "Nova",
-          modelLabel: "ChatMitch Worker",
+          personaName: "ChatMitch",
+          modelLabel: "ChatMitch v3",
           ownerPin: "1234",
           apiEndpoint: DEFAULT_WORKER_URL,
           apiKey: ""
         },
         memories: [
           "ChatMitch is created and owned by Michael.",
-          "Integrated modules: AI Chat & Debate Arena, Study & Notes Hub, Charity & Donations Hub, Anime + Non-Anime Visual Gallery, Saved Chats, Notes Library, Voice Audio & Multi-Search."
+          "Workspace includes AI Chat, Deep Reasoning, Debate Arena, Study Rotations, Active Recall, Charity Hub, Anime & Non-Anime Gallery, Audio, and Multi-Search."
         ],
         threads: [
           {
             id: firstId,
-            title: "ChatMitch Studio Session",
+            title: "New Chat",
             updatedAt: new Date().toISOString(),
-            messages: [
-              {
-                role: "ai",
-                text: "Hello Michael! I am ChatMitch, created and owned by you. Everything in ChatMitch PWA Workspace—AI Chat, Debate Arena, Study Hub, Charity Hub, Anime & Non-Anime Gallery, Audio, Memory, History, and Multi-Search—is connected."
-              }
-            ]
+            messages: []
           }
         ],
         rotations: [
           { id: "rot_1", dayTopic: "Mon • Pharmacology", lead: "Michael • 5:00 PM" },
-          { id: "rot_2", dayTopic: "Wed • Anatomy & Physiology", lead: "Peer Group • 5:00 PM" },
-          { id: "rot_3", dayTopic: "Fri • Case & Debate Review", lead: "Michael • 4:30 PM" }
+          { id: "rot_2", dayTopic: "Wed • Anatomy & Physiology", lead: "Peer Group • 5:00 PM" }
         ],
         recallCards: [
           {
             id: "rec_1",
-            question: "What are the core elements of structured active recall?",
-            markingGuide: "1) Retrieve without notes first; 2) Check rubric points; 3) Review missed concepts at spaced intervals."
+            question: "What are the core steps of active recall?",
+            markingGuide: "1) Retrieve without notes; 2) Check marking rubric; 3) Space out review intervals."
           }
         ],
         campaigns: [
@@ -1429,34 +818,20 @@
           },
           {
             id: "camp_2",
-            title: "Student Clinician Study & Revision Materials Fund",
+            title: "Student Clinician Revision & Study Fund",
             category: "Education",
             goalUgx: 1500000,
             raisedUgx: 620000,
-            summary: "Providing printed revision guides, anatomy charts, and exam prep resources."
-          },
-          {
-            id: "camp_3",
-            title: "Community Health Outreach & First-Aid Kit Drive",
-            category: "Health",
-            goalUgx: 2000000,
-            raisedUgx: 940000,
-            summary: "Equipping local outreach volunteers with essential health screening and relief supplies."
+            summary: "Providing revision guides and exam prep materials."
           }
         ],
         donations: [],
         library: [
           {
             id: "lib_1",
-            title: "Creator & Ownership Prompt",
+            title: "Owner Identity Prompt",
             category: "Prompt",
-            body: "Introduce ChatMitch clearly and state that Michael created and owns it."
-          },
-          {
-            id: "lib_2",
-            title: "Active Recall Study Note",
-            category: "Note",
-            body: "Test yourself with timed questions first, then score against the marking rubric before re-reading notes."
+            body: "State clearly that Michael created and owns ChatMitch."
           }
         ]
       };
@@ -1506,6 +881,25 @@
         .replace(/"/g, "&quot;");
     }
 
+    // ChatGPT-style Markdown & Code Block Renderer
+    function renderFormattedMessage(text) {
+      const raw = String(text || "");
+      const parts = raw.split(/```/);
+      return parts
+        .map((chunk, idx) => {
+          if (idx % 2 === 1) {
+            const firstNewline = chunk.indexOf("\n");
+            const codeBody = firstNewline !== -1 ? chunk.slice(firstNewline + 1) : chunk;
+            return `<pre class="cm-code"><code>${escapeHtml(codeBody)}</code></pre>`;
+          }
+          let html = escapeHtml(chunk);
+          html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+          html = html.replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-black/50 font-mono text-[11px]">$1</code>');
+          return html;
+        })
+        .join("");
+    }
+
     function showStatusBanner(msg) {
       const banner = document.getElementById("status-banner");
       const text = document.getElementById("status-banner-text");
@@ -1521,19 +915,25 @@
 
     function formatMoney(ugxAmount) {
       const num = Number(ugxAmount || 0);
-      if (state.currency === "USD") {
-        return "$" + (num / UGX_PER_USD).toFixed(2);
-      }
+      if (state.currency === "USD") return "$" + (num / UGX_PER_USD).toFixed(2);
       return "UGX " + Math.round(num).toLocaleString();
     }
 
-    // Themes & Anime + Non-Anime Graphics
+    // Theme & Wallpapers
     function applyTheme(themeName) {
-      state.theme = themeName || "midnight-neon";
+      state.theme = themeName || "obsidian-black";
       document.body.setAttribute("data-theme", state.theme);
       const sel = document.getElementById("theme-selector");
       if (sel) sel.value = state.theme;
       saveState();
+    }
+
+    function setAiMode(mode) {
+      state.aiMode = mode || "standard";
+      const sel = document.getElementById("model-mode-selector");
+      if (sel) sel.value = state.aiMode;
+      saveState();
+      renderChatView();
     }
 
     function applyWallpaperPreset(id) {
@@ -1544,7 +944,7 @@
       if (id === "none" || !id) {
         state.customWallpaperDataUrl = "";
         if (layer) layer.style.backgroundImage = "none";
-        if (cap) cap.textContent = "Current: Clean Default Background";
+        if (cap) cap.textContent = "Current: Obsidian Black Minimal";
         saveState();
         renderWallpapers();
         return;
@@ -1552,7 +952,7 @@
 
       if (id === "custom-upload" && state.customWallpaperDataUrl) {
         if (layer) layer.style.backgroundImage = `url("${state.customWallpaperDataUrl}")`;
-        if (cap) cap.textContent = "Current: Custom Uploaded Graphic";
+        if (cap) cap.textContent = "Current: Custom Uploaded Image";
         saveState();
         renderWallpapers();
         return;
@@ -1585,8 +985,8 @@
         if (!btn) return;
         const active = k === filterName;
         btn.className = active
-          ? "px-3 py-1.5 rounded-full text-xs font-bold bg-mitch-700 text-white shrink-0"
-          : "px-3 py-1.5 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700 shrink-0";
+          ? "px-3 py-1.5 rounded-full text-xs font-bold themed-primary-btn shrink-0"
+          : "px-3 py-1.5 rounded-full text-xs font-bold themed-card shrink-0";
       });
       renderWallpapers();
     }
@@ -1601,16 +1001,11 @@
 
       const customCard = state.customWallpaperDataUrl
         ? `
-          <div class="bg-white/95 rounded-3xl p-3.5 border ${state.activeWallpaper === "custom-upload" ? "border-mitch-600 ring-2 ring-mitch-200" : "border-slate-200"} shadow-xs space-y-2.5">
-            <img src="${state.customWallpaperDataUrl}" alt="Custom Wallpaper" class="h-32 w-full object-cover rounded-2xl border border-slate-200" />
+          <div class="themed-card rounded-3xl p-3.5 space-y-2.5">
+            <img src="${state.customWallpaperDataUrl}" alt="Custom Wallpaper" class="h-32 w-full object-cover rounded-2xl border border-zinc-800" />
             <div class="flex items-center justify-between">
-              <div>
-                <p class="text-xs font-extrabold text-slate-900">Custom Uploaded Graphic</p>
-                <p class="text-[10px] text-slate-500">Saved on device</p>
-              </div>
-              <button type="button" onclick="applyWallpaperPreset('custom-upload')" class="px-3 py-1.5 rounded-xl bg-mitch-700 text-white text-xs font-extrabold">
-                Use
-              </button>
+              <p class="text-xs font-extrabold">Custom Uploaded Image</p>
+              <button type="button" onclick="applyWallpaperPreset('custom-upload')" class="px-3 py-1.5 rounded-xl themed-primary-btn text-xs font-extrabold">Apply</button>
             </div>
           </div>
         `
@@ -1619,20 +1014,20 @@
       grid.innerHTML = customCard + items.map((w) => {
         const active = state.activeWallpaper === w.id;
         return `
-          <div class="bg-white/95 rounded-3xl p-3.5 border ${active ? "border-mitch-600 ring-2 ring-mitch-200" : "border-slate-200"} shadow-xs space-y-2.5">
-            <div class="relative h-32 rounded-2xl w-full overflow-hidden border border-slate-200">
+          <div class="themed-card rounded-3xl p-3.5 space-y-2.5">
+            <div class="relative h-32 rounded-2xl w-full overflow-hidden border border-zinc-800">
               <img src="${w.src}" alt="${escapeHtml(w.title)}" class="w-full h-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-3 text-white">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-3 text-white">
                 <div>
-                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-black/50">${escapeHtml(w.kind)}</span>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-black/70 border border-zinc-700">${escapeHtml(w.kind)}</span>
                   <p class="text-sm font-extrabold mt-1">${escapeHtml(w.title)}</p>
                 </div>
               </div>
             </div>
             <div class="flex items-center justify-between gap-2">
-              <p class="text-[11px] text-slate-600 truncate">${escapeHtml(w.subtitle)}</p>
-              <button type="button" onclick="applyWallpaperPreset('${w.id}')" class="px-3 py-1.5 rounded-xl shrink-0 ${active ? "bg-mint-500 text-slate-950" : "bg-mitch-700 text-white"} text-xs font-extrabold">
-                ${active ? "Applied" : "Apply BG"}
+              <p class="text-[11px] themed-muted truncate">${escapeHtml(w.subtitle)}</p>
+              <button type="button" onclick="applyWallpaperPreset('${w.id}')" class="px-3 py-1.5 rounded-xl shrink-0 ${active ? "bg-emerald-500 text-black" : "themed-primary-btn"} text-xs font-extrabold">
+                ${active ? "Active" : "Set BG"}
               </button>
             </div>
           </div>
@@ -1645,7 +1040,7 @@
       try {
         if (!("speechSynthesis" in window) || !text) return;
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(String(text).slice(0, 1500));
+        const utter = new SpeechSynthesisUtterance(String(text).replace(/```[\s\S]*?```/g, "code block").slice(0, 1500));
         window.speechSynthesis.speak(utter);
       } catch (_) {}
     }
@@ -1676,9 +1071,7 @@
         recognition.onresult = (e) => {
           const spoken = e?.results?.[0]?.[0]?.transcript || "";
           const input = document.getElementById("chat-prompt-input");
-          if (input && spoken) {
-            input.value = (input.value ? input.value + " " : "") + spoken;
-          }
+          if (input && spoken) input.value = (input.value ? input.value + " " : "") + spoken;
         };
         recognition.onend = () => {
           isListening = false;
@@ -1711,9 +1104,9 @@
         const nav = document.getElementById("bottom-nav-" + name);
         if (el) el.classList.toggle("hidden", name !== tab);
         if (nav) {
-          nav.classList.toggle("text-mitch-700", name === tab);
-          nav.classList.toggle("font-bold", name === tab);
-          nav.classList.toggle("text-slate-500", name !== tab);
+          nav.classList.toggle("text-white", name === tab);
+          nav.classList.toggle("font-extrabold", name === tab);
+          nav.classList.toggle("text-zinc-400", name !== tab);
         }
       });
       if (tab === "study") renderStudyHub();
@@ -1724,27 +1117,24 @@
 
     function updateHeaderAndBrand() {
       const owner = state.config.ownerName || "Michael";
-      const persona = state.config.personaName || "Nova";
       const sub = document.getElementById("chatmitch-persona-sub");
-      const badge = document.getElementById("chatmitch-mode-badge");
-      const count = document.getElementById("header-chat-count");
       const voiceBtn = document.getElementById("auto-speak-toggle-btn");
+      const memBadge = document.getElementById("memory-count-badge");
       const ownerHeading = document.getElementById("owner-display-heading");
       const ownerCredit = document.getElementById("owner-credit-line");
 
-      if (sub) sub.textContent = `Created & Owned by ${owner} • ${persona}`;
-      if (badge) badge.textContent = state.config.apiEndpoint ? "Worker Ready" : "Local Ready";
-      if (count) count.textContent = String(state.threads.length);
+      if (sub) sub.textContent = `Owner & Creator: ${owner}`;
+      if (memBadge) memBadge.textContent = String(state.memories.length);
       if (voiceBtn) {
         voiceBtn.textContent = state.autoSpeak ? "Voice: ON" : "Voice: OFF";
-        voiceBtn.classList.toggle("bg-mint-400", state.autoSpeak);
-        voiceBtn.classList.toggle("text-mitch-900", state.autoSpeak);
+        voiceBtn.classList.toggle("bg-white", state.autoSpeak);
+        voiceBtn.classList.toggle("text-black", state.autoSpeak);
       }
       if (ownerHeading) ownerHeading.textContent = owner;
-      if (ownerCredit) ownerCredit.textContent = `ChatMitch PWA Workspace • Created & Owned by ${owner}`;
+      if (ownerCredit) ownerCredit.textContent = `ChatMitch PWA • Created & Owned by ${owner}`;
     }
 
-    // Threads & AI Chat
+    // Threads & ChatGPT-Style Chat
     function getActiveThread() {
       let t = state.threads.find((x) => x.id === state.activeThreadId);
       if (!t) {
@@ -1755,82 +1145,109 @@
     }
 
     function startNewChat() {
-      const owner = state.config.ownerName || "Michael";
       const id = "thread_" + Date.now();
-      const thread = {
+      state.threads.unshift({
         id,
-        title: "Chat (" + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + ")",
+        title: "New Chat",
         updatedAt: new Date().toISOString(),
-        messages: [
-          {
-            role: "ai",
-            text: `New ChatMitch thread ready for ${owner}. Created and owned by ${owner}.`
-          }
-        ]
-      };
-      state.threads.unshift(thread);
+        messages: []
+      });
       state.activeThreadId = id;
       saveState();
       renderChatView();
-      updateHeaderAndBrand();
-    }
-
-    function toggleArenaMode() {
-      state.arenaMode = !state.arenaMode;
-      saveState();
-      renderChatView();
-    }
-
-    function renderQuickPrompts() {
-      const wrap = document.getElementById("quick-prompts-chips");
-      if (!wrap) return;
-      wrap.innerHTML = QUICK_PROMPTS.map((q) => `
-        <button type="button" onclick="sendChatMessage(${JSON.stringify(q)})" class="px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-mitch-400 text-[11px] font-semibold text-slate-700 whitespace-nowrap shrink-0 transition">
-          ${escapeHtml(q.slice(0, 38))}${q.length > 38 ? "..." : ""}
-        </button>
-      `).join("");
     }
 
     function renderChatView() {
       const thread = getActiveThread();
       const titleEl = document.getElementById("active-thread-title");
-      const arenaBtn = document.getElementById("arena-mode-btn");
-      const arenaDesc = document.getElementById("arena-mode-desc");
+      const modeDesc = document.getElementById("arena-mode-desc");
+      const modeSel = document.getElementById("model-mode-selector");
+      const cardsGrid = document.getElementById("starter-cards-grid");
       const stream = document.getElementById("messages-stream");
 
       if (titleEl) titleEl.textContent = thread.title;
-      if (arenaBtn) {
-        arenaBtn.textContent = state.arenaMode ? "Arena: ON" : "Arena: OFF";
-        arenaBtn.className = state.arenaMode
-          ? "px-3 py-1.5 rounded-xl bg-mitch-700 text-white text-[11px] font-extrabold transition shrink-0"
-          : "px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-mitch-100 text-slate-700 text-[11px] font-extrabold transition shrink-0";
-      }
-      if (arenaDesc) {
-        arenaDesc.textContent = state.arenaMode
-          ? "Debate Arena Mode: structured arguments, counterpoints & verdict"
-          : "Standard Studio Mode: direct helpful answers";
+      if (modeSel) modeSel.value = state.aiMode;
+
+      const modeLabels = {
+        standard: "ChatMitch Fast • Created & Owned by Michael",
+        deep: "Deep Reasoning • Step-by-step analysis",
+        debate: "Debate Arena • Arguments, counterpoints & verdict"
+      };
+      if (modeDesc) modeDesc.textContent = modeLabels[state.aiMode] || modeLabels.standard;
+
+      // Show 2x2 ChatGPT-style starter cards when thread has no messages yet
+      if (cardsGrid) {
+        if (thread.messages.length === 0) {
+          cardsGrid.classList.remove("hidden");
+          cardsGrid.innerHTML = STARTER_CARDS.map((c) => `
+            <button type="button" onclick="sendChatMessage(${JSON.stringify(c.prompt)})" class="themed-card rounded-2xl p-3 text-left hover:border-zinc-500 transition space-y-1">
+              <p class="text-xs font-extrabold">${escapeHtml(c.title)}</p>
+              <p class="text-[11px] themed-muted line-clamp-2">${escapeHtml(c.desc)}</p>
+            </button>
+          `).join("");
+        } else {
+          cardsGrid.classList.add("hidden");
+        }
       }
 
       if (stream) {
-        stream.innerHTML = thread.messages.map((m, idx) => {
-          const isUser = m.role === "user";
-          const safeText = escapeHtml(m.text);
-          const snippet = escapeHtml(String(m.text || "").slice(0, 100));
-          return `
-            <div class="flex flex-col ${isUser ? "items-end" : "items-start"} gap-1">
-              <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${isUser ? "chatmitch-user-bubble" : "chatmitch-ai-bubble"}">${safeText}</div>
-              <div class="flex items-center gap-1.5 px-1">
-                <button type="button" onclick="speakMessageIndex(${idx})" class="text-[10px] font-bold text-slate-500 hover:text-mitch-700">Listen</button>
-                <button type="button" onclick="copyTextValue(${JSON.stringify(m.text)})" class="text-[10px] font-bold text-slate-500 hover:text-mitch-700">Copy</button>
-                <button type="button" onclick="openSearchQuery('google', ${JSON.stringify(snippet)})" class="text-[10px] font-bold text-slate-500 hover:text-mitch-700">Google</button>
-                <button type="button" onclick="openSearchQuery('duckduckgo', ${JSON.stringify(snippet)})" class="text-[10px] font-bold text-slate-500 hover:text-mitch-700">DDG</button>
-              </div>
+        if (thread.messages.length === 0) {
+          stream.innerHTML = `
+            <div class="py-8 text-center space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-black border border-zinc-700 text-white font-extrabold text-base flex items-center justify-center mx-auto shadow">CM</div>
+              <h2 class="text-base font-extrabold">How can I help you today, ${escapeHtml(state.config.ownerName || "Michael")}?</h2>
+              <p class="text-xs themed-muted">ChatMitch &bull; Created &amp; Owned by ${escapeHtml(state.config.ownerName || "Michael")}</p>
             </div>
           `;
-        }).join("");
+        } else {
+          stream.innerHTML = thread.messages.map((m, idx) => {
+            const isUser = m.role === "user";
+            const snippet = escapeHtml(String(m.text || "").slice(0, 100));
+            return `
+              <div class="flex flex-col ${isUser ? "items-end" : "items-start"} gap-1">
+                <div class="max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${isUser ? "chatmitch-user-bubble" : "chatmitch-ai-bubble"}">${isUser ? escapeHtml(m.text) : renderFormattedMessage(m.text)}</div>
+                <div class="flex items-center gap-2 px-1">
+                  ${isUser
+                    ? `<button type="button" onclick="editPromptIndex(${idx})" class="text-[10px] font-bold themed-muted hover:text-white">Edit</button>`
+                    : `<button type="button" onclick="speakMessageIndex(${idx})" class="text-[10px] font-bold themed-muted hover:text-white">Listen</button>
+                       <button type="button" onclick="copyTextValue(${JSON.stringify(m.text)})" class="text-[10px] font-bold themed-muted hover:text-white">Copy</button>
+                       <button type="button" onclick="openSearchQuery('google', ${JSON.stringify(snippet)})" class="text-[10px] font-bold themed-muted hover:text-white">Google</button>`
+                  }
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
       }
 
       renderMemories();
+      updateHeaderAndBrand();
+    }
+
+    function editPromptIndex(idx) {
+      const thread = getActiveThread();
+      const msg = thread.messages[idx];
+      if (!msg || msg.role !== "user") return;
+      const input = document.getElementById("chat-prompt-input");
+      if (input) {
+        input.value = msg.text;
+        input.focus();
+      }
+      thread.messages = thread.messages.slice(0, idx);
+      saveState();
+      renderChatView();
+    }
+
+    function regenerateLastReply() {
+      const thread = getActiveThread();
+      if (!thread.messages.length) return;
+      while (thread.messages.length && thread.messages[thread.messages.length - 1].role === "ai") {
+        thread.messages.pop();
+      }
+      const lastUser = thread.messages.pop();
+      if (!lastUser) return;
+      saveState();
+      sendChatMessage(lastUser.text);
     }
 
     function speakMessageIndex(idx) {
@@ -1859,6 +1276,11 @@
       openSearchQuery(engine, q.slice(0, 140));
     }
 
+    function toggleMemoryDrawerInline() {
+      const panel = document.getElementById("inline-memory-panel");
+      if (panel) panel.classList.toggle("hidden");
+    }
+
     function addMemoryFact(e) {
       e.preventDefault();
       const input = document.getElementById("memory-fact-input");
@@ -1867,6 +1289,7 @@
       input.value = "";
       saveState();
       renderMemories();
+      updateHeaderAndBrand();
     }
 
     function removeMemoryFact(idx) {
@@ -1876,15 +1299,16 @@
       }
       saveState();
       renderMemories();
+      updateHeaderAndBrand();
     }
 
     function renderMemories() {
       const list = document.getElementById("memory-facts-list");
       if (!list) return;
       list.innerHTML = state.memories.map((m, i) => `
-        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-          <span class="text-slate-700 truncate">${escapeHtml(m)}</span>
-          <button type="button" onclick="removeMemoryFact(${i})" class="text-[10px] font-bold text-rose-600 shrink-0">Remove</button>
+        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl themed-subcard text-xs">
+          <span class="truncate">${escapeHtml(m)}</span>
+          <button type="button" onclick="removeMemoryFact(${i})" class="text-[10px] font-bold text-rose-400 shrink-0">Delete</button>
         </div>
       `).join("");
     }
@@ -1904,8 +1328,8 @@
 
       const owner = state.config.ownerName || "Michael";
       const thread = getActiveThread();
-      if (thread.messages.length <= 1) {
-        thread.title = clean.slice(0, 40);
+      if (thread.messages.length === 0) {
+        thread.title = clean.slice(0, 38);
       }
       thread.messages.push({ role: "user", text: clean });
       thread.updatedAt = new Date().toISOString();
@@ -1913,7 +1337,10 @@
       renderChatView();
 
       const btn = document.getElementById("send-message-btn");
-      if (btn) btn.disabled = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "...";
+      }
 
       const recentTurns = thread.messages
         .slice(-6, -1)
@@ -1921,12 +1348,11 @@
         .join("\n");
 
       const workspaceSummary =
-        `Tab=${state.activeTab}, Theme=${state.theme}, Wallpaper=${state.activeWallpaper}, ` +
-        `Rotations=${state.rotations.length}, RecallCards=${state.recallCards.length}, ` +
-        `Campaigns=${state.campaigns.length}, Donations=${state.donations.length}`;
+        `Mode=${state.aiMode}, Tab=${state.activeTab}, Theme=${state.theme}, ` +
+        `Rotations=${state.rotations.length}, RecallCards=${state.recallCards.length}, Campaigns=${state.campaigns.length}`;
 
       const payloadMessage =
-        `[Owner & Creator: ${owner} | Persona: ${state.config.personaName || "Nova"} | Workspace: ${workspaceSummary} | Saved Memory: ${state.memories.join(" ; ")} | Debate Arena: ${state.arenaMode ? "ON" : "OFF"}]\n` +
+        `[Owner & Creator: ${owner} | Workspace: ${workspaceSummary} | Saved Memory: ${state.memories.join(" ; ")}]\n` +
         (recentTurns ? `Recent Conversation:\n${recentTurns}\n` : "") +
         `Current Message: ${clean}`;
 
@@ -1934,15 +1360,14 @@
 
       try {
         const headers = { "Content-Type": "application/json" };
-        if (state.config.apiKey) {
-          headers["Authorization"] = "Bearer " + state.config.apiKey.trim();
-        }
+        if (state.config.apiKey) headers["Authorization"] = "Bearer " + state.config.apiKey.trim();
+
         const res = await fetch(endpoint, {
           method: "POST",
           headers,
           body: JSON.stringify({
             message: payloadMessage,
-            domain: state.arenaMode ? "Debate Arena" : `ChatMitch PWA (${state.activeTab})`,
+            domain: state.aiMode,
             owner
           })
         });
@@ -1970,7 +1395,10 @@
         saveState();
         renderChatView();
       } finally {
-        if (btn) btn.disabled = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = "Send &uarr;";
+        }
       }
     }
 
@@ -2008,21 +1436,21 @@
       const recList = document.getElementById("recall-cards-list");
       if (rotList) {
         rotList.innerHTML = state.rotations.map((r) => `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl themed-subcard text-xs">
             <div>
-              <p class="font-bold text-slate-900">${escapeHtml(r.dayTopic)}</p>
-              <p class="text-[11px] text-slate-500">${escapeHtml(r.lead)}</p>
+              <p class="font-bold">${escapeHtml(r.dayTopic)}</p>
+              <p class="text-[11px] themed-muted">${escapeHtml(r.lead)}</p>
             </div>
-            <button type="button" onclick="deleteRotationSlot('${r.id}')" class="text-[11px] font-bold text-rose-600">Remove</button>
+            <button type="button" onclick="deleteRotationSlot('${r.id}')" class="text-[11px] font-bold text-rose-400">Remove</button>
           </div>
         `).join("");
       }
       if (recList) {
         recList.innerHTML = state.recallCards.map((c) => `
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
-            <p class="font-extrabold text-slate-900">${escapeHtml(c.question)}</p>
-            <p class="text-[11px] text-slate-600 whitespace-pre-wrap">${escapeHtml(c.markingGuide)}</p>
-            <button type="button" onclick="sendChatMessage(${JSON.stringify("Quiz me on this and mark my answer: " + c.question)})" class="text-[11px] font-bold text-mitch-700 hover:underline">Practice in AI Chat</button>
+          <div class="p-3 rounded-2xl themed-subcard space-y-1.5 text-xs">
+            <p class="font-extrabold">${escapeHtml(c.question)}</p>
+            <p class="text-[11px] themed-muted whitespace-pre-wrap">${escapeHtml(c.markingGuide)}</p>
+            <button type="button" onclick="switchMainTab('chat'); sendChatMessage(${JSON.stringify("Quiz me and mark my answer: " + c.question)})" class="text-[11px] font-bold text-emerald-400 hover:underline">Practice in Chat</button>
           </div>
         `).join("");
       }
@@ -2034,8 +1462,8 @@
       const ugxBtn = document.getElementById("curr-ugx-btn");
       const usdBtn = document.getElementById("curr-usd-btn");
       if (ugxBtn && usdBtn) {
-        ugxBtn.className = curr === "UGX" ? "px-2.5 py-1 rounded-lg bg-mint-400 text-mitch-900 transition" : "px-2.5 py-1 rounded-lg text-indigo-200 hover:text-white transition";
-        usdBtn.className = curr === "USD" ? "px-2.5 py-1 rounded-lg bg-mint-400 text-mitch-900 transition" : "px-2.5 py-1 rounded-lg text-indigo-200 hover:text-white transition";
+        ugxBtn.className = curr === "UGX" ? "px-2.5 py-1 rounded-lg bg-white text-black transition" : "px-2.5 py-1 rounded-lg themed-muted transition";
+        usdBtn.className = curr === "USD" ? "px-2.5 py-1 rounded-lg bg-white text-black transition" : "px-2.5 py-1 rounded-lg themed-muted transition";
       }
       saveState();
       renderCharityHub();
@@ -2055,7 +1483,7 @@
       if (filtersEl) {
         filtersEl.innerHTML = cats.map((cat) => {
           const active = charityFilter === cat;
-          return `<button type="button" onclick="charityFilter='${cat}'; renderCharityHub();" class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 ${active ? "bg-mitch-700 text-white" : "bg-white border border-slate-200 text-slate-700"}">${cat}</button>`;
+          return `<button type="button" onclick="charityFilter='${cat}'; renderCharityHub();" class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 ${active ? "themed-primary-btn" : "themed-card"}">${cat}</button>`;
         }).join("");
       }
 
@@ -2067,23 +1495,23 @@
         listEl.innerHTML = filtered.map((c) => {
           const pct = Math.min(100, Math.round((Number(c.raisedUgx || 0) / Math.max(1, Number(c.goalUgx || 1))) * 100));
           return `
-            <div class="bg-white/95 rounded-3xl p-4 border border-slate-200 shadow-xs space-y-2.5">
+            <div class="themed-card rounded-3xl p-4 space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-mitch-50 text-mitch-800">${escapeHtml(c.category)}</span>
-                  <h3 class="text-sm font-extrabold text-slate-900 mt-1">${escapeHtml(c.title)}</h3>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full themed-subcard">${escapeHtml(c.category)}</span>
+                  <h3 class="text-sm font-extrabold mt-1">${escapeHtml(c.title)}</h3>
                 </div>
-                <span class="text-xs font-extrabold text-mint-600">${pct}%</span>
+                <span class="text-xs font-extrabold text-emerald-400">${pct}%</span>
               </div>
-              <p class="text-xs text-slate-600">${escapeHtml(c.summary)}</p>
-              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-                <div class="h-full bg-mint-500" style="width: ${pct}%;"></div>
+              <p class="text-xs themed-muted">${escapeHtml(c.summary)}</p>
+              <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+                <div class="h-full bg-emerald-400" style="width: ${pct}%;"></div>
               </div>
-              <div class="flex items-center justify-between text-[11px] text-slate-600 font-semibold">
+              <div class="flex items-center justify-between text-[11px] themed-muted font-semibold">
                 <span>Raised: ${formatMoney(c.raisedUgx)}</span>
                 <span>Goal: ${formatMoney(c.goalUgx)}</span>
               </div>
-              <button type="button" onclick="openDonationModal('${c.id}')" class="w-full py-2.5 rounded-xl bg-mitch-700 hover:bg-mitch-800 text-white font-bold text-xs transition">
+              <button type="button" onclick="openDonationModal('${c.id}')" class="w-full py-2.5 rounded-xl themed-primary-btn font-extrabold text-xs">
                 Donate &amp; Get Receipt
               </button>
             </div>
@@ -2119,9 +1547,7 @@
       const donor = anon ? "Anonymous Supporter" : (document.getElementById("donor-name-input").value.trim() || "Supporter");
 
       const camp = state.campaigns.find((c) => c.id === campId);
-      if (camp) {
-        camp.raisedUgx = Number(camp.raisedUgx || 0) + amt;
-      }
+      if (camp) camp.raisedUgx = Number(camp.raisedUgx || 0) + amt;
 
       const receipt = {
         id: "RCPT-" + Date.now().toString().slice(-6),
@@ -2140,13 +1566,13 @@
       document.getElementById("donation-form-view").classList.add("hidden");
       document.getElementById("donation-receipt-view").classList.remove("hidden");
       document.getElementById("donation-receipt-card").innerHTML = `
-        <p class="font-extrabold text-sm text-slate-900">Official Receipt • ${escapeHtml(receipt.id)}</p>
+        <p class="font-extrabold text-sm text-white">Official Receipt • ${escapeHtml(receipt.id)}</p>
         <p><strong>Campaign:</strong> ${escapeHtml(receipt.campaignTitle)}</p>
         <p><strong>Donor:</strong> ${escapeHtml(receipt.donor)}</p>
         <p><strong>Amount:</strong> ${escapeHtml(formatMoney(receipt.amountUgx))} (UGX ${receipt.amountUgx.toLocaleString()})</p>
         <p><strong>Method:</strong> ${escapeHtml(receipt.method)}</p>
         <p><strong>Date:</strong> ${escapeHtml(receipt.date)}</p>
-        <p class="text-[11px] text-slate-500 pt-1">ChatMitch PWA • Created &amp; Owned by ${escapeHtml(receipt.owner)}</p>
+        <p class="text-[11px] text-zinc-400 pt-1">ChatMitch • Created &amp; Owned by ${escapeHtml(receipt.owner)}</p>
       `;
     }
 
@@ -2158,7 +1584,7 @@
       w.print();
     }
 
-    // Owner Panel & CRUD
+    // Owner Panel
     function handleOwnerPinUnlock(e) {
       e.preventDefault();
       const pin = document.getElementById("owner-pin-input").value.trim();
@@ -2183,14 +1609,14 @@
     function saveOwnerAiAndBrandSettings(e) {
       e.preventDefault();
       state.config.ownerName = document.getElementById("cfg-owner-name").value.trim() || "Michael";
-      state.config.personaName = document.getElementById("cfg-persona-name").value.trim() || "Nova";
-      state.config.modelLabel = document.getElementById("cfg-model-label").value.trim() || "ChatMitch Worker";
+      state.config.personaName = document.getElementById("cfg-persona-name").value.trim() || "ChatMitch";
+      state.config.modelLabel = document.getElementById("cfg-model-label").value.trim() || "ChatMitch v3";
       state.config.ownerPin = document.getElementById("cfg-owner-pin").value.trim() || "1234";
       state.config.apiEndpoint = document.getElementById("cfg-api-endpoint").value.trim() || DEFAULT_WORKER_URL;
       state.config.apiKey = document.getElementById("cfg-api-key").value.trim();
       saveState();
       updateHeaderAndBrand();
-      showStatusBanner("Saved Worker, AI & Owner settings.");
+      showStatusBanner("Owner settings saved.");
     }
 
     function handleCampaignFormSubmit(e) {
@@ -2203,18 +1629,9 @@
 
       if (editId) {
         const idx = state.campaigns.findIndex((c) => c.id === editId);
-        if (idx !== -1) {
-          state.campaigns[idx] = { ...state.campaigns[idx], title, category, goalUgx, summary };
-        }
+        if (idx !== -1) state.campaigns[idx] = { ...state.campaigns[idx], title, category, goalUgx, summary };
       } else {
-        state.campaigns.unshift({
-          id: "camp_" + Date.now(),
-          title,
-          category,
-          goalUgx,
-          raisedUgx: 0,
-          summary
-        });
+        state.campaigns.unshift({ id: "camp_" + Date.now(), title, category, goalUgx, raisedUgx: 0, summary });
       }
       cancelCampaignEdit();
       saveState();
@@ -2285,8 +1702,8 @@
       if (lockBtn) lockBtn.classList.remove("hidden");
 
       document.getElementById("cfg-owner-name").value = state.config.ownerName || "Michael";
-      document.getElementById("cfg-persona-name").value = state.config.personaName || "Nova";
-      document.getElementById("cfg-model-label").value = state.config.modelLabel || "ChatMitch Worker";
+      document.getElementById("cfg-persona-name").value = state.config.personaName || "ChatMitch";
+      document.getElementById("cfg-model-label").value = state.config.modelLabel || "ChatMitch v3";
       document.getElementById("cfg-owner-pin").value = state.config.ownerPin || "1234";
       document.getElementById("cfg-api-endpoint").value = state.config.apiEndpoint || DEFAULT_WORKER_URL;
       document.getElementById("cfg-api-key").value = state.config.apiKey || "";
@@ -2294,14 +1711,14 @@
       const crudList = document.getElementById("owner-campaign-crud-list");
       if (crudList) {
         crudList.innerHTML = state.campaigns.map((c) => `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl themed-subcard text-xs">
             <div class="min-w-0">
-              <p class="font-bold text-slate-900 truncate">${escapeHtml(c.title)}</p>
-              <p class="text-[10px] text-slate-500">${escapeHtml(c.category)} • Goal UGX ${Number(c.goalUgx).toLocaleString()}</p>
+              <p class="font-bold truncate">${escapeHtml(c.title)}</p>
+              <p class="text-[10px] themed-muted">${escapeHtml(c.category)} • Goal UGX ${Number(c.goalUgx).toLocaleString()}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="startEditCampaign('${c.id}')" class="px-2 py-1 rounded-lg bg-mitch-50 text-mitch-800 font-bold text-[10px]">Edit</button>
-              <button type="button" onclick="deleteCampaign('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-bold text-[10px]">Del</button>
+              <button type="button" onclick="startEditCampaign('${c.id}')" class="px-2 py-1 rounded-lg bg-zinc-800 text-white font-bold text-[10px]">Edit</button>
+              <button type="button" onclick="deleteCampaign('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-950 text-rose-200 font-bold text-[10px]">Del</button>
             </div>
           </div>
         `).join("");
@@ -2313,32 +1730,43 @@
       if (ledgerList) {
         ledgerList.innerHTML = state.donations.length
           ? state.donations.map((d) => `
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs flex items-center justify-between gap-2">
+              <div class="p-2.5 rounded-xl themed-subcard text-xs flex items-center justify-between gap-2">
                 <div>
-                  <p class="font-bold text-slate-900">${escapeHtml(d.donor)} • ${formatMoney(d.amountUgx)}</p>
-                  <p class="text-[10px] text-slate-500">${escapeHtml(d.campaignTitle)} • ${escapeHtml(d.id)}</p>
+                  <p class="font-bold">${escapeHtml(d.donor)} • ${formatMoney(d.amountUgx)}</p>
+                  <p class="text-[10px] themed-muted">${escapeHtml(d.campaignTitle)} • ${escapeHtml(d.id)}</p>
                 </div>
-                <span class="text-[10px] font-mono text-slate-500">${escapeHtml(d.method.split(" ")[0])}</span>
+                <span class="text-[10px] font-mono themed-muted">${escapeHtml(d.method.split(" ")[0])}</span>
               </div>
             `).join("")
-          : '<p class="text-xs text-slate-500">No donations recorded yet.</p>';
+          : '<p class="text-xs themed-muted">No donations recorded yet.</p>';
       }
     }
 
     // Drawers
-    function openSavedChatsDrawer() {
+    function renderSavedChatsList() {
       const list = document.getElementById("saved-chats-list");
-      if (list) {
-        list.innerHTML = state.threads.map((t) => `
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(t.title)}</p>
-              <p class="text-[10px] text-slate-500">${t.messages.length} messages</p>
-            </div>
-            <button type="button" onclick="selectThread('${t.id}')" class="px-3 py-1.5 rounded-xl bg-mitch-700 text-white text-xs font-bold shrink-0">Open</button>
+      const q = (document.getElementById("history-search-input")?.value || "").toLowerCase().trim();
+      if (!list) return;
+      const filtered = q
+        ? state.threads.filter((t) => t.title.toLowerCase().includes(q) || t.messages.some((m) => m.text.toLowerCase().includes(q)))
+        : state.threads;
+
+      list.innerHTML = filtered.map((t) => `
+        <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-white truncate">${escapeHtml(t.title)}</p>
+            <p class="text-[10px] text-zinc-400">${t.messages.length} messages</p>
           </div>
-        `).join("");
-      }
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="selectThread('${t.id}')" class="px-3 py-1.5 rounded-xl bg-white text-black text-xs font-extrabold">Open</button>
+            <button type="button" onclick="deleteThread('${t.id}')" class="px-2 py-1.5 rounded-xl bg-zinc-800 text-rose-400 text-xs font-bold">Del</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openSavedChatsDrawer() {
+      renderSavedChatsList();
       document.getElementById("saved-chats-drawer").classList.remove("hidden");
     }
 
@@ -2354,17 +1782,29 @@
       switchMainTab("chat");
     }
 
+    function deleteThread(id) {
+      state.threads = state.threads.filter((t) => t.id !== id);
+      if (!state.threads.length) {
+        startNewChat();
+      } else if (state.activeThreadId === id) {
+        state.activeThreadId = state.threads[0].id;
+      }
+      saveState();
+      renderSavedChatsList();
+      renderChatView();
+    }
+
     function openLibraryDrawer() {
       const list = document.getElementById("library-entries-list");
       if (list) {
         list.innerHTML = state.library.map((item) => `
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+          <div class="p-3 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-1.5 text-xs">
             <div class="flex items-center justify-between">
-              <p class="font-extrabold text-slate-900">${escapeHtml(item.title)}</p>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mitch-100 text-mitch-800">${escapeHtml(item.category)}</span>
+              <p class="font-extrabold text-white">${escapeHtml(item.title)}</p>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">${escapeHtml(item.category)}</span>
             </div>
-            <p class="text-slate-600 whitespace-pre-wrap">${escapeHtml(item.body)}</p>
-            <button type="button" onclick="useLibraryItem(${JSON.stringify(item.body)})" class="text-[11px] font-bold text-mitch-700 hover:underline">Use in Chat</button>
+            <p class="text-zinc-400 whitespace-pre-wrap">${escapeHtml(item.body)}</p>
+            <button type="button" onclick="useLibraryItem(${JSON.stringify(item.body)})" class="text-[11px] font-bold text-emerald-400 hover:underline">Use in Chat</button>
           </div>
         `).join("");
       }
@@ -2398,7 +1838,7 @@
     }
 
     function openShareDrawer() {
-      const url = window.location.href || "https://chaelatwiine647-sys.github.io/";
+      const url = window.location.href || "[https://chaelatwiine647-sys.github.io/](https://chaelatwiine647-sys.github.io/)";
       const urlEl = document.getElementById("chatmitch-share-url");
       const qrBox = document.getElementById("chatmitch-qr-box");
       if (urlEl) urlEl.textContent = url;
@@ -2416,13 +1856,13 @@
     }
 
     function copyChatMitchLink() {
-      copyTextValue(window.location.href || "https://chaelatwiine647-sys.github.io/");
+      copyTextValue(window.location.href || "[https://chaelatwiine647-sys.github.io/](https://chaelatwiine647-sys.github.io/)");
     }
 
     function shareChatMitchLink() {
-      const url = window.location.href || "https://chaelatwiine647-sys.github.io/";
+      const url = window.location.href || "[https://chaelatwiine647-sys.github.io/](https://chaelatwiine647-sys.github.io/)";
       if (navigator.share) {
-        navigator.share({ title: "ChatMitch PWA Workspace", text: "ChatMitch created & owned by Michael", url }).catch(() => {});
+        navigator.share({ title: "ChatMitch", text: "ChatMitch created & owned by Michael", url }).catch(() => {});
       } else {
         copyTextValue(url);
       }
@@ -2434,7 +1874,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "ChatMitch-PWA-Workspace.html";
+      a.download = "ChatMitch.html";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
@@ -2446,22 +1886,19 @@
       applyTheme(state.theme);
       applyWallpaperPreset(state.activeWallpaper);
       updateHeaderAndBrand();
-      renderQuickPrompts();
       renderChatView();
       renderStudyHub();
       renderCharityHub();
       renderOwnerHub();
-      showStatusBanner("Workspace reset to clean defaults (Owner: Michael).");
+      showStatusBanner("Workspace reset to Obsidian Black defaults (Owner: Michael).");
     }
 
     // Boot
     applyTheme(state.theme);
     applyWallpaperPreset(state.activeWallpaper);
     updateHeaderAndBrand();
-    renderQuickPrompts();
     renderChatView();
     switchMainTab(state.activeTab || "chat");
   </script>
 </body>
 </html>
-
