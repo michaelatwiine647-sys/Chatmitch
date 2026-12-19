@@ -1,502 +1,547 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#090b10" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090d16" />
   <title>ChatMitch</title>
   <style>
     :root {
-      --bg: #090b10;
-      --panel: #111622;
-      --panel-2: #182032;
-      --border: #27344f;
-      --text: #f1f5f9;
+      --bg: #090d16;
+      --bg-grad: radial-gradient(circle at top, #172038 0%, #090d16 58%);
+      --panel: rgba(18, 25, 40, 0.92);
+      --panel-solid: #121928;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
+      --accent-text: #04131c;
       --user-bg: #1e3a5f;
-      --err: #ef4444;
-      --wallpaper: radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.14), transparent 45%),
-                   radial-gradient(circle at 80% 90%, rgba(168, 85, 247, 0.12), transparent 50%);
+      --bot-bg: #131c2e;
+      --danger-bg: #2b1218;
+      --danger-border: #991b1b;
+      --danger-text: #fecaca;
     }
 
-    /* 10 selectable appearance themes */
-    [data-theme="obsidian-anime"] { --bg: #07080c; --panel: #10131c; --panel-2: #171c2b; --border: #2a3147; --text: #f8fafc; --muted: #9ca3af; --accent: #e11d48; --user-bg: #3b0d1d; }
-    [data-theme="cyber-noir"]    { --bg: #050a0e; --panel: #0c1620; --panel-2: #132230; --border: #1f3b4d; --text: #e2f1f8; --muted: #7fa1b5; --accent: #06b6d4; --user-bg: #0e3a4a; }
-    [data-theme="amoled-void"]   { --bg: #000000; --panel: #0b0b0f; --panel-2: #14141c; --border: #262633; --text: #ffffff; --muted: #8e8ea0; --accent: #a855f7; --user-bg: #2a1442; }
-    [data-theme="crimson-ink"]   { --bg: #0c0708; --panel: #190e11; --panel-2: #241418; --border: #42232b; --text: #fff1f2; --muted: #b8959d; --accent: #f43f5e; --user-bg: #4c1322; }
-    [data-theme="emerald-clinic"]  { --bg: #060d0b; --panel: #0d1b17; --panel-2: #142923; --border: #21453b; --text: #ecfdf5; --muted: #86b0a2; --accent: #10b981; --user-bg: #0f3d30; }
-    [data-theme="amber-desk"]      { --bg: #0d0a06; --panel: #1a140c; --panel-2: #261d12; --border: #42331f; --text: #fffbeb; --muted: #b8a384; --accent: #f59e0b; --user-bg: #422c0c; }
-    [data-theme="indigo-night"]  { --bg: #070812; --panel: #101326; --panel-2: #181d38; --border: #2c3563; --text: #eef2ff; --muted: #98a2d4; --accent: #6366f1; --user-bg: #22275c; }
-    [data-theme="slate-paper"]   { --bg: #0f172a; --panel: #1e293b; --panel-2: #334155; --border: #475569; --text: #f8fafc; --muted: #cbd5e1; --accent: #60a5fa; --user-bg: #1d4ed8; }
-    [data-theme="sakura-shadow"] { --bg: #0d080c; --panel: #1a1018; --panel-2: #261723; --border: #45283f; --text: #fdf2f8; --muted: #c29bb3; --accent: #ec4899; --user-bg: #4a1533; }
-    [data-theme="gold-monolith"] { --bg: #090806; --panel: #15130e; --panel-2: #211e16; --border: #3d3624; --text: #fefce8; --muted: #b5aa84; --accent: #eab308; --user-bg: #3b300b; }
+    /* 10 selectable themes */
+    body[data-theme="1"] { --bg: #07080d; --bg-grad: radial-gradient(circle at 20% 0%, #1d1633 0%, #07080d 62%); --accent: #a855f7; --accent-text: #fff; --user-bg: #2b1d4a; --bot-bg: #12131f; }
+    body[data-theme="2"] { --bg: #000000; --bg-grad: #000000; --accent: #22c55e; --accent-text: #031509; --user-bg: #11291a; --bot-bg: #0c0f0d; }
+    body[data-theme="3"] { --bg: #061318; --bg-grad: radial-gradient(circle at top, #0f3340 0%, #061318 65%); --accent: #06b6d4; --accent-text: #03181d; --user-bg: #0f3a4a; --bot-bg: #0a1e26; }
+    body[data-theme="4"] { --bg: #130812; --bg-grad: radial-gradient(circle at top, #3b1336 0%, #130812 65%); --accent: #ec4899; --accent-text: #fff; --user-bg: #46173d; --bot-bg: #1f0e1d; }
+    body[data-theme="5"] { --bg: #120e08; --bg-grad: radial-gradient(circle at top, #3d2b12 0%, #120e08 65%); --accent: #f59e0b; --accent-text: #1c1202; --user-bg: #423014; --bot-bg: #1f1910; }
+    body[data-theme="6"] { --bg: #0a0d14; --bg-grad: radial-gradient(circle at top, #1e293b 0%, #0a0d14 65%); --accent: #60a5fa; --accent-text: #071324; --user-bg: #1d3557; --bot-bg: #111827; }
+    body[data-theme="7"] { --bg: #12090a; --bg-grad: radial-gradient(circle at top, #3b1419 0%, #12090a 65%); --accent: #f43f5e; --accent-text: #fff; --user-bg: #471720; --bot-bg: #1f0e12; }
+    body[data-theme="8"] { --bg: #0a110c; --bg-grad: radial-gradient(circle at top, #193322 0%, #0a110c 65%); --accent: #84cc16; --accent-text: #101a03; --user-bg: #233d1b; --bot-bg: #121c14; }
+    body[data-theme="9"] { --bg: #0f0c18; --bg-grad: radial-gradient(circle at top, #2c2154 0%, #0f0c18 65%); --accent: #818cf8; --accent-text: #0b0e29; --user-bg: #2b2759; --bot-bg: #171429; }
+    body[data-theme="10"] { --bg: #0d0f12; --bg-grad: linear-gradient(180deg, #181c24 0%, #0d0f12 100%); --accent: #e2e8f0; --accent-text: #0f172a; --user-bg: #27303f; --bot-bg: #151921; }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
     body {
-      margin: 0;
-      min-height: 100dvh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      background: var(--wallpaper), var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-grad);
+      background-color: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-    header, footer, drawer { background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(10px); }
-    header {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 10px 12px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
       gap: 8px;
+      z-index: 10;
+    }
+    .top-bar {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
+      gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    select, input, button, textarea {
-      font: inherit;
+    .brand-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand { font-size: 1.05rem; font-weight: 700; }
+    .status { font-size: 0.78rem; color: var(--muted); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    select, button, textarea {
+      font-family: inherit;
       color: var(--text);
-      background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
+      outline: none;
     }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--accent); color: #06080d; border-color: transparent; }
-    button.ghost { background: transparent; }
-    .layout { display: grid; grid-template-columns: 1fr; min-height: 0; }
-    @media (min-width: 900px) {
-      .layout.drawer-open { grid-template-columns: 1fr 320px; }
+    select, button {
+      background: var(--panel-solid);
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      cursor: pointer;
     }
-    main {
-      padding: 14px;
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+      font-weight: 700;
+    }
+    button.listening {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    #messages {
+      flex: 1;
       overflow-y: auto;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      -webkit-overflow-scrolling: touch;
     }
     .msg {
-      max-width: min(86%, 720px);
-      padding: 10px 14px;
+      max-width: 88%;
+      padding: 10px 13px;
       border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--panel);
+      line-height: 1.48;
+      font-size: 0.94rem;
       white-space: pre-wrap;
-      line-height: 1.45;
+      word-wrap: break-word;
+      border: 1px solid var(--border);
     }
-    .msg.user { align-self: flex-end; background: var(--user-bg); }
-    .msg.sys { align-self: center; font-size: 0.9rem; color: var(--muted); }
-    .msg.err { align-self: center; border-color: var(--err); color: #fecaca; }
-    .msg-actions { margin-top: 6px; display: flex; gap: 6px; }
-    .msg-actions button { padding: 3px 8px; font-size: 0.78rem; }
-    aside.drawer {
-      border-left: 1px solid var(--border);
-      padding: 12px;
-      overflow-y: auto;
+    .msg.user { align-self: flex-end; background: var(--user-bg); border-bottom-right-radius: 4px; }
+    .msg.assistant { align-self: flex-start; background: var(--bot-bg); border-bottom-left-radius: 4px; }
+    .msg.error {
+      align-self: center;
+      max-width: 96%;
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+      font-size: 0.84rem;
+    }
+
+    /* Tools & Memory drawer */
+    .drawer {
       display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 30;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .drawer.open { display: flex; }
+    .drawer-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--panel-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .drawer-open aside.drawer { display: flex; }
-    .box { display: flex; flex-direction: column; gap: 6px; }
-    .box label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-    .media-strip { display: flex; gap: 6px; overflow-x: auto; }
-    .media-strip img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .drawer-card h2 { font-size: 1rem; }
+    .drawer-card label { font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+    .drawer-card textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px;
+      background: var(--bg);
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+    .drawer-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
     footer {
+      padding: 8px 10px 10px;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
-      padding: 10px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
-    .search-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .composer { display: flex; gap: 8px; align-items: center; }
-    .composer input { flex: 1; min-width: 0; }
-    .hidden { display: none !important; }
+    .search-row, .composer {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .search-row select { flex: 0 0 auto; }
+    .search-row button { flex: 1; }
+    #input {
+      flex: 1;
+      min-height: 42px;
+      max-height: 130px;
+      padding: 10px 12px;
+      background: var(--bg);
+      font-size: 0.95rem;
+      resize: none;
+    }
+    #send-btn { height: 42px; padding: 0 16px; }
   </style>
 </head>
-<body data-theme="obsidian-anime">
+<body data-theme="1">
   <header>
-    <div class="brand">
-      <span>ChatMitch</span>
-      <span id="authBadge" style="font-size:0.78rem;color:var(--muted);">No token</span>
+    <div class="top-bar">
+      <div class="brand-wrap">
+        <span class="brand">ChatMitch</span>
+        <span class="status" id="status">Ready</span>
+      </div>
+      <span class="status" id="model-badge">Worker</span>
     </div>
     <div class="controls">
-      <select id="themeSelect" aria-label="Theme">
-        <option value="obsidian-anime">1. Obsidian Anime</option>
-        <option value="cyber-noir">2. Cyber Noir</option>
-        <option value="amoled-void">3. AMOLED Void</option>
-        <option value="crimson-ink">4. Crimson Ink</option>
-        <option value="emerald-clinic">5. Emerald Clinic</option>
-        <option value="amber-desk">6. Amber Desk</option>
-        <option value="indigo-night">7. Indigo Night</option>
-        <option value="slate-paper">8. Slate Paper</option>
-        <option value="sakura-shadow">9. Sakura Shadow</option>
-        <option value="gold-monolith">10. Gold Monolith</option>
+      <select id="theme-select" aria-label="Appearance theme">
+        <option value="1">1. Obsidian Anime</option>
+        <option value="2">2. AMOLED Matrix</option>
+        <option value="3">3. Deep Teal</option>
+        <option value="4">4. Neon Sakura</option>
+        <option value="5">5. Amber Dusk</option>
+        <option value="6">6. Midnight Slate</option>
+        <option value="7">7. Crimson Noir</option>
+        <option value="8">8. Moss Pulse</option>
+        <option value="9">9. Indigo Void</option>
+        <option value="10">10. Graphite Clean</option>
       </select>
-      <button id="toggleDrawerBtn" class="ghost" type="button">Tools & Memory</button>
-      <button id="clearChatBtn" class="ghost" type="button">Clear Chat</button>
+      <button id="tools-btn" type="button">Tools &amp; Memory</button>
+      <button id="clear-btn" type="button">Clear Chat</button>
     </div>
   </header>
 
-  <div id="layout" class="layout">
-    <main id="messages"></main>
+  <main id="messages" aria-live="polite"></main>
 
-    <aside class="drawer" id="drawer">
-      <div class="box">
-        <label for="tokenInput">Session Token (stored in sessionStorage)</label>
-        <input id="tokenInput" type="password" placeholder="Paste HMAC Bearer token" autocomplete="off" />
-        <div style="display:flex;gap:6px;">
-          <button id="saveTokenBtn" class="primary" type="button" style="flex:1;">Save</button>
-          <button id="clearTokenBtn" class="ghost" type="button">Clear</button>
-        </div>
+  <div class="drawer" id="tools-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-card">
+      <h2 id="drawer-title">Tools &amp; Memory</h2>
+      <label>
+        Persistent Memory / System Instructions
+        <textarea id="memory-input" placeholder="e.g. Keep answers clear and concise..."></textarea>
+      </label>
+      <label>
+        Worker Endpoint (no token required)
+        <input id="worker-input" type="text" style="padding:9px 10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);" />
+      </label>
+      <div class="drawer-actions">
+        <button id="export-btn" type="button">Export Chat</button>
+        <button id="close-drawer-btn" type="button">Cancel</button>
+        <button id="save-tools-btn" type="button" class="primary">Save</button>
       </div>
-
-      <div class="box">
-        <label for="memoryInput">Persistent Memory Notes</label>
-        <textarea id="memoryInput" rows="4" placeholder="Study rules, preferences, context..."></textarea>
-        <button id="saveMemoryBtn" type="button">Save Memory</button>
-      </div>
-
-      <div class="box">
-        <label>Audio & Ducking</label>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <input id="bgMusicInput" type="file" accept="audio/*" style="max-width:100%;" />
-          <button id="toggleMusicBtn" type="button">Play Bed</button>
-          <button id="stopSpeechBtn" type="button">Stop Voice</button>
-        </div>
-      </div>
-
-      <div class="box">
-        <label>Wallpaper & Slideshow Preview</label>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <input id="galleryInput" type="file" accept="image/*" multiple />
-          <button id="clearWallpaperBtn" type="button">Reset BG</button>
-        </div>
-        <div id="mediaStrip" class="media-strip"></div>
-      </div>
-
-      <div class="box">
-        <label>Backup</label>
-        <div style="display:flex;gap:6px;">
-          <button id="exportBtn" type="button" style="flex:1;">Export JSON</button>
-          <button id="importBtn" type="button" style="flex:1;">Import JSON</button>
-          <input id="importFile" type="file" accept="application/json" class="hidden" />
-        </div>
-      </div>
-    </aside>
+    </div>
   </div>
 
   <footer>
-    <div class="search-bar">
-      <select id="searchEngine" aria-label="Search engine">
+    <div class="search-row">
+      <select id="engine-select" aria-label="Search engine">
         <option value="google">Google</option>
+        <option value="bing">Bing</option>
         <option value="duckduckgo">DuckDuckGo</option>
-        <option value="wikipedia">Wikipedia</option>
-        <option value="pubmed">PubMed</option>
+        <option value="brave">Brave</option>
       </select>
-      <button id="searchBtn" class="ghost" type="button">Search Query</button>
-      <button id="micBtn" class="ghost" type="button">Mic</button>
+      <button id="search-btn" type="button">Search Query</button>
+      <button id="mic-btn" type="button">Mic</button>
     </div>
-    <form id="chatForm" class="composer">
-      <input id="promptInput" type="text" placeholder="Ask ChatMitch..." autocomplete="off" required />
-      <button id="sendBtn" class="primary" type="submit">Send</button>
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="Type a message..." autocomplete="off"></textarea>
+      <button id="send-btn" type="submit" class="primary">Send</button>
     </form>
   </footer>
 
   <script>
-    const WORKER_URL = "https://chatmitch-api.michaelatwiine647.workers.dev/";
+    const DEFAULT_WORKER_URL = "https://chatmitch-api.michaelatwiine647.workers.dev";
     const KEYS = {
-      token: "chatmitch_token",
-      history: "chatmitch_history_v1",
-      memory: "chatmitch_memory_v1",
-      theme: "chatmitch_theme_v1",
-      wallpaper: "chatmitch_wallpaper_v1"
+      history: "chatmitch_history_v2",
+      theme: "chatmitch_theme_v2",
+      memory: "chatmitch_memory_v2",
+      worker: "chatmitch_worker_v2",
+      engine: "chatmitch_engine_v2"
     };
 
-    const $ = (id) => document.getElementById(id);
-    const messagesEl = $("messages");
-    const layoutEl = $("layout");
+    const messagesEl = document.getElementById("messages");
+    const statusEl = document.getElementById("status");
+    const composerEl = document.getElementById("composer");
+    const inputEl = document.getElementById("input");
+    const sendBtn = document.getElementById("send-btn");
+    const clearBtn = document.getElementById("clear-btn");
+    const themeSelect = document.getElementById("theme-select");
+    const toolsBtn = document.getElementById("tools-btn");
+    const toolsDrawer = document.getElementById("tools-drawer");
+    const memoryInput = document.getElementById("memory-input");
+    const workerInput = document.getElementById("worker-input");
+    const saveToolsBtn = document.getElementById("save-tools-btn");
+    const closeDrawerBtn = document.getElementById("close-drawer-btn");
+    const exportBtn = document.getElementById("export-btn");
+    const engineSelect = document.getElementById("engine-select");
+    const searchBtn = document.getElementById("search-btn");
+    const micBtn = document.getElementById("mic-btn");
 
-    // Audio ducking setup (Web Audio API)
-    let audioCtx = null;
-    let musicEl = null;
-    let musicGain = null;
-    let musicPlaying = false;
-
-    function ensureMusicGraph() {
-      if (audioCtx) return;
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      musicEl = new Audio();
-      musicEl.loop = true;
-      const src = audioCtx.createMediaElementSource(musicEl);
-      musicGain = audioCtx.createGain();
-      musicGain.gain.value = 0.35;
-      src.connect(musicGain).connect(audioCtx.destination);
-    }
-
-    function duckMusic(ducked) {
-      if (!musicGain || !audioCtx) return;
-      const target = ducked ? 0.08 : 0.35;
-      musicGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.08);
-    }
-
-    function speak(text) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.onstart = () => duckMusic(true);
-      utter.onend = () => duckMusic(false);
-      utter.onerror = () => duckMusic(false);
-      window.speechSynthesis.speak(utter);
-    }
-
-    function updateAuthBadge() {
-      const hasToken = Boolean((sessionStorage.getItem(KEYS.token) || "").trim());
-      $("authBadge").textContent = hasToken ? "Token active" : "No token";
-    }
+    let history = loadHistory();
+    let busy = false;
 
     function loadHistory() {
-      try { return JSON.parse(localStorage.getItem(KEYS.history) || "[]"); }
-      catch { return []; }
+      try {
+        const parsed = JSON.parse(localStorage.getItem(KEYS.history) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
     }
 
-    function saveHistory(items) {
-      localStorage.setItem(KEYS.history, JSON.stringify(items.slice(-200)));
+    function saveHistory() {
+      localStorage.setItem(KEYS.history, JSON.stringify(history.slice(-80)));
     }
 
-    function renderMessages() {
+    function getWorkerUrl() {
+      return (localStorage.getItem(KEYS.worker) || DEFAULT_WORKER_URL).trim().replace(/\/+$/, "");
+    }
+
+    function setStatus(text) {
+      statusEl.textContent = text;
+    }
+
+    function render() {
       messagesEl.innerHTML = "";
-      const items = loadHistory();
-      for (const item of items) {
+      for (const item of history) {
         const div = document.createElement("div");
         div.className = `msg ${item.role}`;
-        div.textContent = item.text;
-        if (item.role === "bot") {
-          const actions = document.createElement("div");
-          actions.className = "msg-actions";
-          const ttsBtn = document.createElement("button");
-          ttsBtn.type = "button";
-          ttsBtn.textContent = "Listen";
-          ttsBtn.onclick = () => speak(item.text);
-          actions.appendChild(ttsBtn);
-          div.appendChild(actions);
-        }
+        div.textContent = item.content;
         messagesEl.appendChild(div);
       }
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    function pushMessage(role, text, persist = true) {
-      if (persist) {
-        const items = loadHistory();
-        items.push({ role, text, ts: Date.now() });
-        saveHistory(items);
-      }
-      renderMessages();
+    function appendError(text) {
+      const div = document.createElement("div");
+      div.className = "msg error";
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    // Init state
-    const savedTheme = localStorage.getItem(KEYS.theme) || "obsidian-anime";
+    function autoResize() {
+      inputEl.style.height = "auto";
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 130) + "px";
+    }
+
+    // Init saved preferences
+    const savedTheme = localStorage.getItem(KEYS.theme) || "1";
     document.body.dataset.theme = savedTheme;
-    $("themeSelect").value = savedTheme;
+    themeSelect.value = savedTheme;
 
-    const savedWallpaper = localStorage.getItem(KEYS.wallpaper);
-    if (savedWallpaper) {
-      document.body.style.backgroundImage = `linear-gradient(rgba(7,8,12,0.72), rgba(7,8,12,0.85)), url("${savedWallpaper}")`;
-      document.body.style.backgroundSize = "cover";
-      document.body.style.backgroundPosition = "center";
-    }
+    const savedEngine = localStorage.getItem(KEYS.engine) || "google";
+    engineSelect.value = savedEngine;
 
-    $("tokenInput").value = sessionStorage.getItem(KEYS.token) || "";
-    $("memoryInput").value = localStorage.getItem(KEYS.memory) || "";
-    updateAuthBadge();
-    renderMessages();
+    themeSelect.addEventListener("change", () => {
+      document.body.dataset.theme = themeSelect.value;
+      localStorage.setItem(KEYS.theme, themeSelect.value);
+    });
 
-    // Controls
-    $("themeSelect").onchange = (e) => {
-      const t = e.target.value;
-      document.body.dataset.theme = t;
-      localStorage.setItem(KEYS.theme, t);
-    };
-    $("toggleDrawerBtn").onclick = () => layoutEl.classList.toggle("drawer-open");
-    $("clearChatBtn").onclick = () => { localStorage.removeItem(KEYS.history); renderMessages(); };
+    engineSelect.addEventListener("change", () => {
+      localStorage.setItem(KEYS.engine, engineSelect.value);
+    });
 
-    $("saveTokenBtn").onclick = () => {
-      const val = $("tokenInput").value.trim();
-      if (!val) return;
-      sessionStorage.setItem(KEYS.token, val);
-      updateAuthBadge();
-      pushMessage("sys", "Session token saved for this tab.", false);
-    };
-    $("clearTokenBtn").onclick = () => {
-      sessionStorage.removeItem(KEYS.token);
-      $("tokenInput").value = "";
-      updateAuthBadge();
-      pushMessage("sys", "Session token cleared.", false);
-    };
+    clearBtn.addEventListener("click", () => {
+      history = [];
+      saveHistory();
+      render();
+      setStatus("Cleared");
+    });
 
-    $("saveMemoryBtn").onclick = () => {
-      localStorage.setItem(KEYS.memory, $("memoryInput").value);
-      pushMessage("sys", "Memory notes saved.", false);
-    };
+    toolsBtn.addEventListener("click", () => {
+      memoryInput.value = localStorage.getItem(KEYS.memory) || "";
+      workerInput.value = getWorkerUrl();
+      toolsDrawer.classList.add("open");
+    });
 
-    $("bgMusicInput").onchange = (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      ensureMusicGraph();
-      musicEl.src = URL.createObjectURL(file);
-      audioCtx.resume();
-      musicEl.play();
-      musicPlaying = true;
-      $("toggleMusicBtn").textContent = "Pause Bed";
-    };
-    $("toggleMusicBtn").onclick = async () => {
-      if (!musicEl?.src) return;
-      ensureMusicGraph();
-      await audioCtx.resume();
-      if (musicPlaying) { musicEl.pause(); musicPlaying = false; $("toggleMusicBtn").textContent = "Play Bed"; }
-      else { await musicEl.play(); musicPlaying = true; $("toggleMusicBtn").textContent = "Pause Bed"; }
-    };
-    $("stopSpeechBtn").onclick = () => {
-      window.speechSynthesis?.cancel();
-      duckMusic(false);
-    };
+    closeDrawerBtn.addEventListener("click", () => toolsDrawer.classList.remove("open"));
+    toolsDrawer.addEventListener("click", (e) => {
+      if (e.target === toolsDrawer) toolsDrawer.classList.remove("open");
+    });
 
-    $("galleryInput").onchange = (e) => {
-      const files = [...(e.target.files || [])];
-      $("mediaStrip").innerHTML = "";
-      files.forEach((file, idx) => {
-        const url = URL.createObjectURL(file);
-        const img = document.createElement("img");
-        img.src = url;
-        img.title = "Tap to set as wallpaper";
-        img.onclick = () => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            localStorage.setItem(KEYS.wallpaper, reader.result);
-            document.body.style.backgroundImage = `linear-gradient(rgba(7,8,12,0.72), rgba(7,8,12,0.85)), url("${reader.result}")`;
-            document.body.style.backgroundSize = "cover";
-            document.body.style.backgroundPosition = "center";
-          };
-          reader.readAsDataURL(file);
-        };
-        $("mediaStrip").appendChild(img);
-        if (idx === 0) img.click();
-      });
-    };
-    $("clearWallpaperBtn").onclick = () => {
-      localStorage.removeItem(KEYS.wallpaper);
-      document.body.style.backgroundImage = "";
-    };
+    saveToolsBtn.addEventListener("click", () => {
+      localStorage.setItem(KEYS.memory, memoryInput.value.trim());
+      const nextUrl = workerInput.value.trim() || DEFAULT_WORKER_URL;
+      localStorage.setItem(KEYS.worker, nextUrl);
+      toolsDrawer.classList.remove("open");
+      setStatus("Saved");
+    });
 
-    $("exportBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify({
-        history: loadHistory(),
-        memory: localStorage.getItem(KEYS.memory) || "",
-        theme: document.body.dataset.theme
-      }, null, 2)], { type: "application/json" });
+    exportBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(history, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "chatmitch-backup.json";
+      a.href = url;
+      a.download = "chatmitch-history.json";
       a.click();
-    };
-    $("importBtn").onclick = () => $("importFile").click();
-    $("importFile").onchange = async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const data = JSON.parse(await file.text());
-      if (Array.isArray(data.history)) saveHistory(data.history);
-      if (typeof data.memory === "string") {
-        localStorage.setItem(KEYS.memory, data.memory);
-        $("memoryInput").value = data.memory;
-      }
-      renderMessages();
-    };
+      URL.revokeObjectURL(url);
+    });
 
-    $("searchBtn").onclick = () => {
-      const q = encodeURIComponent($("promptInput").value.trim());
-      if (!q) return;
-      const urls = {
-        google: `https://www.google.com/search?q=${q}`,
-        duckduckgo: `https://duckduckgo.com/?q=${q}`,
-        wikipedia: `https://en.wikipedia.org/wiki/Special:Search?search=${q}`,
-        pubmed: `https://pubmed.ncbi.nlm.nih.gov/?term=${q}`
-      };
-      window.open(urls[$("searchEngine").value] || urls.google, "_blank", "noopener");
-    };
-
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRec) {
-      $("micBtn").onclick = () => {
-        const rec = new SpeechRec();
-        rec.lang = "en-US";
-        rec.onresult = (ev) => {
-          $("promptInput").value = ev.results[0][0].transcript;
-          $("promptInput").focus();
-        };
-        rec.start();
-      };
-    } else {
-      $("micBtn").classList.add("hidden");
-    }
-
-    $("chatForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const text = $("promptInput").value.trim();
-      if (!text) return;
-
-      const token = (sessionStorage.getItem(KEYS.token) || "").trim();
-      if (!token) {
-        pushMessage("err", "Open 'Tools & Memory' and save your session token first.", false);
+    searchBtn.addEventListener("click", () => {
+      const q = inputEl.value.trim();
+      if (!q) {
+        setStatus("Type a query first");
         return;
       }
+      const encoded = encodeURIComponent(q);
+      const engines = {
+        google: `https://www.google.com/search?q=${encoded}`,
+        bing: `https://www.bing.com/search?q=${encoded}`,
+        duckduckgo: `https://duckduckgo.com/?q=${encoded}`,
+        brave: `https://search.brave.com/search?q=${encoded}`
+      };
+      window.open(engines[engineSelect.value] || engines.google, "_blank", "noopener,noreferrer");
+    });
 
-      pushMessage("user", text, true);
-      $("promptInput").value = "";
-      $("sendBtn").disabled = true;
+    // Speech recognition (Mic)
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.onstart = () => {
+        micBtn.classList.add("listening");
+        micBtn.textContent = "Stop";
+        setStatus("Listening...");
+      };
+      rec.onresult = (e) => {
+        const transcript = e.results[0]?.[0]?.transcript || "";
+        if (transcript) {
+          inputEl.value = inputEl.value ? `${inputEl.value} ${transcript}` : transcript;
+          autoResize();
+        }
+      };
+      rec.onerror = () => setStatus("Mic error");
+      rec.onend = () => {
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "Mic";
+        setStatus("Ready");
+      };
+      micBtn.addEventListener("click", () => {
+        try {
+          if (micBtn.classList.contains("listening")) rec.stop();
+          else rec.start();
+        } catch {
+          setStatus("Mic unavailable");
+        }
+      });
+    } else {
+      micBtn.addEventListener("click", () => setStatus("Mic not supported"));
+    }
+
+    inputEl.addEventListener("input", autoResize);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        composerEl.requestSubmit();
+      }
+    });
+
+    function extractReply(data) {
+      if (typeof data === "string") return data;
+      if (!data || typeof data !== "object") return "";
+      return (
+        data.reply ??
+        data.response ??
+        data.text ??
+        data.message ??
+        data.output ??
+        data.choices?.[0]?.message?.content ??
+        data.candidates?.[0]?.content?.parts?.[0]?.text ??
+        ""
+      );
+    }
+
+    composerEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (busy) return;
+
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      // Persist user message immediately so it never disappears on failure
+      history.push({ role: "user", content: text });
+      saveHistory();
+      render();
+
+      inputEl.value = "";
+      autoResize();
+      busy = true;
+      sendBtn.disabled = true;
+      setStatus("Thinking...");
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 30000);
 
       try {
-        const res = await fetch(WORKER_URL, {
+        const memory = localStorage.getItem(KEYS.memory) || "";
+        const payloadMessages = history
+          .filter((m) => m.role === "user" || m.role === "assistant")
+          .slice(-16);
+
+        const res = await fetch(getWorkerUrl(), {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-          },
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
           body: JSON.stringify({
             message: text,
-            memory: localStorage.getItem(KEYS.memory) || ""
+            prompt: text,
+            messages: payloadMessages,
+            memory,
+            system: memory
           })
         });
 
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          pushMessage("err", data.error || `Request failed (${res.status})`, false);
-          return;
-        }
-        pushMessage("bot", data.reply || "Empty reply", true);
-      } catch (err) {
-        pushMessage("err", `Network error: ${err.message || err}`, false);
-      } finally {
-        $("sendBtn").disabled = false;
-        $("promptInput").focus();
-      }
-    };
+        const raw = await res.text();
+        let data = null;
+        try { data = JSON.parse(raw); } catch { data = raw; }
 
-    // Runtime PWA manifest for Chrome/Android installability
-    const manifest = {
-      name: "ChatMitch",
-      short_name: "ChatMitch",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#090b10",
-      theme_color: "#090b10"
-    };
-    const mLink = document.createElement("link");
-    mLink.rel = "manifest";
-    mLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
-    document.head.appendChild(mLink);
+        if (!res.ok) {
+          const detail = typeof data === "object" && data?.error ? data.error : raw.slice(0, 200);
+          throw new Error(`HTTP ${res.status}${detail ? `: ${detail}` : ""}`);
+        }
+
+        const reply = String(extractReply(data) || "").trim();
+        if (!reply) throw new Error("Empty response from Worker");
+
+        history.push({ role: "assistant", content: reply });
+        saveHistory();
+        render();
+        setStatus("Ready");
+      } catch (err) {
+        const msg = err?.name === "AbortError" ? "Request timed out (30s)" : err.message;
+        appendError(`Send failed (message kept): ${msg}`);
+        setStatus("Error");
+      } finally {
+        clearTimeout(timeout);
+        busy = false;
+        sendBtn.disabled = false;
+      }
+    });
+
+    // Optional service worker cleanup/registration safeguard
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          for (const reg of regs) reg.update().catch(() => {});
+        }).catch(() => {});
+      });
+    }
+
+    render();
   </script>
 </body>
 </html>
