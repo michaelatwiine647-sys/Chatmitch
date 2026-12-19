@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#000000" />
-  <title>ChatMitch — Created &amp; Owned by Michael</title>
+  <title>ChatMitch</title>
   <link rel="manifest" href="manifest.json" />
   <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23000000'/%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='none' stroke='%2327272a' stroke-width='4'/%3E%3Ctext x='64' y='78' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='48' letter-spacing='-2'%3ECM%3C/text%3E%3Ccircle cx='98' cy='30' r='8' fill='%2310b981'/%3E%3C/svg%3E" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='30' fill='%23000000'/%3E%3Ctext x='64' y='78' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='48'%3ECM%3C/text%3E%3C/svg%3E" />
@@ -172,7 +172,7 @@
 
     <div class="workspace-foreground flex-1 flex flex-col justify-between">
       <div>
-        <!-- Top Header (ChatGPT-Style Minimal Black Bar + Black CM Icon) -->
+        <!-- Top Header -->
         <header class="sticky top-0 z-20 bg-black/95 backdrop-blur text-white px-3.5 pt-3 pb-2.5 border-b border-zinc-800 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -195,7 +195,7 @@
                   <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-700">v3</span>
                 </div>
                 <p id="chatmitch-persona-sub" class="text-[10px] text-zinc-400 truncate">
-                  Owner &amp; Creator: Michael
+                  AI Studio
                 </p>
               </div>
             </div>
@@ -249,14 +249,14 @@
         </div>
 
         <!-- ================================================================= -->
-        <!-- MODULE 1: CHATGPT-STYLE AI CHAT, MEMORY & MULTI-SEARCH            -->
+        <!-- MODULE 1: AI CHAT, MEMORY & MULTI-SEARCH                          -->
         <!-- ================================================================= -->
         <main id="view-chat" class="px-3.5 pt-3.5 space-y-3.5">
           <!-- Thread Title & Quick Controls -->
           <div class="flex items-center justify-between gap-2 px-1">
             <div class="min-w-0">
-              <p id="active-thread-title" class="text-xs font-extrabold truncate">ChatMitch Studio Session</p>
-              <p id="arena-mode-desc" class="text-[10px] themed-muted">ChatMitch Fast • Created &amp; Owned by Michael</p>
+              <p id="active-thread-title" class="text-xs font-extrabold truncate">New Chat</p>
+              <p id="arena-mode-desc" class="text-[10px] themed-muted">ChatMitch Fast • Quick &amp; direct answers</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="regenerateLastReply()" class="px-2.5 py-1 rounded-lg themed-card text-[11px] font-bold hover:opacity-80 transition" title="Regenerate last reply">
@@ -268,20 +268,20 @@
             </div>
           </div>
 
-          <!-- ChatGPT-Style 2x2 Starter Cards (Shown on fresh chats) -->
+          <!-- 2x2 Starter Cards (Shown on fresh chats) -->
           <section id="starter-cards-grid" class="grid grid-cols-2 gap-2"></section>
 
           <!-- Message Stream -->
           <section id="messages-stream" class="space-y-3 min-h-[210px]"></section>
 
-          <!-- ChatGPT-Style Floating Bottom Composer -->
+          <!-- Floating Bottom Composer -->
           <section class="themed-card rounded-3xl p-2.5 shadow-lg space-y-2">
             <form id="chat-composer-form" onsubmit="handleSendMessage(event)" class="space-y-2">
               <textarea
                 id="chat-prompt-input"
                 rows="2"
                 required
-                placeholder="Message ChatMitch (Owned by Michael)..."
+                placeholder="Message ChatMitch..."
                 class="w-full px-3 py-2 rounded-2xl themed-input text-sm focus:outline-none resize-none"
               ></textarea>
               <div class="flex items-center justify-between gap-2">
@@ -290,7 +290,7 @@
                     Mic
                   </button>
                   <button type="button" onclick="toggleMemoryDrawerInline()" class="px-2.5 py-1.5 rounded-xl themed-subcard text-xs font-bold transition">
-                    Memory (<span id="memory-count-badge">2</span>)
+                    Memory (<span id="memory-count-badge">1</span>)
                   </button>
                 </div>
 
@@ -315,7 +315,7 @@
           <!-- Collapsible Persistent Memory Panel -->
           <section id="inline-memory-panel" class="hidden themed-card rounded-3xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider">Saved Memory (Owner: Michael)</h3>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider">Saved Memory</h3>
               <button type="button" onclick="toggleMemoryDrawerInline()" class="text-[11px] font-bold themed-muted">Hide</button>
             </div>
             <form onsubmit="addMemoryFact(event)" class="flex gap-2">
@@ -372,7 +372,7 @@
         </main>
 
         <!-- ================================================================= -->
-        <!-- MODULE 4: VISUAL GALLERY (ANIME + NON-ANIME + CUSTOM UPLOAD)      -->
+        <!-- MODULE 3: VISUAL GALLERY (ANIME + NON-ANIME + CUSTOM UPLOAD)      -->
         <!-- ================================================================= -->
         <main id="view-visuals" class="hidden px-3.5 pt-4 space-y-4">
           <section class="themed-card rounded-3xl p-4 space-y-3">
@@ -406,14 +406,14 @@
         </main>
 
         <!-- ================================================================= -->
-        <!-- MODULE 5: OWNER & SOFTWARE CONTROL (PIN: 1234)                    -->
+        <!-- MODULE 4: OWNER & SOFTWARE CONTROL (PIN: 1234)                    -->
         <!-- ================================================================= -->
         <main id="view-owner" class="hidden px-3.5 pt-4 space-y-4">
           <section class="themed-card rounded-3xl p-4 flex items-center justify-between gap-2">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Owner Control</span>
               <h2 id="owner-display-heading" class="text-base font-extrabold mt-0.5">Michael</h2>
-              <p id="owner-credit-line" class="text-xs themed-muted mt-0.5">ChatMitch PWA &bull; Created &amp; Owned by Michael</p>
+              <p id="owner-credit-line" class="text-xs themed-muted mt-0.5">ChatMitch &bull; Built by Michael</p>
             </div>
             <button type="button" id="owner-lock-btn" onclick="lockOwnerPanel()" class="hidden px-3 py-1.5 rounded-xl themed-subcard text-xs font-bold">
               Lock
@@ -497,13 +497,13 @@
     </div>
   </div>
 
-  <!-- DRAWER 1: CHATGPT-STYLE HISTORY SIDEBAR -->
+  <!-- DRAWER 1: HISTORY SIDEBAR -->
   <div id="saved-chats-drawer" class="hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-zinc-950 border border-zinc-800 text-zinc-100 w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[85vh] overflow-y-auto shadow-2xl">
       <div class="sticky top-0 bg-zinc-950 px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-white">Chat History</h3>
-          <p class="text-[11px] text-zinc-400">ChatMitch &bull; Created &amp; Owned by Michael</p>
+          <p class="text-[11px] text-zinc-400">Saved conversations</p>
         </div>
         <button type="button" onclick="closeSavedChatsDrawer()" class="px-3 py-1 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300">Close</button>
       </div>
@@ -572,7 +572,7 @@
 
   <script>
     const DEFAULT_WORKER_URL = "https://chatmitch-api.michaelatwiine647.workers.dev/";
-    const STORAGE_KEY = "chatmitch_obsidian_gpt_v7";
+    const STORAGE_KEY = "chatmitch_obsidian_gpt_v8";
 
     const SEARCH_URLS = {
       google: (q) => "https://www.google.com/search?q=" + encodeURIComponent(q),
@@ -626,10 +626,10 @@
     ];
 
     const STARTER_CARDS = [
-      { title: "Creator & Ownership", desc: "Verify Michael as owner", prompt: "Who created and owns ChatMitch?" },
       { title: "Study & Active Recall", desc: "5 clinical quiz questions", prompt: "Generate 5 active recall questions on clinical pharmacology with short marking points." },
       { title: "Deep Reasoning", desc: "Step-by-step problem breakdown", prompt: "Explain how beta-blockers work step by step with clinical examples." },
-      { title: "Debate Arena", desc: "Pros, cons & verdict", prompt: "Debate: Should community health clinics prioritize mobile outreach over fixed clinics?" }
+      { title: "Debate Arena", desc: "Pros, cons & verdict", prompt: "Debate: Should community health clinics prioritize mobile outreach over fixed clinics?" },
+      { title: "Quick Summary", desc: "Condense complex notes", prompt: "Summarize the key management steps for acute severe asthma in 5 bullet points." }
     ];
 
     function createDefaultState() {
@@ -652,8 +652,7 @@
           apiKey: ""
         },
         memories: [
-          "ChatMitch is created and owned by Michael.",
-          "Workspace includes AI Chat, Deep Reasoning, Debate Arena, Study Rotations, Active Recall, Anime & Non-Anime Gallery, Audio, and Multi-Search."
+          "Focus on clear, practical, structured explanations."
         ],
         threads: [
           {
@@ -677,9 +676,9 @@
         library: [
           {
             id: "lib_1",
-            title: "Owner Identity Prompt",
+            title: "Exam Question Generator",
             category: "Prompt",
-            body: "State clearly that Michael created and owns ChatMitch."
+            body: "Generate 5 structured clinical questions with concise marking points."
           }
         ]
       };
@@ -692,7 +691,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("chatmitch_obsidian_gpt_v6");
+        const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState();
         const parsed = JSON.parse(raw);
         const def = createDefaultState();
@@ -703,7 +702,7 @@
           activeTab: savedTab,
           config: { ...def.config, ...(parsed.config || {}) },
           threads: Array.isArray(parsed.threads) && parsed.threads.length ? parsed.threads : def.threads,
-          memories: Array.isArray(parsed.memories) && parsed.memories.length ? parsed.memories : def.memories,
+          memories: Array.isArray(parsed.memories) ? parsed.memories : def.memories,
           rotations: Array.isArray(parsed.rotations) ? parsed.rotations : def.rotations,
           recallCards: Array.isArray(parsed.recallCards) ? parsed.recallCards : def.recallCards,
           library: Array.isArray(parsed.library) ? parsed.library : def.library
@@ -727,7 +726,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // ChatGPT-style Markdown & Code Block Renderer
     function renderFormattedMessage(text) {
       const raw = String(text || "");
       const parts = raw.split(/```/);
@@ -957,13 +955,11 @@
 
     function updateHeaderAndBrand() {
       const owner = state.config.ownerName || "Michael";
-      const sub = document.getElementById("chatmitch-persona-sub");
       const voiceBtn = document.getElementById("auto-speak-toggle-btn");
       const memBadge = document.getElementById("memory-count-badge");
       const ownerHeading = document.getElementById("owner-display-heading");
       const ownerCredit = document.getElementById("owner-credit-line");
 
-      if (sub) sub.textContent = `Owner & Creator: ${owner}`;
       if (memBadge) memBadge.textContent = String(state.memories.length);
       if (voiceBtn) {
         voiceBtn.textContent = state.autoSpeak ? "Voice: ON" : "Voice: OFF";
@@ -971,10 +967,10 @@
         voiceBtn.classList.toggle("text-black", state.autoSpeak);
       }
       if (ownerHeading) ownerHeading.textContent = owner;
-      if (ownerCredit) ownerCredit.textContent = `ChatMitch PWA • Created & Owned by ${owner}`;
+      if (ownerCredit) ownerCredit.textContent = `ChatMitch • Built by ${owner}`;
     }
 
-    // Threads & ChatGPT-Style Chat
+    // Threads & Chat
     function getActiveThread() {
       let t = state.threads.find((x) => x.id === state.activeThreadId);
       if (!t) {
@@ -1009,13 +1005,12 @@
       if (modeSel) modeSel.value = state.aiMode;
 
       const modeLabels = {
-        standard: "ChatMitch Fast • Created & Owned by Michael",
+        standard: "ChatMitch Fast • Quick & direct answers",
         deep: "Deep Reasoning • Step-by-step analysis",
         debate: "Debate Arena • Arguments, counterpoints & verdict"
       };
       if (modeDesc) modeDesc.textContent = modeLabels[state.aiMode] || modeLabels.standard;
 
-      // Show 2x2 ChatGPT-style starter cards when thread has no messages yet
       if (cardsGrid) {
         if (thread.messages.length === 0) {
           cardsGrid.classList.remove("hidden");
@@ -1035,8 +1030,8 @@
           stream.innerHTML = `
             <div class="py-8 text-center space-y-2">
               <div class="w-12 h-12 rounded-2xl bg-black border border-zinc-700 text-white font-extrabold text-base flex items-center justify-center mx-auto shadow">CM</div>
-              <h2 class="text-base font-extrabold">How can I help you today, ${escapeHtml(state.config.ownerName || "Michael")}?</h2>
-              <p class="text-xs themed-muted">ChatMitch &bull; Created &amp; Owned by ${escapeHtml(state.config.ownerName || "Michael")}</p>
+              <h2 class="text-base font-extrabold">How can I help you today?</h2>
+              <p class="text-xs themed-muted">Ask anything, run a study quiz, or search the web.</p>
             </div>
           `;
         } else {
@@ -1134,9 +1129,6 @@
 
     function removeMemoryFact(idx) {
       state.memories.splice(idx, 1);
-      if (!state.memories.length) {
-        state.memories = [`ChatMitch is created and owned by ${state.config.ownerName || "Michael"}.`];
-      }
       saveState();
       renderMemories();
       updateHeaderAndBrand();
@@ -1145,12 +1137,14 @@
     function renderMemories() {
       const list = document.getElementById("memory-facts-list");
       if (!list) return;
-      list.innerHTML = state.memories.map((m, i) => `
-        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl themed-subcard text-xs">
-          <span class="truncate">${escapeHtml(m)}</span>
-          <button type="button" onclick="removeMemoryFact(${i})" class="text-[10px] font-bold text-rose-400 shrink-0">Delete</button>
-        </div>
-      `).join("");
+      list.innerHTML = state.memories.length
+        ? state.memories.map((m, i) => `
+            <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl themed-subcard text-xs">
+              <span class="truncate">${escapeHtml(m)}</span>
+              <button type="button" onclick="removeMemoryFact(${i})" class="text-[10px] font-bold text-rose-400 shrink-0">Delete</button>
+            </div>
+          `).join("")
+        : '<p class="text-xs themed-muted">No saved memories yet.</p>';
     }
 
     function handleSendMessage(e) {
@@ -1187,14 +1181,11 @@
         .map((m) => (m.role === "user" ? "User: " : "ChatMitch: ") + m.text)
         .join("\n");
 
-      const workspaceSummary =
-        `Mode=${state.aiMode}, Tab=${state.activeTab}, Theme=${state.theme}, ` +
-        `Rotations=${state.rotations.length}, RecallCards=${state.recallCards.length}`;
-
+      const memoryBlock = state.memories.length ? ` | Notes: ${state.memories.join(" ; ")}` : "";
       const payloadMessage =
-        `[Owner & Creator: ${owner} | Workspace: ${workspaceSummary} | Saved Memory: ${state.memories.join(" ; ")}]\n` +
+        `[System note: You are ChatMitch, created and owned by ${owner}. Only mention ownership if directly asked${memoryBlock}]\n` +
         (recentTurns ? `Recent Conversation:\n${recentTurns}\n` : "") +
-        `Current Message: ${clean}`;
+        `User: ${clean}`;
 
       const endpoint = (state.config.apiEndpoint || DEFAULT_WORKER_URL).trim();
 
@@ -1475,7 +1466,7 @@
     function shareChatMitchLink() {
       const url = window.location.href || "[https://chaelatwiine647-sys.github.io/](https://chaelatwiine647-sys.github.io/)";
       if (navigator.share) {
-        navigator.share({ title: "ChatMitch", text: "ChatMitch created & owned by Michael", url }).catch(() => {});
+        navigator.share({ title: "ChatMitch", text: "Try ChatMitch", url }).catch(() => {});
       } else {
         copyTextValue(url);
       }
@@ -1494,7 +1485,6 @@
 
     function resetWorkspaceDemoData() {
       localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem("chatmitch_obsidian_gpt_v6");
       state = createDefaultState();
       saveState();
       applyTheme(state.theme);
@@ -1503,7 +1493,7 @@
       renderChatView();
       renderStudyHub();
       renderOwnerHub();
-      showStatusBanner("Workspace reset to Obsidian Black defaults (Owner: Michael).");
+      showStatusBanner("Workspace reset to defaults.");
     }
 
     // Boot
