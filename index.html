@@ -689,6 +689,27 @@
       mode: "chatmitch_mode_v3"
     };
 
+    const DAILY_QUOTES = [
+      "“We are what we repeatedly do. Excellence, then, is not an act, but a habit.” — Aristotle",
+      "“It always seems impossible until it's done.” — Nelson Mandela",
+      "“The only true wisdom is in knowing you know nothing.” — Socrates",
+      "“Ask, and it will be given to you; seek, and you will find.” — Jesus Christ",
+      "“Knowing yourself is the beginning of all wisdom.” — Aristotle",
+      "“Education is the most powerful weapon which you can use to change the world.” — Nelson Mandela",
+      "“An unexamined life is not worth living.” — Socrates",
+      "“Love your neighbor as yourself.” — Jesus Christ",
+      "“Patience is bitter, but its fruit is sweet.” — Aristotle",
+      "“I never lose. I either win or learn.” — Nelson Mandela",
+      "“Strong minds discuss ideas, average minds discuss events, weak minds discuss people.” — Socrates",
+      "“Let your light shine before others.” — Jesus Christ"
+    ];
+
+    function getDailyQuote() {
+      const now = new Date();
+      const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      return DAILY_QUOTES[dayIndex % DAILY_QUOTES.length];
+    }
+
     const chatScroll = document.getElementById("chat-scroll");
     const chatContainer = document.getElementById("chat-container");
     const statusBadge = document.getElementById("status-badge");
@@ -846,7 +867,7 @@
         welcome.innerHTML = `
           <div class="welcome-orb">CM</div>
           <h1>What can I help with?</h1>
-          <p>ChatGPT-clean interface with customizable themes, persistent memory, voice input, and quick web search.</p>
+          <p id="daily-quote"></p>
           <div class="starter-grid">
             <button type="button" class="starter-card" data-prompt="Summarize this topic clearly with key takeaways: ">
               Summarize &amp; Structure
@@ -866,6 +887,7 @@
             </button>
           </div>
         `;
+        welcome.querySelector("#daily-quote").textContent = getDailyQuote();
         welcome.querySelectorAll(".starter-card").forEach((btn) => {
           btn.addEventListener("click", () => {
             promptInput.value = btn.dataset.prompt;
